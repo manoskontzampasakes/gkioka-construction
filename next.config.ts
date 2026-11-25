@@ -1,8 +1,7 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
+const nextConfig = {
   serverExternalPackages: ["@electric-sql/pglite"],
-  // @ts-expect-error agentRules is supported by this Next.js build
   agentRules: false,
   images: {
     remotePatterns: [
@@ -12,6 +11,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-};
+} satisfies NextConfig & { agentRules?: boolean };
 
 export default nextConfig;
