@@ -17,29 +17,50 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Dev server: [http://localhost:4317](http://localhost:4317).
 
 Without `DATABASE_URL`, quotation requests persist in an in-memory PGlite database for local development.
+
+## Deploy to Vercel
+
+1. Create a token at https://vercel.com/account/tokens  
+2. Put it in `.env.local`:
+
+```env
+VERCEL_TOKEN=your_token_here
+VERCEL_PROJECT_NAME=gkiokaconstructiongr
+```
+
+3. Run:
+
+```bash
+npm run deploy:vercel
+```
+
+Full steps (domain + env vars): see `DEPLOY-VERCEL.md`.
 
 ## Scripts
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Development server |
+| `npm run dev` | Development server (port 4317) |
 | `npm run build` | Production build + migrate |
 | `npm run start` | Start production server |
-| `npm run lint` | ESLint |
+| `npm run lint` | Typecheck |
 | `npm run typecheck` | TypeScript check |
 | `npm run migrate` | Apply SQL migrations (requires `DATABASE_URL`) |
+| `npm run deploy:vercel` | Production deploy using `VERCEL_TOKEN` from `.env.local` |
+| `npm run env:init` | Create `.env.local` from `.env.example` if missing |
 
 ## Environment
 
-See `.env.example`:
+See `.env.example` / `.env.local`:
 
+- `VERCEL_TOKEN`, `VERCEL_PROJECT_NAME`, `VERCEL_SCOPE` — CLI deploy
 - `RESEND_API_KEY`, `GKIWKA_EMAIL`, `EMAIL_FROM` — email notifications
 - `NEXT_PUBLIC_COMPANY_PHONE`, `NEXT_PUBLIC_COMPANY_EMAIL`, `NEXT_PUBLIC_COMPANY_ADDRESS` — contact overrides
 - `NEXT_PUBLIC_SITE_URL` — canonical / SEO base URL
-- `DATABASE_URL` — set automatically on Cursor publish when a database is provisioned
+- `DATABASE_URL` — set on Vercel/Cursor when a database is provisioned
 
 If email credentials are missing, quotation requests are still saved and marked `email_status = NOT_CONFIGURED`.
 

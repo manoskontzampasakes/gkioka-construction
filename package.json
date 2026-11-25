@@ -8,7 +8,9 @@
     "start": "next start -p 4317",
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
-    "migrate": "node scripts/migrate.mjs"
+    "migrate": "node scripts/migrate.mjs",
+    "deploy:vercel": "node scripts/deploy-vercel.mjs",
+    "env:init": "node -e \"const fs=require('fs'); if(!fs.existsSync('.env.local')){fs.copyFileSync('.env.example','.env.local'); console.log('Created .env.local');} else { console.log('.env.local already exists'); }\""
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.0",
