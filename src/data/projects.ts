@@ -70,11 +70,11 @@ export const projects: Project[] = [
     categoryLabel: "Γυψοσανίδες",
     isDemo: true,
     coverImage:
-      "https://images.unsplash.com/photo-1615876238755-5fd13b3a7b6d?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80",
     coverAlt: "Εσωτερικός χώρος με ψευδοροφή — ενδεικτική φωτογραφία",
     gallery: [
       {
-        src: "https://images.unsplash.com/photo-1615876238755-5fd13b3a7b6d?auto=format&fit=crop&w=1400&q=80",
+        src: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80",
         alt: "Ψευδοροφή σε σαλόνι",
       },
       {
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     ],
     beforeAfter: {
       before: {
-        src: "https://images.unsplash.com/photo-1585704032915-7fa10c7940c8?auto=format&fit=crop&w=1000&q=80",
+        src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=80",
         alt: "Ενδεικτική εικόνα πριν — demo",
       },
       after: {
@@ -196,11 +196,11 @@ export const projects: Project[] = [
     categoryLabel: "Υδραυλικά",
     isDemo: true,
     coverImage:
-      "https://images.unsplash.com/photo-1585704032915-7fa10c7940c8?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1600&q=80",
     coverAlt: "Υδραυλικές εγκαταστάσεις — ενδεικτική φωτογραφία",
     gallery: [
       {
-        src: "https://images.unsplash.com/photo-1585704032915-7fa10c7940c8?auto=format&fit=crop&w=1400&q=80",
+        src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1400&q=80",
         alt: "Υδραυλικές σωληνώσεις",
       },
       {

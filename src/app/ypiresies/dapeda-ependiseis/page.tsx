@@ -46,7 +46,7 @@ export default function FlooringPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
               <Image
-                src="https://images.unsplash.com/photo-1585704032915-7fa10c7940c8?auto=format&fit=crop&w=1200&q=80"
+                src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80"
                 alt="Ενδεικτική εικόνα πριν — demo"
                 fill
                 className="object-cover"
