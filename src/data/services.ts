@@ -114,9 +114,9 @@ export const services: Service[] = [
       { src: img.facade, alt: "Σύγχρονη όψη κτιρίου" },
       { src: img.specialized, alt: "Κατασκευαστικές εργασίες σε πρόσοψη" },
     ],
-    seoTitle: "Θερμομονώσεις Εξωτερικών Τοίχων | ΓΚΙΩΚΑ CONSTRUCTION",
+    seoTitle: "Θερμομονώσεις Εξωτερικών Τοίχων | ΓΚΙΟΚΑ Ε. Construction",
     seoDescription:
-      "Εξωτερική θερμομόνωση τοίχων με οργανωμένη εφαρμογή και προσεκτικό φινίρισμα. Ζητήστε προσφορά από τη ΓΚΙΩΚΑ CONSTRUCTION.",
+      "Εξωτερική θερμομόνωση τοίχων με οργανωμένη εφαρμογή και προσεκτικό φινίρισμα. Ζητήστε προσφορά από τη ΓΚΙΟΚΑ Ε. Construction.",
     showOnHome: true,
   },
   {
@@ -147,7 +147,7 @@ export const services: Service[] = [
       { src: img.ceiling, alt: "Σύγχρονη ψευδοροφή" },
       { src: img.interior, alt: "Εσωτερική διαμόρφωση χώρου" },
     ],
-    seoTitle: "Γυψοσανίδες & Ψευδοροφές | ΓΚΙΩΚΑ CONSTRUCTION",
+    seoTitle: "Γυψοσανίδες & Ψευδοροφές | ΓΚΙΟΚΑ Ε. Construction",
     seoDescription:
       "Χωρίσματα, γυψοσανίδες και ψευδοροφές για κατοικίες και επαγγελματικούς χώρους. Ζητήστε προσφορά.",
     showOnHome: true,
@@ -179,9 +179,9 @@ export const services: Service[] = [
       { src: img.interior, alt: "Εσωτερικές επιφάνειες" },
       { src: img.bathroom, alt: "Επενδύσεις σε χώρο υγιεινής" },
     ],
-    seoTitle: "Επενδύσεις Δαπέδων & Τοίχων | ΓΚΙΩΚΑ CONSTRUCTION",
+    seoTitle: "Επενδύσεις Δαπέδων & Τοίχων | ΓΚΙΟΚΑ Ε. Construction",
     seoDescription:
-      "Επενδύσεις δαπέδων και τοίχων με προσεγμένο φινίρισμα. Ζητήστε προσφορά από τη ΓΚΙΩΚΑ CONSTRUCTION.",
+      "Επενδύσεις δαπέδων και τοίχων με προσεγμένο φινίρισμα. Ζητήστε προσφορά από τη ΓΚΙΟΚΑ Ε. Construction.",
     showOnHome: true,
   },
   {
@@ -212,7 +212,7 @@ export const services: Service[] = [
       { src: img.interior, alt: "Ανανεωμένος εσωτερικός χώρος" },
       { src: img.facade, alt: "Εξωτερική όψη κτιρίου" },
     ],
-    seoTitle: "Ελαιοχρωματισμοί Εσωτερικών & Εξωτερικών | ΓΚΙΩΚΑ CONSTRUCTION",
+    seoTitle: "Ελαιοχρωματισμοί Εσωτερικών & Εξωτερικών | ΓΚΙΟΚΑ Ε. Construction",
     seoDescription:
       "Εσωτερικοί και εξωτερικοί ελαιοχρωματισμοί με προσεγμένο φινίρισμα. Ζητήστε προσφορά.",
     showOnHome: true,
@@ -233,7 +233,7 @@ export const services: Service[] = [
     ],
     image: img.specialized,
     imageAlt: "Εξειδικευμένες κατασκευαστικές εργασίες",
-    seoTitle: "Εξειδικευμένες Κατασκευές | ΓΚΙΩΚΑ CONSTRUCTION",
+    seoTitle: "Εξειδικευμένες Κατασκευές | ΓΚΙΟΚΑ Ε. Construction",
     seoDescription:
       "Εξειδικευμένες κατασκευαστικές εργασίες με ίδια υλικά. Επικοινωνήστε για προσφορά.",
     showOnHome: true,
@@ -255,9 +255,9 @@ export const services: Service[] = [
     ],
     image: img.scaffolding,
     imageAlt: "Ικριώματα σε κατασκευαστικό έργο",
-    seoTitle: "Ικριώματα | ΓΚΙΩΚΑ CONSTRUCTION",
+    seoTitle: "Ικριώματα | ΓΚΙΟΚΑ Ε. Construction",
     seoDescription:
-      "Εργασίες ικριωμάτων για κατασκευές και ανακαινίσεις. Ζητήστε προσφορά από τη ΓΚΙΩΚΑ CONSTRUCTION.",
+      "Εργασίες ικριωμάτων για κατασκευές και ανακαινίσεις. Ζητήστε προσφορά από τη ΓΚΙΟΚΑ Ε. Construction.",
     showOnHome: true,
     categoryGroup: "concrete-scaffolding",
   },
@@ -277,7 +277,7 @@ export const services: Service[] = [
     ],
     image: img.concrete,
     imageAlt: "Εργασίες σκυροδέματος σε εργοτάξιο",
-    seoTitle: "Σκυροδέματα | ΓΚΙΩΚΑ CONSTRUCTION",
+    seoTitle: "Σκυροδέματα | ΓΚΙΟΚΑ Ε. Construction",
     seoDescription:
       "Εργασίες σκυροδέματος με οργανωμένη τεχνική εκτέλεση. Ζητήστε προσφορά.",
     showOnHome: true,
@@ -305,9 +305,9 @@ export const services: Service[] = [
       { src: img.bathroom, alt: "Χώρος υγιεινής μετά από εργασίες" },
       { src: img.specialized, alt: "Τεχνικές εργασίες εγκατάστασης" },
     ],
-    seoTitle: "Υδραυλικές Εγκαταστάσεις | ΓΚΙΩΚΑ CONSTRUCTION",
+    seoTitle: "Υδραυλικές Εγκαταστάσεις | ΓΚΙΟΚΑ Ε. Construction",
     seoDescription:
-      "Υδραυλικές εγκαταστάσεις ύδρευσης και αποχέτευσης. Ζητήστε προσφορά από τη ΓΚΙΩΚΑ CONSTRUCTION.",
+      "Υδραυλικές εγκαταστάσεις ύδρευσης και αποχέτευσης. Ζητήστε προσφορά από τη ΓΚΙΟΚΑ Ε. Construction.",
     showOnHome: true,
   },
   {
@@ -326,7 +326,7 @@ export const services: Service[] = [
     ],
     image: img.facade,
     imageAlt: "Εξειδικευμένες κατασκευαστικές υπηρεσίες",
-    seoTitle: "Εξειδικευμένες Κατασκευαστικές Υπηρεσίες | ΓΚΙΩΚΑ CONSTRUCTION",
+    seoTitle: "Εξειδικευμένες Κατασκευαστικές Υπηρεσίες | ΓΚΙΟΚΑ Ε. Construction",
     seoDescription:
       "Εξειδικευμένες κατασκευαστικές υπηρεσίες προσαρμοσμένες στις ανάγκες του έργου σας.",
     showOnHome: false,

@@ -1,7 +1,8 @@
 export const company = {
-  name: "ΓΚΙΩΚΑ CONSTRUCTION",
-  legalName: "Γκιώκα Construction",
+  name: "ΓΚΙΟΚΑ Ε. Construction",
+  legalName: "Γκιοκά Ε. Construction",
   tagline: "Ολοκληρωμένες κατασκευαστικές λύσεις",
+  logoSrc: "/images/logo-gkioka.png",
   phone: process.env.NEXT_PUBLIC_COMPANY_PHONE ?? "210 123 4567",
   email: process.env.NEXT_PUBLIC_COMPANY_EMAIL ?? "info@gkiokaconstruction.gr",
   address:
@@ -21,7 +22,7 @@ export const company = {
     // Configurable placeholders — leave empty until real profiles exist
   },
   aboutShort:
-    "Η ΓΚΙΩΚΑ CONSTRUCTION αναλαμβάνει θερμομονώσεις, ανακαινίσεις, επενδύσεις, χρωματισμούς, σκυροδέματα, ικριώματα και υδραυλικές εγκαταστάσεις με έμφαση στην ποιότητα, τη συνέπεια και την τεχνική ακρίβεια.",
+    "Η ΓΚΙΟΚΑ Ε. Construction αναλαμβάνει θερμομονώσεις, ανακαινίσεις, επενδύσεις, χρωματισμούς, σκυροδέματα, ικριώματα και υδραυλικές εγκαταστάσεις με έμφαση στην ποιότητα, τη συνέπεια και την τεχνική ακρίβεια.",
   philosophy:
     "Κάθε έργο προσεγγίζεται με προσοχή στη λεπτομέρεια, σαφή επικοινωνία και οργανωμένη εκτέλεση — από την πρώτη συνάντηση έως την παράδοση.",
 } as const;

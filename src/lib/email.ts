@@ -64,7 +64,7 @@ function buildBusinessEmailHtml(payload: QuoteEmailPayload) {
       <table role="presentation" width="100%" style="max-width:640px;background:#ffffff;border:1px solid #e8e8e4;border-radius:12px;overflow:hidden;">
         <tr>
           <td style="background:#171A1F;padding:28px 32px;">
-            <div style="color:#C99B50;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:8px;">ΓΚΙΩΚΑ CONSTRUCTION</div>
+            <div style="color:#C99B50;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:8px;">ΓΚΙΟΚΑ Ε. Construction</div>
             <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:700;">Νέο αίτημα προσφοράς</h1>
           </td>
         </tr>
@@ -110,7 +110,7 @@ function buildCustomerConfirmationHtml(payload: QuoteEmailPayload) {
       <table role="presentation" width="100%" style="max-width:640px;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e8e8e4;">
         <tr>
           <td style="background:#171A1F;padding:28px 32px;">
-            <div style="color:#C99B50;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;">ΓΚΙΩΚΑ CONSTRUCTION</div>
+            <div style="color:#C99B50;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;">ΓΚΙΟΚΑ Ε. Construction</div>
             <h1 style="margin:12px 0 0;color:#ffffff;font-size:22px;">Λάβαμε το αίτημά σας</h1>
           </td>
         </tr>
@@ -142,7 +142,7 @@ export async function sendQuoteNotification(
 
   try {
     const resend = new Resend(apiKey);
-    const subject = `[ΓΚΙΩΚΑ CONSTRUCTION] Νέο αίτημα προσφοράς — ${payload.reference}`;
+    const subject = `[ΓΚΙΟΚΑ Ε. Construction] Νέο αίτημα προσφοράς — ${payload.reference}`;
 
     const business = await resend.emails.send({
       from,
@@ -159,7 +159,7 @@ export async function sendQuoteNotification(
     await resend.emails.send({
       from,
       to: payload.email,
-      subject: `[ΓΚΙΩΚΑ CONSTRUCTION] Επιβεβαίωση αιτήματος — ${payload.reference}`,
+      subject: `[ΓΚΙΟΚΑ Ε. Construction] Επιβεβαίωση αιτήματος — ${payload.reference}`,
       html: buildCustomerConfirmationHtml(payload),
     });
 

@@ -104,9 +104,18 @@ export default function HomePage() {
               />
             </div>
             <div>
+              <div className="mb-6 inline-flex rounded-lg bg-white p-3 shadow-soft border border-charcoal/5">
+                <Image
+                  src={company.logoSrc}
+                  alt={company.name}
+                  width={220}
+                  height={95}
+                  className="h-auto w-[200px] sm:w-[220px] object-contain"
+                />
+              </div>
               <SectionHeading
                 eyebrow="Η Εταιρεία"
-                title="ΓΚΙΩΚΑ CONSTRUCTION"
+                title={company.name}
                 description={company.aboutShort}
               />
               <p className="mt-5 text-muted leading-relaxed">

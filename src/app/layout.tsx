@@ -28,6 +28,10 @@ export const metadata: Metadata = {
     locale: "el_GR",
     siteName: company.name,
   },
+  icons: {
+    icon: [{ url: "/icon.png", type: "image/png" }],
+    apple: [{ url: "/apple-touch-icon.png" }],
+  },
 };
 
 export default function RootLayout({

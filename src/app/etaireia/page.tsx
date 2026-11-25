@@ -11,7 +11,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "Η Εταιρεία",
   description:
-    "Γνωρίστε τη ΓΚΙΩΚΑ CONSTRUCTION — ποιότητα, αξιοπιστία και τεχνική προσέγγιση σε κάθε έργο.",
+    "Γνωρίστε τη ΓΚΙΟΚΑ Ε. Construction — ποιότητα, αξιοπιστία και τεχνική προσέγγιση σε κάθε έργο.",
   path: "/etaireia",
 });
 

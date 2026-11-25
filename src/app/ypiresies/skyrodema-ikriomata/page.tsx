@@ -12,7 +12,7 @@ const concrete = getServiceBySlug("skyrodemata")!;
 const scaffolding = getServiceBySlug("ikriomata")!;
 
 export const metadata = createMetadata({
-  title: "Σκυροδέματα & Ικριώματα | ΓΚΙΩΚΑ CONSTRUCTION",
+  title: "Σκυροδέματα & Ικριώματα | ΓΚΙΟΚΑ Ε. Construction",
   description:
     "Εργασίες σκυροδέματος και ικριωμάτων με οργανωμένη τεχνική εκτέλεση. Ζητήστε προσφορά.",
   path: "/ypiresies/skyrodema-ikriomata",

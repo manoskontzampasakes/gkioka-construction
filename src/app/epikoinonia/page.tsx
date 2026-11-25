@@ -9,7 +9,7 @@ import { ContactFormWithQuery } from "./ContactFormWithQuery";
 export const metadata = createMetadata({
   title: "Επικοινωνία & Αίτημα Προσφοράς",
   description:
-    "Επικοινωνήστε με τη ΓΚΙΩΚΑ CONSTRUCTION ή υποβάλετε αίτημα προσφοράς για το έργο σας.",
+    "Επικοινωνήστε με τη ΓΚΙΟΚΑ Ε. Construction ή υποβάλετε αίτημα προσφοράς για το έργο σας.",
   path: "/epikoinonia",
 });
 

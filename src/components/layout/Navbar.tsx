@@ -41,8 +41,8 @@ export function Navbar() {
             : "bg-transparent",
         )}
       >
-        <div className="mx-auto flex h-[72px] max-w-site items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Logo light />
+        <div className="mx-auto flex h-[76px] max-w-site items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <Logo light size="default" />
 
           <nav className="hidden lg:flex items-center gap-1" aria-label="Κύρια πλοήγηση">
             {navLinks.map((link) => {
