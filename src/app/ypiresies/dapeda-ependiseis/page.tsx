@@ -1,7 +1,5 @@
-import Image from "next/image";
-import { HeroSection } from "@/components/sections/HeroSection";
+import { SplitServiceHero } from "@/components/sections/SplitServiceHero";
 import { ServicePageContent } from "@/components/sections/ServicePageContent";
-import { SectionHeading } from "@/components/shared/SectionHeading";
 import { getServiceBySlug } from "@/data/services";
 import { createMetadata } from "@/lib/seo";
 
@@ -17,58 +15,43 @@ export const metadata = createMetadata({
 export default function FlooringPage() {
   return (
     <>
-      <HeroSection
-        compact
-        eyebrow="Δάπεδα & Επενδύσεις"
-        title={service.title}
-        description={service.summary}
-        image={service.image}
-        imageAlt={service.imageAlt}
+      <SplitServiceHero
         breadcrumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Υπηρεσίες", href: "/ypiresies" },
           { label: service.shortTitle },
         ]}
-        primaryCta={{
-          href: "/epikoinonia?service=dapeda-ependiseis",
-          label: "Ζητήστε Προσφορά",
-        }}
+        title={service.title}
+        description={service.summary}
+        image="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1600&q=80"
+        imageAlt="Σύγχρονες επενδύσεις σε χώρο υγιεινής"
+        ctaHref="/epikoinonia?service=dapeda-ependiseis"
       />
-      <ServicePageContent service={service} />
-
-      <section className="bg-white pb-20">
-        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            title="Ενδεικτική σύγκριση πριν / μετά"
-            description="Οι εικόνες είναι demo και δεν αντιστοιχούν σε πραγματικό έργο της εταιρείας."
-            className="mb-8"
-          />
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-              <Image
-                src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80"
-                alt="Ενδεικτική εικόνα πριν — demo"
-                fill
-                className="object-cover"
-              />
-              <span className="absolute left-3 top-3 rounded-full bg-charcoal/80 px-3 py-1 text-xs font-semibold text-white">
-                Πριν · Demo
-              </span>
-            </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-              <Image
-                src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1200&q=80"
-                alt="Ενδεικτική εικόνα μετά — demo"
-                fill
-                className="object-cover"
-              />
-              <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-charcoal">
-                Μετά · Demo
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ServicePageContent
+        service={service}
+        materialsGallery={[
+          {
+            label: "Πλακίδια",
+            src: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80",
+            alt: "Δείγμα πλακιδίων",
+          },
+          {
+            label: "Γρανίτης",
+            src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
+            alt: "Δείγμα γρανίτη",
+          },
+          {
+            label: "Μάρμαρο",
+            src: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80",
+            alt: "Δείγμα μαρμάρου",
+          },
+          {
+            label: "Επενδύσεις τοίχου",
+            src: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80",
+            alt: "Επένδυση τοίχου",
+          },
+        ]}
+      />
     </>
   );
 }

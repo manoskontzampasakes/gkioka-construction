@@ -5,46 +5,61 @@ import { QuoteRequestForm } from "@/components/forms/QuoteRequestForm";
 import { CTASection } from "@/components/sections/CTASection";
 import type { Service } from "@/data/services";
 
-export function ServicePageContent({ service }: { service: Service }) {
+export function ServicePageContent({
+  service,
+  materialsGallery,
+}: {
+  service: Service;
+  materialsGallery?: { src: string; alt: string; label: string }[];
+}) {
   return (
     <>
-      <section className="bg-white py-16 lg:py-24">
+      {materialsGallery?.length ? (
+        <section className="bg-white py-12 border-b border-charcoal/5">
+          <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {materialsGallery.map((item) => (
+                <div key={item.label} className="group">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      sizes="25vw"
+                      className="object-cover transition group-hover:scale-105"
+                    />
+                  </div>
+                  <p className="mt-2 text-sm font-semibold text-charcoal">
+                    {item.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <SectionHeading
-                eyebrow="Υπηρεσία"
+                eyebrow="Αναλυτικά"
                 title={service.title}
                 description={service.description}
               />
-
-              {service.benefits?.length ? (
-                <div className="mt-10">
-                  <h3 className="text-lg font-bold text-charcoal">Οφέλη</h3>
-                  <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                    {service.benefits.map((item) => (
-                      <li
-                        key={item}
-                        className="rounded-lg border border-charcoal/8 bg-surface px-4 py-3 text-sm text-charcoal"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
 
               <div className="mt-10">
                 <h3 className="text-lg font-bold text-charcoal">
                   Τυπικές εφαρμογές
                 </h3>
-                <ul className="mt-4 space-y-2">
+                <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                   {service.applications.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-muted"
+                      className="flex items-start gap-3 text-muted text-sm"
                     >
-                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gold shrink-0" />
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand shrink-0" />
                       {item}
                     </li>
                   ))}
@@ -57,28 +72,13 @@ export function ServicePageContent({ service }: { service: Service }) {
                   <ol className="mt-4 space-y-4">
                     {service.process.map((step, index) => (
                       <li key={step} className="flex gap-4">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-charcoal text-xs font-bold text-gold">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">
                           {String(index + 1).padStart(2, "0")}
                         </span>
-                        <p className="pt-1 text-muted">{step}</p>
+                        <p className="pt-1 text-muted text-sm">{step}</p>
                       </li>
                     ))}
                   </ol>
-                </div>
-              ) : null}
-
-              {service.materials?.length ? (
-                <div className="mt-10">
-                  <h3 className="text-lg font-bold text-charcoal">
-                    Υλικά & εφαρμογή
-                  </h3>
-                  <ul className="mt-4 space-y-2">
-                    {service.materials.map((item) => (
-                      <li key={item} className="text-muted">
-                        • {item}
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               ) : null}
             </div>
@@ -91,18 +91,18 @@ export function ServicePageContent({ service }: { service: Service }) {
       </section>
 
       {service.gallery?.length ? (
-        <section className="bg-surface py-16 lg:py-24">
+        <section className="bg-surface py-14 lg:py-20">
           <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
             <SectionHeading
               title="Ενδεικτικές φωτογραφίες"
               description="Οι εικόνες είναι ενδεικτικές και δεν παρουσιάζονται ως ολοκληρωμένα έργα της εταιρείας."
-              className="mb-10"
+              className="mb-8"
             />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {service.gallery.map((image) => (
                 <div
                   key={image.src}
-                  className="relative aspect-[4/3] overflow-hidden rounded-xl"
+                  className="relative aspect-[4/3] overflow-hidden rounded-lg"
                 >
                   <Image
                     src={image.src}
@@ -119,7 +119,7 @@ export function ServicePageContent({ service }: { service: Service }) {
       ) : null}
 
       {service.faqs?.length ? (
-        <section className="bg-white py-16 lg:py-24">
+        <section className="bg-white py-14 lg:py-20">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <SectionHeading title="Συχνές ερωτήσεις" className="mb-8" />
             <FAQAccordion items={service.faqs} />

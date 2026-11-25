@@ -18,7 +18,7 @@ export function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -29,20 +29,16 @@ export function Navbar() {
     setServicesOpen(false);
   }, [pathname]);
 
-  const solid = scrolled || pathname !== "/";
-
   return (
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-          solid
-            ? "bg-charcoal/95 backdrop-blur-md border-b border-white/10 shadow-soft"
-            : "bg-transparent",
+          "fixed inset-x-0 top-0 z-50 bg-charcoal transition-shadow",
+          scrolled && "shadow-soft border-b border-white/5",
         )}
       >
         <div className="mx-auto flex h-[72px] max-w-site items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <Logo light size="default" />
+          <Logo light />
 
           <nav className="hidden lg:flex items-center gap-1" aria-label="Κύρια πλοήγηση">
             {navLinks.map((link) => {
@@ -59,7 +55,7 @@ export function Navbar() {
                       className={cn(
                         "inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition",
                         pathname.startsWith("/ypiresies")
-                          ? "text-gold-light"
+                          ? "text-brand"
                           : "text-white/85 hover:text-white",
                       )}
                       aria-expanded={servicesOpen}
@@ -69,19 +65,19 @@ export function Navbar() {
                     </Link>
                     {servicesOpen ? (
                       <div className="absolute left-0 top-full pt-2">
-                        <div className="w-[320px] rounded-xl border border-white/10 bg-graphite p-2 shadow-card">
+                        <div className="w-[300px] rounded-lg border border-white/10 bg-graphite p-2 shadow-card">
                           {homeServices.slice(0, 8).map((service) => (
                             <Link
                               key={service.slug}
                               href={service.href}
-                              className="block rounded-lg px-3 py-2.5 text-sm text-white/85 hover:bg-white/5 hover:text-gold-light"
+                              className="block rounded-md px-3 py-2.5 text-sm text-white/85 hover:bg-white/5 hover:text-white"
                             >
                               {service.shortTitle}
                             </Link>
                           ))}
                           <Link
                             href="/ypiresies"
-                            className="mt-1 block rounded-lg px-3 py-2.5 text-sm font-semibold text-gold"
+                            className="mt-1 block rounded-md px-3 py-2.5 text-sm font-semibold text-brand"
                           >
                             Όλες οι υπηρεσίες →
                           </Link>
@@ -99,7 +95,7 @@ export function Navbar() {
                   className={cn(
                     "rounded-md px-3 py-2 text-sm font-medium transition",
                     pathname === link.href
-                      ? "text-gold-light"
+                      ? "text-brand"
                       : "text-white/85 hover:text-white",
                   )}
                 >
@@ -110,19 +106,11 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              className="hidden md:inline-flex border-gold/60 text-white hover:bg-gold hover:text-charcoal hover:border-gold"
-            >
+            <Button asChild size="sm" className="hidden md:inline-flex">
               <a href={formatPhoneHref(company.phone)}>
                 <Phone className="h-4 w-4" />
                 {company.phone}
               </a>
-            </Button>
-            <Button asChild size="sm" className="hidden sm:inline-flex">
-              <Link href="/epikoinonia">Προσφορά</Link>
             </Button>
             <button
               type="button"

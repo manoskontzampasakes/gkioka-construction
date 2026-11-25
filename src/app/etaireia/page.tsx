@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Award, Handshake, Wrench } from "lucide-react";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { FeatureIconRow } from "@/components/sections/FeatureIconRow";
 import { CTASection } from "@/components/sections/CTASection";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Button } from "@/components/ui/button";
@@ -31,10 +33,17 @@ export default function AboutPage() {
         ]}
       />
 
-      <section className="bg-white py-16 lg:py-24">
+      <section className="bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2 items-center">
             <div>
+              <Image
+                src={company.logoSrc}
+                alt={company.name}
+                width={240}
+                height={62}
+                className="h-12 w-auto object-contain mb-6"
+              />
               <SectionHeading
                 eyebrow="Εισαγωγή"
                 title={company.name}
@@ -43,11 +52,14 @@ export default function AboutPage() {
               <p className="mt-5 text-muted leading-relaxed">
                 {company.philosophy}
               </p>
+              <Button asChild className="mt-8">
+                <Link href="/epikoinonia">Επικοινωνήστε μαζί μας</Link>
+              </Button>
             </div>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-xl shadow-card">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg shadow-card">
               <Image
-                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80"
-                alt="Οργανωμένο κατασκευαστικό εργοτάξιο"
+                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
+                alt="Σύγχρονη αρχιτεκτονική"
                 fill
                 className="object-cover"
               />
@@ -56,58 +68,39 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-surface py-16 lg:py-24">
-        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            title="Φιλοσοφία εργασίας"
-            description="Τρεις πυλώνες που καθορίζουν τον τρόπο συνεργασίας μας."
-            className="mb-12"
-          />
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              {
-                title: "Ποιότητα",
-                text: "Προσεκτική εκτέλεση και σεβασμός στις λεπτομέρειες κάθε χώρου.",
-              },
-              {
-                title: "Αξιοπιστία",
-                text: "Σαφής ενημέρωση, οργανωμένος σχεδιασμός και συνέπεια στη συνεργασία.",
-              },
-              {
-                title: "Τεχνική προσέγγιση",
-                text: "Κάθε έργο αξιολογείται με βάση τις πραγματικές τεχνικές του ανάγκες.",
-              },
-            ].map((item) => (
-              <div
-                key={item.title}
-                className="rounded-xl border border-charcoal/8 bg-white p-7 shadow-soft"
-              >
-                <div className="h-1 w-10 bg-gold" />
-                <h3 className="mt-5 text-xl font-bold text-charcoal">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm text-muted leading-relaxed">
-                  {item.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FeatureIconRow
+        items={[
+          {
+            title: "Ποιότητα",
+            description: "Προσεκτική εκτέλεση και σεβασμός στις λεπτομέρειες.",
+            icon: Award,
+          },
+          {
+            title: "Αξιοπιστία",
+            description: "Σαφής ενημέρωση και οργανωμένη συνεργασία.",
+            icon: Handshake,
+          },
+          {
+            title: "Τεχνογνωσία",
+            description: "Τεχνική προσέγγιση προσαρμοσμένη στο έργο.",
+            icon: Wrench,
+          },
+        ]}
+      />
 
-      <section className="bg-white py-16 lg:py-24">
+      <section className="bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
           <SectionHeading
             title="Υπηρεσίες"
             description="Οι βασικές κατηγορίες δραστηριοτήτων της εταιρείας."
-            className="mb-10"
+            className="mb-8"
           />
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {homeServices.map((service) => (
               <Link
                 key={service.slug}
                 href={service.href}
-                className="rounded-lg border border-charcoal/10 px-5 py-4 text-sm font-medium text-charcoal transition hover:border-gold hover:text-gold"
+                className="rounded-lg border border-charcoal/10 px-5 py-4 text-sm font-medium text-charcoal transition hover:border-brand hover:text-brand"
               >
                 {service.title}
               </Link>
@@ -116,18 +109,18 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-charcoal py-16 lg:py-24">
+      <section className="bg-charcoal py-14 lg:py-20">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
           <SectionHeading
             light
             title="Τρόπος εργασίας"
             description="Από την επικοινωνία έως την παράδοση."
-            className="mb-12"
+            className="mb-10"
           />
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {processSteps.map((step) => (
               <div key={step.step}>
-                <p className="text-gold text-sm font-bold tracking-[0.2em]">
+                <p className="text-brand text-sm font-bold tracking-[0.2em]">
                   {step.step}
                 </p>
                 <h3 className="mt-3 text-lg font-bold text-white">
@@ -137,9 +130,6 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
-          <Button asChild className="mt-12">
-            <Link href="/epikoinonia">Επικοινωνήστε μαζί μας</Link>
-          </Button>
         </div>
       </section>
 

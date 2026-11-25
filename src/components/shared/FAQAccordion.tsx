@@ -22,9 +22,9 @@ export function FAQAccordion({
       {items.map((item, index) => (
         <Accordion.Item key={item.question} value={`item-${index}`}>
           <Accordion.Header>
-            <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 py-5 text-left text-base font-semibold text-charcoal transition hover:text-gold">
+            <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 py-5 text-left text-base font-semibold text-charcoal transition hover:text-brand">
               {item.question}
-              <ChevronDown className="h-5 w-5 shrink-0 text-gold transition-transform duration-200 group-data-[state=open]:rotate-180" />
+              <ChevronDown className="h-5 w-5 shrink-0 text-brand transition-transform duration-200 group-data-[state=open]:rotate-180" />
             </Accordion.Trigger>
           </Accordion.Header>
           <Accordion.Content className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">

@@ -17,7 +17,7 @@ export default function ProjectsPage() {
       <HeroSection
         compact
         eyebrow="Portfolio"
-        title="Έργα που μιλούν από μόνα τους."
+        title="Τα Έργα μας"
         description="Ενδεικτικές παρουσιάσεις κατηγοριών εργασιών. Όλα τα έργα σε αυτή τη σελίδα είναι demo περιεχόμενο."
         image="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80"
         imageAlt="Αρχιτεκτονικό έργο — ενδεικτική φωτογραφία"
@@ -27,17 +27,17 @@ export default function ProjectsPage() {
         ]}
       />
 
-      <section className="bg-white py-16 lg:py-24">
+      <section className="bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 rounded-lg border border-gold/30 bg-surface px-4 py-3 text-sm text-charcoal">
-            <strong className="text-gold">Σημείωση:</strong> Οι παρουσιάσεις
+          <div className="mb-6 rounded-lg border border-brand/25 bg-brand-soft px-4 py-3 text-sm text-charcoal">
+            <strong className="text-brand">Σημείωση:</strong> Οι παρουσιάσεις
             έργων είναι ενδεικτικές (demo) και δεν αντιπροσωπεύουν ολοκληρωμένα
             πραγματικά έργα της εταιρείας.
           </div>
           <SectionHeading
             title="Επιλεγμένες παρουσιάσεις"
             description="Φιλτράρετε ανά κατηγορία υπηρεσίας."
-            className="mb-10"
+            className="mb-8"
           />
           <ProjectGallery />
         </div>

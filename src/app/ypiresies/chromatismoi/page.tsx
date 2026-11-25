@@ -1,4 +1,6 @@
-import { HeroSection } from "@/components/sections/HeroSection";
+import { PaintBucket, Home, Brush, FlaskConical } from "lucide-react";
+import { SplitServiceHero } from "@/components/sections/SplitServiceHero";
+import { FeatureIconRow } from "@/components/sections/FeatureIconRow";
 import { ServicePageContent } from "@/components/sections/ServicePageContent";
 import { getServiceBySlug } from "@/data/services";
 import { createMetadata } from "@/lib/seo";
@@ -15,19 +17,25 @@ export const metadata = createMetadata({
 export default function PaintingPage() {
   return (
     <>
-      <HeroSection
-        compact
-        eyebrow="Ελαιοχρωματισμοί"
-        title={service.title}
-        description={service.summary}
-        image={service.image}
-        imageAlt={service.imageAlt}
+      <SplitServiceHero
         breadcrumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Υπηρεσίες", href: "/ypiresies" },
           { label: service.shortTitle },
         ]}
-        primaryCta={{ href: "/epikoinonia?service=chromatismoi", label: "Ζητήστε Προσφορά" }}
+        title={service.title}
+        description={service.summary}
+        image={service.image}
+        imageAlt={service.imageAlt}
+        ctaHref="/epikoinonia?service=chromatismoi"
+      />
+      <FeatureIconRow
+        items={[
+          { title: "Εσωτερικοί χρωματισμοί", icon: PaintBucket },
+          { title: "Εξωτερικοί χρωματισμοί", icon: Home },
+          { title: "Προετοιμασία επιφανειών", icon: Brush },
+          { title: "Κατάλληλα υλικά", icon: FlaskConical },
+        ]}
       />
       <ServicePageContent service={service} />
     </>

@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { HeroSection } from "@/components/sections/HeroSection";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { CTASection } from "@/components/sections/CTASection";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Button } from "@/components/ui/button";
 import {
@@ -37,129 +37,111 @@ export default async function ProjectDetailPage({ params }: Props) {
   if (!project) notFound();
 
   const related = getRelatedProjects(project.slug);
+  const gallery = project.gallery.length
+    ? project.gallery
+    : [{ src: project.coverImage, alt: project.coverAlt }];
 
   return (
     <>
-      <HeroSection
-        compact
-        eyebrow={project.categoryLabel}
-        title={project.title}
-        description={project.summary}
-        image={project.coverImage}
-        imageAlt={project.coverAlt}
-        breadcrumbs={[
-          { label: "Αρχική", href: "/" },
-          { label: "Έργα", href: "/erga" },
-          { label: project.title },
-        ]}
-        primaryCta={{ href: "/epikoinonia", label: "Ζητήστε Προσφορά" }}
-      />
+      <section className="bg-white pt-[72px]">
+        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+          <Breadcrumbs
+            items={[
+              { label: "Αρχική", href: "/" },
+              { label: "Έργα", href: "/erga" },
+              { label: project.title },
+            ]}
+          />
 
-      <section className="bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 rounded-lg border border-gold/30 bg-surface px-4 py-3 text-sm">
+          <div className="mb-6 rounded-lg border border-brand/25 bg-brand-soft px-4 py-3 text-sm">
             Αυτό είναι <strong>demo περιεχόμενο</strong> για παρουσίαση της
-            δομής σελίδας έργου. Δεν αντιπροσωπεύει ολοκληρωμένο πραγματικό έργο
-            της εταιρείας.
+            δομής σελίδας έργου.
           </div>
 
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <SectionHeading title="Περιγραφή" />
-              <p className="mt-4 text-muted leading-relaxed">
-                {project.description}
-              </p>
-
-              <h3 className="mt-10 text-lg font-bold text-charcoal">
-                Αντικείμενο εργασιών
-              </h3>
-              <ul className="mt-4 space-y-2">
-                {project.scope.map((item) => (
-                  <li key={item} className="flex gap-3 text-muted">
-                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gold shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              {project.location ? (
-                <p className="mt-8 text-sm text-muted">
-                  Τοποθεσία:{" "}
-                  <span className="font-medium text-charcoal">
-                    {project.location}
-                  </span>
-                </p>
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-8 space-y-4">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-lg">
+                <Image
+                  src={gallery[0]!.src}
+                  alt={gallery[0]!.alt}
+                  fill
+                  priority
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 66vw"
+                />
+              </div>
+              {gallery.length > 1 ? (
+                <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
+                  {gallery.slice(0, 4).map((image) => (
+                    <div
+                      key={image.src}
+                      className="relative aspect-[4/3] overflow-hidden rounded-md"
+                    >
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        fill
+                        className="object-cover"
+                        sizes="20vw"
+                      />
+                    </div>
+                  ))}
+                </div>
               ) : null}
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="rounded-xl border border-charcoal/10 bg-surface p-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
-                  Κατηγορία
+            <aside className="lg:col-span-4">
+              <div className="rounded-lg border border-charcoal/10 bg-surface p-6 sticky top-24">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">
+                  Στοιχεία έργου
                 </p>
-                <p className="mt-2 text-lg font-bold text-charcoal">
-                  {project.categoryLabel}
-                </p>
-                <Button asChild className="mt-6 w-full">
+                <h1 className="mt-3 text-2xl font-bold text-charcoal leading-snug">
+                  {project.title}
+                </h1>
+
+                <dl className="mt-6 space-y-4 text-sm">
+                  <div>
+                    <dt className="text-muted">Κατηγορία</dt>
+                    <dd className="mt-1 font-semibold text-charcoal">
+                      {project.categoryLabel}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted">Αντικείμενο εργασιών</dt>
+                    <dd className="mt-2">
+                      <ul className="space-y-1.5">
+                        {project.scope.map((item) => (
+                          <li key={item} className="flex gap-2 text-charcoal">
+                            <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-brand shrink-0" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted">Περιγραφή</dt>
+                    <dd className="mt-1 text-charcoal leading-relaxed">
+                      {project.description}
+                    </dd>
+                  </div>
+                </dl>
+
+                <Button asChild className="mt-8 w-full">
                   <Link href={`/epikoinonia?service=${project.category}`}>
-                    Ζητήστε παρόμοια προσφορά
+                    Ζητήστε Προσφορά
                   </Link>
                 </Button>
               </div>
-            </div>
+            </aside>
           </div>
-
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {project.gallery.map((image) => (
-              <div
-                key={image.src}
-                className="relative aspect-[4/3] overflow-hidden rounded-xl"
-              >
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover"
-                />
-              </div>
-            ))}
-          </div>
-
-          {project.beforeAfter ? (
-            <div className="mt-14">
-              <SectionHeading
-                title="Πριν / Μετά"
-                description="Ενδεικτικές εικόνες demo."
-                className="mb-6"
-              />
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-                  <Image
-                    src={project.beforeAfter.before.src}
-                    alt={project.beforeAfter.before.alt}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-                  <Image
-                    src={project.beforeAfter.after.src}
-                    alt={project.beforeAfter.after.alt}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-          ) : null}
         </div>
       </section>
 
-      <section className="bg-surface py-16 lg:py-24">
+      <section className="bg-surface py-14 lg:py-20">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
           <SectionHeading title="Σχετικές παρουσιάσεις" className="mb-8" />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
               <ProjectCard key={item.slug} project={item} />
             ))}

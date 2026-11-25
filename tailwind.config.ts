@@ -11,31 +11,31 @@ export default {
       colors: {
         charcoal: "#171A1F",
         graphite: "#252A30",
-        gold: {
-          DEFAULT: "#C99B50",
-          light: "#E2BC78",
+        brand: {
+          DEFAULT: "#D71921",
+          dark: "#A6262C",
+          soft: "#F8E8E9",
         },
-        surface: "#F7F7F5",
-        muted: "#8B9098",
+        /** @deprecated alias — prefer brand */
+        gold: {
+          DEFAULT: "#D71921",
+          light: "#E0454C",
+        },
+        surface: "#F5F5F5",
+        muted: "#6B7280",
       },
       fontFamily: {
         sans: ["var(--font-manrope)", "system-ui", "sans-serif"],
       },
       maxWidth: {
-        site: "1280px",
+        site: "1200px",
       },
       boxShadow: {
-        card: "0 8px 30px rgba(23, 26, 31, 0.08)",
-        soft: "0 4px 20px rgba(23, 26, 31, 0.06)",
+        card: "0 8px 28px rgba(23, 26, 31, 0.08)",
+        soft: "0 4px 16px rgba(23, 26, 31, 0.06)",
       },
-      keyframes: {
-        "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(16px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-      },
-      animation: {
-        "fade-up": "fade-up 0.7s ease-out both",
+      borderRadius: {
+        btn: "6px",
       },
     },
   },

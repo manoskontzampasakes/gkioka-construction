@@ -1,4 +1,11 @@
-import { HeroSection } from "@/components/sections/HeroSection";
+import {
+  Home,
+  Paintbrush,
+  ShieldCheck,
+  Layers,
+} from "lucide-react";
+import { SplitServiceHero } from "@/components/sections/SplitServiceHero";
+import { FeatureIconRow } from "@/components/sections/FeatureIconRow";
 import { ServicePageContent } from "@/components/sections/ServicePageContent";
 import { getServiceBySlug } from "@/data/services";
 import { createMetadata } from "@/lib/seo";
@@ -15,19 +22,25 @@ export const metadata = createMetadata({
 export default function ThermalInsulationPage() {
   return (
     <>
-      <HeroSection
-        compact
-        eyebrow="Θερμομονώσεις"
-        title={service.title}
-        description={service.summary}
-        image={service.image}
-        imageAlt={service.imageAlt}
+      <SplitServiceHero
         breadcrumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Υπηρεσίες", href: "/ypiresies" },
           { label: service.shortTitle },
         ]}
-        primaryCta={{ href: "/epikoinonia?service=thermomonoseis", label: "Ζητήστε Προσφορά" }}
+        title={service.title}
+        description={service.summary}
+        image={service.image}
+        imageAlt={service.imageAlt}
+        ctaHref="/epikoinonia?service=thermomonoseis"
+      />
+      <FeatureIconRow
+        items={[
+          { title: "Αναβάθμιση κελύφους", icon: Home },
+          { title: "Προστασία τοίχων", icon: ShieldCheck },
+          { title: "Αισθητική όψης", icon: Paintbrush },
+          { title: "Ανθεκτική εφαρμογή", icon: Layers },
+        ]}
       />
       <ServicePageContent service={service} />
     </>

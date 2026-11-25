@@ -29,7 +29,7 @@ export function MobileNavigation({
       />
       <div className="absolute inset-y-0 right-0 w-full max-w-sm bg-charcoal text-white shadow-2xl flex flex-col">
         <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
-          <p className="text-sm font-semibold tracking-[0.16em] text-gold-light">
+          <p className="text-sm font-semibold tracking-[0.16em] text-brand">
             ΜΕΝΟΥ
           </p>
           <button
@@ -52,7 +52,7 @@ export function MobileNavigation({
                   className={cn(
                     "block rounded-md px-3 py-3 text-base font-medium transition",
                     pathname === link.href
-                      ? "bg-white/10 text-gold-light"
+                      ? "bg-white/10 text-brand"
                       : "text-white hover:bg-white/5",
                   )}
                 >
@@ -63,7 +63,7 @@ export function MobileNavigation({
           </ul>
 
           <div className="mt-8">
-            <p className="px-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+            <p className="px-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
               Υπηρεσίες
             </p>
             <ul className="mt-3 space-y-1">

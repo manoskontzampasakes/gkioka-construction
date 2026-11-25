@@ -44,14 +44,14 @@ export default function ContactPage() {
                     href={formatPhoneHref(company.phone)}
                     className="flex gap-3 group"
                   >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 text-gold">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-brand/40 text-brand">
                       <Phone className="h-4 w-4" />
                     </span>
                     <span>
                       <span className="block text-xs uppercase tracking-wider text-muted">
                         Τηλέφωνο
                       </span>
-                      <span className="font-semibold text-charcoal group-hover:text-gold transition">
+                      <span className="font-semibold text-charcoal group-hover:text-brand transition">
                         {company.phone}
                       </span>
                     </span>
@@ -62,21 +62,21 @@ export default function ContactPage() {
                     href={`mailto:${company.email}`}
                     className="flex gap-3 group"
                   >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 text-gold">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-brand/40 text-brand">
                       <Mail className="h-4 w-4" />
                     </span>
                     <span>
                       <span className="block text-xs uppercase tracking-wider text-muted">
                         Email
                       </span>
-                      <span className="font-semibold text-charcoal group-hover:text-gold transition">
+                      <span className="font-semibold text-charcoal group-hover:text-brand transition">
                         {company.email}
                       </span>
                     </span>
                   </a>
                 </li>
                 <li className="flex gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 text-gold">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-brand/40 text-brand">
                     <MapPin className="h-4 w-4" />
                   </span>
                   <span>
@@ -89,7 +89,7 @@ export default function ContactPage() {
                   </span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 text-gold">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-brand/40 text-brand">
                     <Clock className="h-4 w-4" />
                   </span>
                   <span>
@@ -119,7 +119,7 @@ export default function ContactPage() {
                   href={company.mapLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block bg-surface px-4 py-2 text-xs text-muted hover:text-gold"
+                  className="block bg-surface px-4 py-2 text-xs text-muted hover:text-brand"
                 >
                   Άνοιγμα στο OpenStreetMap →
                 </a>

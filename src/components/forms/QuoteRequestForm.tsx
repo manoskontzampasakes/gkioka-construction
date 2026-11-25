@@ -66,12 +66,12 @@ export function QuoteRequestForm({
     return (
       <div
         className={cn(
-          "rounded-xl border border-gold/30 bg-surface p-8 text-center",
+          "rounded-xl border border-brand/40 bg-surface p-8 text-center",
           className,
         )}
         role="status"
       >
-        <CheckCircle2 className="mx-auto h-12 w-12 text-gold" />
+        <CheckCircle2 className="mx-auto h-12 w-12 text-brand" />
         <h3 className="mt-4 text-xl font-bold text-charcoal">
           Το αίτημά σας καταχωρήθηκε
         </h3>
@@ -173,7 +173,7 @@ export function QuoteRequestForm({
             name="serviceCategory"
             required
             defaultValue={defaultService ?? ""}
-            className="flex h-12 w-full rounded-md border border-charcoal/15 bg-white px-4 text-sm text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
+            className="flex h-12 w-full rounded-md border border-charcoal/15 bg-white px-4 text-sm text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
             aria-invalid={!!fieldErrors.serviceCategory}
           >
             <option value="" disabled>
@@ -238,7 +238,7 @@ export function QuoteRequestForm({
           name="privacyConsent"
           value="true"
           required
-          className="mt-1 h-4 w-4 rounded border-charcoal/30 text-gold focus:ring-gold"
+          className="mt-1 h-4 w-4 rounded border-charcoal/30 text-brand focus:ring-brand"
         />
         <span>
           Συμφωνώ με την επεξεργασία των προσωπικών μου δεδομένων για την

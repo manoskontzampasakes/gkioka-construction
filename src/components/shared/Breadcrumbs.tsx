@@ -1,12 +1,26 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export type Crumb = { label: string; href?: string };
 
-export function Breadcrumbs({ items }: { items: Crumb[] }) {
+export function Breadcrumbs({
+  items,
+  className,
+  light = false,
+}: {
+  items: Crumb[];
+  className?: string;
+  light?: boolean;
+}) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-6">
-      <ol className="flex flex-wrap items-center gap-1 text-sm text-white/70">
+    <nav aria-label="Breadcrumb" className={cn("mb-4", className)}>
+      <ol
+        className={cn(
+          "flex flex-wrap items-center gap-1 text-sm",
+          light ? "text-white/70" : "text-muted",
+        )}
+      >
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (
@@ -17,13 +31,18 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
               {item.href && !isLast ? (
                 <Link
                   href={item.href}
-                  className="hover:text-gold-light transition-colors"
+                  className={cn(
+                    "transition-colors",
+                    light ? "hover:text-white" : "hover:text-brand",
+                  )}
                 >
                   {item.label}
                 </Link>
               ) : (
                 <span
-                  className={isLast ? "text-white font-medium" : undefined}
+                  className={cn(
+                    isLast && (light ? "text-white font-medium" : "text-charcoal font-medium"),
+                  )}
                   aria-current={isLast ? "page" : undefined}
                 >
                   {item.label}

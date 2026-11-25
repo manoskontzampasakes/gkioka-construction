@@ -16,7 +16,7 @@ export function LoadingState({
       role="status"
       aria-live="polite"
     >
-      <span className="h-10 w-10 animate-spin rounded-full border-2 border-gold/30 border-t-gold" />
+      <span className="h-10 w-10 animate-spin rounded-full border-2 border-brand/40 border-t-brand" />
       <p className="text-sm">{label}</p>
     </div>
   );

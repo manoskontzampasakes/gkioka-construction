@@ -11,6 +11,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { ServiceGrid } from "@/components/sections/ServiceGrid";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { CTASection } from "@/components/sections/CTASection";
+import { FeatureIconRow } from "@/components/sections/FeatureIconRow";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { company, processSteps, trustHighlights } from "@/data/company";
@@ -38,7 +39,6 @@ export default function HomePage() {
       <HeroSection
         eyebrow="Ολοκληρωμένες κατασκευαστικές λύσεις"
         title="Αναβαθμίζουμε τον χώρο σας."
-        titleAccent="χώρο"
         description="Θερμομονώσεις, ανακαινίσεις, επενδύσεις, χρωματισμοί και εξειδικευμένες κατασκευαστικές εργασίες με ποιότητα, συνέπεια και τεχνογνωσία."
         image="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80"
         imageAlt="Σύγχρονη κατοικία με αρχιτεκτονικό φωτισμό"
@@ -46,38 +46,21 @@ export default function HomePage() {
         secondaryCta={{ href: "/epikoinonia", label: "Ζητήστε Προσφορά" }}
       />
 
-      <section className="bg-graphite">
-        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {trustHighlights.map((item) => {
-              const Icon = trustIcons[item.icon];
-              return (
-                <div key={item.title} className="flex gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold">
-                    <Icon className="h-5 w-5" strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-white">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-white/55 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <FeatureIconRow
+        items={trustHighlights.map((item) => ({
+          title: item.title,
+          description: item.description,
+          icon: trustIcons[item.icon],
+        }))}
+      />
 
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Υπηρεσίες"
             title="Ολοκληρωμένες λύσεις για κάθε κατασκευαστική ανάγκη."
             description="Από τη θερμομόνωση και τις εσωτερικές διαμορφώσεις έως σκυροδέματα, ικριώματα και υδραυλικά."
-            className="mb-12"
+            className="mb-10"
           />
           <ServiceGrid services={homeServices} />
           <div className="mt-10 text-center">
@@ -91,10 +74,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-surface py-20 lg:py-28">
+      <section className="bg-surface py-16 lg:py-24">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-xl shadow-card">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg shadow-card order-2 lg:order-1">
               <Image
                 src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80"
                 alt="Κατασκευαστικές εργασίες σε εργοτάξιο"
@@ -103,16 +86,14 @@ export default function HomePage() {
                 className="object-cover"
               />
             </div>
-            <div>
-              <div className="mb-6">
-                <Image
-                  src={company.logoSrc}
-                  alt={company.name}
-                  width={280}
-                  height={72}
-                  className="h-14 sm:h-16 w-auto object-contain object-left"
-                />
-              </div>
+            <div className="order-1 lg:order-2">
+              <Image
+                src={company.logoSrc}
+                alt={company.name}
+                width={260}
+                height={66}
+                className="h-12 w-auto object-contain mb-6"
+              />
               <SectionHeading
                 eyebrow="Η Εταιρεία"
                 title={company.name}
@@ -137,7 +118,7 @@ export default function HomePage() {
                   },
                 ].map((item) => (
                   <li key={item.title} className="flex gap-4">
-                    <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-gold" />
+                    <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand" />
                     <div>
                       <p className="font-semibold text-charcoal">{item.title}</p>
                       <p className="text-sm text-muted">{item.text}</p>
@@ -156,9 +137,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-white py-20 lg:py-28">
+      <section className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between mb-12">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between mb-10">
             <SectionHeading
               eyebrow="Έργα"
               title="Έργα που μιλούν από μόνα τους."
@@ -171,7 +152,7 @@ export default function HomePage() {
               </Link>
             </Button>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {projects.slice(0, 4).map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
@@ -179,21 +160,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-surface py-20 lg:py-28">
+      <section className="bg-surface py-16 lg:py-24">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Διαδικασία"
             title="Από την ιδέα στην υλοποίηση."
             description="Μια καθαρή ροή συνεργασίας από την πρώτη επικοινωνία έως την παράδοση."
-            className="mb-14"
+            className="mb-12"
           />
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {processSteps.map((step, index) => (
               <div key={step.step} className="relative">
                 {index < processSteps.length - 1 ? (
-                  <div className="hidden lg:block absolute top-6 left-[calc(100%-8px)] w-[calc(100%-24px)] h-px bg-gold/40" />
+                  <div className="hidden lg:block absolute top-5 left-[calc(100%-8px)] w-[calc(100%-24px)] h-px bg-brand/30" />
                 ) : null}
-                <div className="text-gold text-sm font-bold tracking-[0.2em]">
+                <div className="text-brand text-sm font-bold tracking-[0.2em]">
                   {step.step}
                 </div>
                 <h3 className="mt-3 text-xl font-bold text-charcoal">

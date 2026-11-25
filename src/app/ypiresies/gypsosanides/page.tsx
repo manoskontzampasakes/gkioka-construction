@@ -1,4 +1,6 @@
-import { HeroSection } from "@/components/sections/HeroSection";
+import { LayoutGrid, Lightbulb, Volume2, Sparkles } from "lucide-react";
+import { SplitServiceHero } from "@/components/sections/SplitServiceHero";
+import { FeatureIconRow } from "@/components/sections/FeatureIconRow";
 import { ServicePageContent } from "@/components/sections/ServicePageContent";
 import { getServiceBySlug } from "@/data/services";
 import { createMetadata } from "@/lib/seo";
@@ -15,19 +17,25 @@ export const metadata = createMetadata({
 export default function DrywallPage() {
   return (
     <>
-      <HeroSection
-        compact
-        eyebrow="Γυψοσανίδες & Ψευδοροφές"
-        title={service.title}
-        description={service.summary}
-        image={service.image}
-        imageAlt={service.imageAlt}
+      <SplitServiceHero
         breadcrumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Υπηρεσίες", href: "/ypiresies" },
           { label: service.shortTitle },
         ]}
-        primaryCta={{ href: "/epikoinonia?service=gypsosanides", label: "Ζητήστε Προσφορά" }}
+        title={service.title}
+        description={service.summary}
+        image={service.image}
+        imageAlt={service.imageAlt}
+        ctaHref="/epikoinonia?service=gypsosanides"
+      />
+      <FeatureIconRow
+        items={[
+          { title: "Διαμόρφωση χώρου", icon: LayoutGrid },
+          { title: "Κρυφός φωτισμός", icon: Lightbulb },
+          { title: "Ηχομόνωση", icon: Volume2 },
+          { title: "Σύγχρονος σχεδιασμός", icon: Sparkles },
+        ]}
       />
       <ServicePageContent service={service} />
     </>

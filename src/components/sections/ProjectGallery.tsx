@@ -23,10 +23,10 @@ export function ProjectGallery() {
             type="button"
             onClick={() => setFilter(item.value)}
             className={cn(
-              "rounded-full border px-4 py-2 text-sm font-medium transition",
+              "rounded-full border px-4 py-2 text-sm font-semibold transition",
               filter === item.value
-                ? "border-gold bg-gold text-charcoal"
-                : "border-charcoal/15 bg-white text-charcoal hover:border-gold hover:text-gold",
+                ? "border-brand bg-brand text-white"
+                : "border-charcoal/15 bg-white text-charcoal hover:border-brand hover:text-brand",
             )}
           >
             {item.label}
@@ -40,7 +40,7 @@ export function ProjectGallery() {
           description="Δοκιμάστε άλλη κατηγορία φίλτρου."
         />
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}

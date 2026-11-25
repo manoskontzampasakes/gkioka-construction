@@ -4,17 +4,20 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-btn text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        gold: "bg-gold text-charcoal hover:bg-gold-light shadow-soft",
+        brand: "bg-brand text-white hover:bg-brand-dark shadow-soft",
+        gold: "bg-brand text-white hover:bg-brand-dark shadow-soft",
         outline:
-          "border border-white/70 bg-transparent text-white hover:bg-white/10",
+          "border border-white/80 bg-transparent text-white hover:bg-white/10",
         dark: "bg-charcoal text-white hover:bg-graphite",
         ghost: "bg-transparent text-charcoal hover:bg-surface",
         outlineDark:
-          "border border-charcoal/20 bg-transparent text-charcoal hover:border-gold hover:text-gold",
+          "border border-charcoal/20 bg-transparent text-charcoal hover:border-brand hover:text-brand",
+        outlineBrand:
+          "border border-brand bg-transparent text-brand hover:bg-brand hover:text-white",
       },
       size: {
         default: "h-12 px-6 py-3",
@@ -24,7 +27,7 @@ const buttonVariants = cva(
       },
     },
     defaultVariants: {
-      variant: "gold",
+      variant: "brand",
       size: "default",
     },
   },

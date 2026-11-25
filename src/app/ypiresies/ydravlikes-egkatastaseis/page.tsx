@@ -1,4 +1,6 @@
-import { HeroSection } from "@/components/sections/HeroSection";
+import { Droplets, Waves, Wrench, RefreshCw } from "lucide-react";
+import { SplitServiceHero } from "@/components/sections/SplitServiceHero";
+import { FeatureIconRow } from "@/components/sections/FeatureIconRow";
 import { ServicePageContent } from "@/components/sections/ServicePageContent";
 import { getServiceBySlug } from "@/data/services";
 import { createMetadata } from "@/lib/seo";
@@ -15,22 +17,25 @@ export const metadata = createMetadata({
 export default function PlumbingPage() {
   return (
     <>
-      <HeroSection
-        compact
-        eyebrow="Υδραυλικές εγκαταστάσεις"
-        title={service.title}
-        description={service.summary}
-        image={service.image}
-        imageAlt={service.imageAlt}
+      <SplitServiceHero
         breadcrumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Υπηρεσίες", href: "/ypiresies" },
           { label: service.shortTitle },
         ]}
-        primaryCta={{
-          href: "/epikoinonia?service=ydravlikes-egkatastaseis",
-          label: "Ζητήστε Προσφορά",
-        }}
+        title={service.title}
+        description={service.summary}
+        image={service.image}
+        imageAlt={service.imageAlt}
+        ctaHref="/epikoinonia?service=ydravlikes-egkatastaseis"
+      />
+      <FeatureIconRow
+        items={[
+          { title: "Ύδρευση", icon: Droplets },
+          { title: "Αποχέτευση", icon: Waves },
+          { title: "Νέες εγκαταστάσεις", icon: Wrench },
+          { title: "Ανακαίνιση δικτύων", icon: RefreshCw },
+        ]}
       />
       <ServicePageContent service={service} />
     </>

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 4317",
-    "build": "next build && node scripts/migrate.mjs",
+    "build": "next build --webpack && node scripts/migrate.mjs",
     "start": "next start -p 4317",
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",

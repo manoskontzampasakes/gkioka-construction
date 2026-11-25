@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HeroSection } from "@/components/sections/HeroSection";
+import { SplitServiceHero } from "@/components/sections/SplitServiceHero";
 import { CTASection } from "@/components/sections/CTASection";
 import { QuoteRequestForm } from "@/components/forms/QuoteRequestForm";
 import { SectionHeading } from "@/components/shared/SectionHeading";
@@ -21,87 +21,71 @@ export const metadata = createMetadata({
 export default function ConcreteScaffoldingPage() {
   return (
     <>
-      <HeroSection
-        compact
-        eyebrow="Κατασκευαστικές εργασίες"
-        title="Σκυροδέματα & Ικριώματα"
-        description="Δύο διακριτές υπηρεσίες με έμφαση στην οργάνωση εργοταξίου, την τεχνική διαδικασία και την ασφαλή εκτέλεση."
-        image={scaffolding.image}
-        imageAlt="Ικριώματα και κατασκευαστικές εργασίες"
+      <SplitServiceHero
         breadcrumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Υπηρεσίες", href: "/ypiresies" },
           { label: "Σκυροδέματα & Ικριώματα" },
         ]}
+        title="Σκυροδέματα & Ικριώματα"
+        description="Δύο διακριτές υπηρεσίες με έμφαση στην οργάνωση εργοταξίου, την τεχνική διαδικασία και την ασφαλή εκτέλεση."
+        image={scaffolding.image}
+        imageAlt="Ικριώματα και κατασκευαστικές εργασίες"
       />
 
-      <section id="skyrodemata" className="bg-white py-16 lg:py-24 scroll-mt-24">
+      <section className="bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-2 items-center">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-              <Image
-                src={concrete.image}
-                alt={concrete.imageAlt}
-                fill
-                className="object-cover"
-              />
-            </div>
-            <div>
-              <SectionHeading
-                eyebrow="01"
-                title={concrete.title}
-                description={concrete.description}
-              />
-              <ul className="mt-6 space-y-2">
-                {concrete.applications.map((item) => (
-                  <li key={item} className="text-muted">
-                    • {item}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 text-sm text-muted">
-                Η έμφαση δίνεται στην οργανωμένη προετοιμασία και την τεχνική
-                εκτέλεση — χωρίς μη τεκμηριωμένους ισχυρισμούς πιστοποιήσεων.
-              </p>
-            </div>
+          <div className="grid gap-6 lg:grid-cols-2">
+            {[
+              { service: concrete, id: "skyrodemata" },
+              { service: scaffolding, id: "ikriomata" },
+            ].map(({ service, id }) => (
+              <article
+                key={id}
+                id={id}
+                className="overflow-hidden rounded-lg border border-charcoal/10 bg-surface scroll-mt-24"
+              >
+                <div className="relative aspect-[16/10]">
+                  <Image
+                    src={service.image}
+                    alt={service.imageAlt}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <div className="p-6 sm:p-8">
+                  <h2 className="text-2xl font-bold text-charcoal">
+                    {service.title}
+                  </h2>
+                  <p className="mt-3 text-muted leading-relaxed">
+                    {service.description}
+                  </p>
+                  <ul className="mt-4 space-y-1.5">
+                    {service.applications.map((item) => (
+                      <li key={item} className="text-sm text-muted">
+                        • {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <Button asChild className="mt-6">
+                    <Link href={`/epikoinonia?service=${service.slug}`}>
+                      Ζητήστε Προσφορά
+                    </Link>
+                  </Button>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section id="ikriomata" className="bg-surface py-16 lg:py-24 scroll-mt-24">
-        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-2 items-center">
-            <div className="lg:order-2 relative aspect-[4/3] overflow-hidden rounded-xl">
-              <Image
-                src={scaffolding.image}
-                alt={scaffolding.imageAlt}
-                fill
-                className="object-cover"
-              />
-            </div>
-            <div className="lg:order-1">
-              <SectionHeading
-                eyebrow="02"
-                title={scaffolding.title}
-                description={scaffolding.description}
-              />
-              <ul className="mt-6 space-y-2">
-                {scaffolding.applications.map((item) => (
-                  <li key={item} className="text-muted">
-                    • {item}
-                  </li>
-                ))}
-              </ul>
-              <Button asChild className="mt-8" variant="outlineDark">
-                <Link href="/epikoinonia?service=ikriomata">Ζητήστε Προσφορά</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white py-16 lg:py-24">
+      <section className="bg-surface py-14 lg:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            title="Αίτημα προσφοράς"
+            description="Περιγράψτε τις ανάγκες του έργου σας."
+            className="mb-8"
+          />
           <QuoteRequestForm defaultService="skyrodemata" />
         </div>
       </section>

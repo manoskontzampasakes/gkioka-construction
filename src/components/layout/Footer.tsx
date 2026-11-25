@@ -18,7 +18,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
               Πλοήγηση
             </h3>
             <ul className="mt-4 space-y-2.5">
@@ -36,7 +36,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
               Υπηρεσίες
             </h3>
             <ul className="mt-4 space-y-2.5">
@@ -54,7 +54,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
               Επικοινωνία
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-white/70">
@@ -63,7 +63,7 @@ export function Footer() {
                   href={formatPhoneHref(company.phone)}
                   className="inline-flex items-center gap-2 hover:text-white"
                 >
-                  <Phone className="h-4 w-4 text-gold" />
+                  <Phone className="h-4 w-4 text-brand" />
                   {company.phone}
                 </a>
               </li>
@@ -72,12 +72,12 @@ export function Footer() {
                   href={`mailto:${company.email}`}
                   className="inline-flex items-center gap-2 hover:text-white"
                 >
-                  <Mail className="h-4 w-4 text-gold" />
+                  <Mail className="h-4 w-4 text-brand" />
                   {company.email}
                 </a>
               </li>
               <li className="inline-flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 text-gold shrink-0" />
+                <MapPin className="mt-0.5 h-4 w-4 text-brand shrink-0" />
                 <span>{company.address}</span>
               </li>
             </ul>
