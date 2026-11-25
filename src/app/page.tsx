@@ -104,13 +104,13 @@ export default function HomePage() {
               />
             </div>
             <div>
-              <div className="mb-6 inline-flex rounded-lg bg-white p-3 shadow-soft border border-charcoal/5">
+              <div className="mb-6">
                 <Image
                   src={company.logoSrc}
                   alt={company.name}
-                  width={220}
-                  height={95}
-                  className="h-auto w-[200px] sm:w-[220px] object-contain"
+                  width={280}
+                  height={72}
+                  className="h-14 sm:h-16 w-auto object-contain object-left"
                 />
               </div>
               <SectionHeading

@@ -8,37 +8,29 @@ export function Logo({
   size = "default",
 }: {
   className?: string;
-  /** When true, logo sits on a dark background — use a light plate for contrast */
+  /** true = used on dark backgrounds → light logo variant */
   light?: boolean;
-  size?: "default" | "lg";
+  size?: "default" | "lg" | "sm";
 }) {
-  const height = size === "lg" ? 52 : 40;
-  const width = Math.round(height * (305 / 132));
+  const heights = { sm: 32, default: 42, lg: 64 } as const;
+  const height = heights[size];
+  const src = light ? "/images/logo-light.png" : "/images/logo.png";
 
   return (
     <Link
       href="/"
-      className={cn("inline-flex items-center group shrink-0", className)}
+      className={cn("inline-flex items-center shrink-0", className)}
       aria-label="ΓΚΙΟΚΑ Ε. Construction — Αρχική"
     >
-      <span
-        className={cn(
-          "relative inline-flex items-center justify-center overflow-hidden",
-          light
-            ? "rounded-md bg-white px-2.5 py-1.5 shadow-soft"
-            : "rounded-md",
-        )}
-      >
-        <Image
-          src="/images/logo-gkioka.png"
-          alt="ΓΚΙΟΚΑ Ε. Construction"
-          width={width}
-          height={height}
-          className="h-auto w-auto object-contain"
-          style={{ height, width: "auto" }}
-          priority
-        />
-      </span>
+      <Image
+        src={src}
+        alt="ΓΚΙΟΚΑ Ε. Construction"
+        width={Math.round(height * (1400 / 356))}
+        height={height}
+        className="h-auto w-auto object-contain object-left"
+        style={{ height, width: "auto", maxWidth: size === "lg" ? 280 : 200 }}
+        priority
+      />
     </Link>
   );
 }

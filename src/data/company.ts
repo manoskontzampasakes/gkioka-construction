@@ -2,7 +2,9 @@ export const company = {
   name: "ΓΚΙΟΚΑ Ε. Construction",
   legalName: "Γκιοκά Ε. Construction",
   tagline: "Ολοκληρωμένες κατασκευαστικές λύσεις",
-  logoSrc: "/images/logo-gkioka.png",
+  logoSrc: "/images/logo.png",
+  logoLightSrc: "/images/logo-light.png",
+
   phone: process.env.NEXT_PUBLIC_COMPANY_PHONE ?? "210 123 4567",
   email: process.env.NEXT_PUBLIC_COMPANY_EMAIL ?? "info@gkiokaconstruction.gr",
   address:

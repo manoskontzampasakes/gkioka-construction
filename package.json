@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "migrate": "node scripts/migrate.mjs",
     "deploy:vercel": "node scripts/deploy-vercel.mjs",
-    "env:init": "node -e \"const fs=require('fs'); if(!fs.existsSync('.env.local')){fs.copyFileSync('.env.example','.env.local'); console.log('Created .env.local');} else { console.log('.env.local already exists'); }\""
+    "env:init": "node -e \"const fs=require('fs'); if(!fs.existsSync('.env.local')){fs.copyFileSync('.env.example','.env.local'); console.log('Created .env.local');} else { console.log('.env.local already exists'); }\"",
+    "build:logo": "node scripts/build-logo.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.0",
@@ -35,6 +36,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^20",
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
