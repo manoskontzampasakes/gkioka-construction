@@ -1,42 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="280" viewBox="0 0 1120 280">
-  <g transform="translate(20,18) scale(1.02)">
+  <g transform="translate(10,12) scale(1.02)">
     
-  <!-- Left mono-pitch volume -->
-  <path d="M18 48 L78 22 L78 214 L18 214 Z"
-        fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
-  <path d="M18 48 L78 22 L78 118 L18 118 Z" fill="#A6262C"/>
-  <path d="M18 48 L78 22 L78 214 L18 214 Z"
-        fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Outer combined dark silhouette (left tower + house) -->
+  <path d="
+    M 24 48
+    L 90 14
+    L 90 96
+    L 158 20
+    L 230 96
+    L 230 210
+    L 24 210
+    Z
+  " fill="#FFFFFF" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="miter"/>
 
-  <!-- Right gabled house -->
-  <path d="M70 96 L148 28 L226 96 L226 214 L70 214 Z"
-        fill="#FFFFFF" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Shared divider -->
+  <line x1="90" y1="14" x2="90" y2="210"
+        stroke="#FFFFFF" stroke-width="12" stroke-linecap="square"/>
 
-  <!-- Red base accent under both -->
-  <rect x="28" y="198" width="182" height="10" fill="#A6262C"/>
-  <line x1="18" y1="214" x2="226" y2="214" stroke="#FFFFFF" stroke-width="10" stroke-linecap="square"/>
+  <!-- Left tower red fill (inset — white channel around it) -->
+  <path d="
+    M 35 62
+    L 79 35
+    L 79 191
+    L 35 191
+    Z
+  " fill="#A6262C"/>
 
-  <!-- Blocky G: right stem doubles as house right wall -->
-  <g stroke="#1B1F24" stroke-width="14" stroke-linecap="square" stroke-linejoin="miter" fill="none">
-    <!-- left stem -->
-    <path d="M108 118 V186"/>
-    <!-- top -->
-    <path d="M108 118 H188"/>
-    <!-- bottom -->
-    <path d="M108 186 H188"/>
-    <!-- upper right stem -->
-    <path d="M188 118 V142"/>
-    <!-- lower right stem -->
-    <path d="M188 162 V186"/>
-    <!-- inward spur -->
-    <path d="M188 162 H148"/>
+  <!-- House red inner stroke (roof + right + base), inset from dark frame -->
+  <path d="
+    M 97 100
+    L 158 28
+    L 223 100
+    L 223 191
+    L 97 191
+  " fill="none" stroke="#A6262C" stroke-width="8" stroke-linejoin="miter" stroke-linecap="square"/>
+
+  <!-- Blocky G -->
+  <g fill="none" stroke="#1B1F24" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M112 118 V178"/>
+    <path d="M112 118 H202"/>
+    <path d="M112 178 H202"/>
+    <path d="M202 118 V138"/>
+    <path d="M202 154 V178"/>
+    <path d="M202 154 H152"/>
   </g>
 
+  <!-- Restroke outer silhouette on top -->
+  <path d="
+    M 24 48
+    L 90 14
+    L 90 96
+    L 158 20
+    L 230 96
+    L 230 210
+    L 24 210
+    Z
+  " fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="miter"/>
+  <line x1="90" y1="14" x2="90" y2="210"
+        stroke="#FFFFFF" stroke-width="12" stroke-linecap="square"/>
+
   </g>
-  <g transform="translate(300,44)">
-    <text x="0" y="84" fill="#FFFFFF" font-family="DejaVu Sans" font-size="92" font-weight="700" letter-spacing="2">ΓΚΙΟΚΑ Ε.</text>
-    <rect x="0" y="112" width="700" height="66" rx="2" fill="#FFFFFF"/>
-    <text x="350" y="156" fill="#1B1F24" font-family="DejaVu Sans" font-size="40" font-weight="700" letter-spacing="3" text-anchor="middle">Construction</text>
+  <g transform="translate(288,42)">
+    <text x="0" y="84" fill="#FFFFFF" font-family="DejaVu Sans" font-size="88" font-weight="700" letter-spacing="1.5">ΓΚΙΟΚΑ Ε.</text>
+    <rect x="0" y="108" width="600" height="60" rx="1" fill="#FFFFFF"/>
+    <text x="300" y="149" fill="#1B1F24" font-family="DejaVu Sans" font-size="34" font-weight="700" letter-spacing="2.5" text-anchor="middle">Construction</text>
   </g>
 </svg>

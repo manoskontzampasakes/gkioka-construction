@@ -1,4 +1,4 @@
-import { writeFileSync } from "node:fs";
+import { copyFileSync, writeFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 
 const RED = "#A6262C";
@@ -6,43 +6,104 @@ const DARK = "#1B1F24";
 const WHITE = "#FFFFFF";
 
 /**
- * Real mark structure (from physical sign):
- * - Left: taller mono-pitch volume (red upper fill)
- * - Right: gabled house with blocky G (G's right stem = house right wall)
- * - Red base accent bar
+ * Flat recreation of the physical wall sign.
+ * Key: charcoal frames with white channel gaps around red accents
+ * (the 3D sign's layered look, flattened).
  */
 function iconMarkup({ stroke }) {
+  const ox = 24; // outer left
+  const oy = 48; // outer left top
+  const divX = 90;
+  const peakX = 158;
+  const rx = 230; // outer right
+  const topL = 14;
+  const topR = 20;
+  const eave = 96;
+  const by = 210; // baseline y
+  const outer = 12;
+  const inner = 8;
+  const gap = 5; // white channel between dark frame and red
+
+  // Inner bounds of left tower (inside dark frame + gap)
+  const lx1 = ox + outer / 2 + gap;
+  const ly1 = oy + 6;
+  const lx2 = divX - outer / 2 - gap;
+  const ly2 = by - outer / 2 - gap - 8;
+
+  // House inner red stroke inset
+  const hx = divX + gap + 2;
+  const hPeak = peakX;
+  const hR = rx - gap - 2;
+  const hEave = eave + 4;
+  const hTop = topR + 8;
+  const hBot = by - outer / 2 - gap - 8;
+
+  // G
+  const gL = divX + 22;
+  const gR = rx - 28;
+  const gT = 118;
+  const gB = 178;
+  const spurY = 154;
+  const spurX = 152;
+
   return `
-  <!-- Left mono-pitch volume -->
-  <path d="M18 48 L78 22 L78 214 L18 214 Z"
-        fill="${WHITE}" stroke="${stroke}" stroke-width="10" stroke-linejoin="round"/>
-  <path d="M18 48 L78 22 L78 118 L18 118 Z" fill="${RED}"/>
-  <path d="M18 48 L78 22 L78 214 L18 214 Z"
-        fill="none" stroke="${stroke}" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Outer combined dark silhouette (left tower + house) -->
+  <path d="
+    M ${ox} ${oy}
+    L ${divX} ${topL}
+    L ${divX} ${eave}
+    L ${peakX} ${topR}
+    L ${rx} ${eave}
+    L ${rx} ${by}
+    L ${ox} ${by}
+    Z
+  " fill="${WHITE}" stroke="${stroke}" stroke-width="${outer}" stroke-linejoin="miter"/>
 
-  <!-- Right gabled house -->
-  <path d="M70 96 L148 28 L226 96 L226 214 L70 214 Z"
-        fill="${WHITE}" stroke="${stroke}" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Shared divider -->
+  <line x1="${divX}" y1="${topL}" x2="${divX}" y2="${by}"
+        stroke="${stroke}" stroke-width="${outer}" stroke-linecap="square"/>
 
-  <!-- Red base accent under both -->
-  <rect x="28" y="198" width="182" height="10" fill="${RED}"/>
-  <line x1="18" y1="214" x2="226" y2="214" stroke="${stroke}" stroke-width="10" stroke-linecap="square"/>
+  <!-- Left tower red fill (inset — white channel around it) -->
+  <path d="
+    M ${lx1} ${ly1 + 8}
+    L ${lx2} ${topL + outer + gap + 4}
+    L ${lx2} ${ly2}
+    L ${lx1} ${ly2}
+    Z
+  " fill="${RED}"/>
 
-  <!-- Blocky G: right stem doubles as house right wall -->
-  <g stroke="${DARK}" stroke-width="14" stroke-linecap="square" stroke-linejoin="miter" fill="none">
-    <!-- left stem -->
-    <path d="M108 118 V186"/>
-    <!-- top -->
-    <path d="M108 118 H188"/>
-    <!-- bottom -->
-    <path d="M108 186 H188"/>
-    <!-- upper right stem -->
-    <path d="M188 118 V142"/>
-    <!-- lower right stem -->
-    <path d="M188 162 V186"/>
-    <!-- inward spur -->
-    <path d="M188 162 H148"/>
+  <!-- House red inner stroke (roof + right + base), inset from dark frame -->
+  <path d="
+    M ${hx} ${hEave}
+    L ${hPeak} ${hTop}
+    L ${hR} ${hEave}
+    L ${hR} ${hBot}
+    L ${hx} ${hBot}
+  " fill="none" stroke="${RED}" stroke-width="${inner}" stroke-linejoin="miter" stroke-linecap="square"/>
+
+  <!-- Blocky G -->
+  <g fill="none" stroke="${DARK}" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M${gL} ${gT} V${gB}"/>
+    <path d="M${gL} ${gT} H${gR}"/>
+    <path d="M${gL} ${gB} H${gR}"/>
+    <path d="M${gR} ${gT} V${gT + 20}"/>
+    <path d="M${gR} ${spurY} V${gB}"/>
+    <path d="M${gR} ${spurY} H${spurX}"/>
   </g>
+
+  <!-- Restroke outer silhouette on top -->
+  <path d="
+    M ${ox} ${oy}
+    L ${divX} ${topL}
+    L ${divX} ${eave}
+    L ${peakX} ${topR}
+    L ${rx} ${eave}
+    L ${rx} ${by}
+    L ${ox} ${by}
+    Z
+  " fill="none" stroke="${stroke}" stroke-width="${outer}" stroke-linejoin="miter"/>
+  <line x1="${divX}" y1="${topL}" x2="${divX}" y2="${by}"
+        stroke="${stroke}" stroke-width="${outer}" stroke-linecap="square"/>
 `;
 }
 
@@ -54,13 +115,13 @@ function logoSvg({ light = false } = {}) {
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="280" viewBox="0 0 1120 280">
-  <g transform="translate(20,18) scale(1.02)">
+  <g transform="translate(10,12) scale(1.02)">
     ${iconMarkup({ stroke })}
   </g>
-  <g transform="translate(300,44)">
-    <text x="0" y="84" fill="${nameFill}" font-family="DejaVu Sans" font-size="92" font-weight="700" letter-spacing="2">ΓΚΙΟΚΑ Ε.</text>
-    <rect x="0" y="112" width="700" height="66" rx="2" fill="${barFill}"/>
-    <text x="350" y="156" fill="${barText}" font-family="DejaVu Sans" font-size="40" font-weight="700" letter-spacing="3" text-anchor="middle">Construction</text>
+  <g transform="translate(288,42)">
+    <text x="0" y="84" fill="${nameFill}" font-family="DejaVu Sans" font-size="88" font-weight="700" letter-spacing="1.5">ΓΚΙΟΚΑ Ε.</text>
+    <rect x="0" y="108" width="600" height="60" rx="1" fill="${barFill}"/>
+    <text x="300" y="149" fill="${barText}" font-family="DejaVu Sans" font-size="34" font-weight="700" letter-spacing="2.5" text-anchor="middle">Construction</text>
   </g>
 </svg>`;
 }
@@ -68,7 +129,7 @@ function logoSvg({ light = false } = {}) {
 function iconOnlySvg() {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280">
-  <g transform="translate(18,20) scale(1.05)">
+  <g transform="translate(14,18) scale(1.0)">
     ${iconMarkup({ stroke: DARK })}
   </g>
 </svg>`;
@@ -81,7 +142,6 @@ function render(svg, outPath, width) {
       fontFiles: [
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-        "public/fonts/Manrope.ttf",
       ],
       loadSystemFonts: true,
       defaultFontFamily: "DejaVu Sans",
@@ -104,4 +164,14 @@ writeFileSync("public/images/logo-mark.svg", mark);
 render(mark, "public/icon.png", 512);
 render(mark, "public/apple-touch-icon.png", 180);
 render(mark, "src/app/icon.png", 512);
+
+try {
+  copyFileSync(
+    "/home/ubuntu/.cursor/projects/agent-repos-tmp-8c53c9543966b7af/assets/c8963510-8fe7-4638-8c12-b9b3e66d3953.png",
+    "public/images/logo-source-wall.png",
+  );
+} catch {
+  /* optional reference */
+}
+
 console.log("done");
