@@ -1,6 +1,6 @@
-# ΓΚΙΩΚΑ CONSTRUCTION
+# ΓΚΙΟΚΑ Ε. Construction
 
-Premium corporate website for ΓΚΙΩΚΑ CONSTRUCTION — construction, renovation, insulation, interiors, flooring, painting, concrete, scaffolding and plumbing.
+Corporate website for ΓΚΙΟΚΑ Ε. Construction — primarily renovations (ανακαινίσεις), with related works such as insulation, interiors, flooring, painting, concrete, scaffolding and plumbing.
 
 ## Stack
 

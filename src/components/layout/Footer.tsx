@@ -89,7 +89,7 @@ export function Footer() {
             © {new Date().getFullYear()} {company.name}. Με επιφύλαξη παντός
             δικαιώματος.
           </p>
-          <p>Τα στοιχεία επικοινωνίας είναι ρυθμιζόμενα.</p>
+          <p>{company.tagline}</p>
         </div>
       </div>
     </footer>

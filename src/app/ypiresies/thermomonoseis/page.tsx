@@ -36,10 +36,10 @@ export default function ThermalInsulationPage() {
       />
       <FeatureIconRow
         items={[
-          { title: "Αναβάθμιση κελύφους", icon: Home },
-          { title: "Προστασία τοίχων", icon: ShieldCheck },
-          { title: "Αισθητική όψης", icon: Paintbrush },
-          { title: "Ανθεκτική εφαρμογή", icon: Layers },
+          { title: "Εργασίες όψης", icon: Home },
+          { title: "Προετοιμασία επιφανειών", icon: ShieldCheck },
+          { title: "Ανανέωση εμφάνισης", icon: Paintbrush },
+          { title: "Προσεγμένη εφαρμογή", icon: Layers },
         ]}
       />
       <ServicePageContent service={service} />

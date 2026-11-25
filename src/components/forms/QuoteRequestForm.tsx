@@ -152,7 +152,7 @@ export function QuoteRequestForm({
         </Field>
         <Field
           id="projectLocation"
-          label="Περιοχή έργου *"
+          label="Περιοχή *"
           error={fieldErrors.projectLocation}
         >
           <Input
@@ -188,7 +188,7 @@ export function QuoteRequestForm({
         </Field>
         <Field
           id="description"
-          label="Περιγραφή έργου *"
+          label="Περιγραφή εργασιών *"
           error={fieldErrors.description}
           className="sm:col-span-2"
         >
@@ -196,7 +196,7 @@ export function QuoteRequestForm({
             id="description"
             name="description"
             required
-            placeholder="Περιγράψτε τις εργασίες, την έκταση και τυχόν ιδιαιτερότητες..."
+            placeholder="Περιγράψτε συνοπτικά την ανακαίνιση ή τις εργασίες που σας ενδιαφέρουν..."
             aria-invalid={!!fieldErrors.description}
           />
         </Field>

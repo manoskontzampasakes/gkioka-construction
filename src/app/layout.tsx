@@ -15,7 +15,7 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(company.siteUrl),
   title: {
-    default: `${company.name} | Κατασκευές & Ανακαινίσεις`,
+    default: `${company.name} | Ανακαινίσεις & Κατασκευαστικές Εργασίες`,
     template: `%s | ${company.name}`,
   },
   description: company.aboutShort,

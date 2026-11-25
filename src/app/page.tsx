@@ -20,9 +20,9 @@ import { projects } from "@/data/projects";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: `${company.name} | Κατασκευές, Θερμομονώσεις & Ανακαινίσεις`,
+  title: `${company.name} | Ανακαινίσεις & Κατασκευαστικές Εργασίες`,
   description:
-    "Θερμομονώσεις, ανακαινίσεις, επενδύσεις, χρωματισμοί και εξειδικευμένες κατασκευαστικές εργασίες με ποιότητα και συνέπεια.",
+    "Ανακαινίσεις κατοικιών και επαγγελματικών χώρων, με συναφείς εργασίες όψης, εσωτερικών διαμορφώσεων και εγκαταστάσεων.",
   path: "/",
 });
 
@@ -37,11 +37,11 @@ export default function HomePage() {
   return (
     <>
       <HeroSection
-        eyebrow="Ολοκληρωμένες κατασκευαστικές λύσεις"
-        title="Αναβαθμίζουμε τον χώρο σας."
-        description="Θερμομονώσεις, ανακαινίσεις, επενδύσεις, χρωματισμοί και εξειδικευμένες κατασκευαστικές εργασίες με ποιότητα, συνέπεια και τεχνογνωσία."
+        eyebrow="Ανακαινίσεις & συναφείς εργασίες"
+        title="Ανανεώνουμε τον χώρο σας."
+        description="Κυρίως ανακαινίσεις κατοικιών και επαγγελματικών χώρων — εσωτερικές διαμορφώσεις, εργασίες όψης και ό,τι χρειάζεται για να ολοκληρωθεί η παρέμβαση."
         image="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80"
-        imageAlt="Σύγχρονη κατοικία με αρχιτεκτονικό φωτισμό"
+        imageAlt="Σύγχρονη κατοικία — ενδεικτική εικόνα"
         primaryCta={{ href: "/ypiresies", label: "Δείτε τις Υπηρεσίες μας" }}
         secondaryCta={{ href: "/epikoinonia", label: "Ζητήστε Προσφορά" }}
       />
@@ -58,8 +58,8 @@ export default function HomePage() {
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Υπηρεσίες"
-            title="Ολοκληρωμένες λύσεις για κάθε κατασκευαστική ανάγκη."
-            description="Από τη θερμομόνωση και τις εσωτερικές διαμορφώσεις έως σκυροδέματα, ικριώματα και υδραυλικά."
+            title="Ό,τι χρειάζεται μια ανακαίνιση."
+            description="Από εσωτερικές διαμορφώσεις και χρωματισμούς έως εργασίες όψης και εγκαταστάσεις — ανάλογα με τις ανάγκες του χώρου."
             className="mb-10"
           />
           <ServiceGrid services={homeServices} />
@@ -80,7 +80,7 @@ export default function HomePage() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-lg shadow-card order-2 lg:order-1">
               <Image
                 src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80"
-                alt="Κατασκευαστικές εργασίες σε εργοτάξιο"
+                alt="Εργασίες ανακαίνισης — ενδεικτική εικόνα"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
@@ -106,15 +106,15 @@ export default function HomePage() {
                 {[
                   {
                     title: "Ποιότητα",
-                    text: "Προσοχή στη λεπτομέρεια σε κάθε στάδιο εκτέλεσης.",
+                    text: "Προσοχή στη λεπτομέρεια σε κάθε στάδιο της ανακαίνισης.",
                   },
                   {
                     title: "Εμπιστοσύνη",
                     text: "Σαφής επικοινωνία και οργανωμένη συνεργασία.",
                   },
                   {
-                    title: "Τεχνογνωσία",
-                    text: "Τεχνική προσέγγιση προσαρμοσμένη στις ανάγκες του έργου.",
+                    title: "Προσαρμογή",
+                    text: "Η προσέγγιση προσαρμόζεται στις ανάγκες κάθε χώρου.",
                   },
                 ].map((item) => (
                   <li key={item.title} className="flex gap-4">
@@ -142,8 +142,8 @@ export default function HomePage() {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between mb-10">
             <SectionHeading
               eyebrow="Έργα"
-              title="Έργα που μιλούν από μόνα τους."
-              description="Ενδεικτικές παρουσιάσεις εργασιών. Το περιεχόμενο σημειώνεται ως demo."
+              title="Ενδεικτικές παρουσιάσεις."
+              description="Παραδείγματα κατηγοριών εργασιών ανακαίνισης. Το περιεχόμενο σημειώνεται ως demo."
             />
             <Button asChild variant="outlineDark" className="shrink-0">
               <Link href="/erga">
@@ -164,8 +164,8 @@ export default function HomePage() {
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Διαδικασία"
-            title="Από την ιδέα στην υλοποίηση."
-            description="Μια καθαρή ροή συνεργασίας από την πρώτη επικοινωνία έως την παράδοση."
+            title="Από την πρώτη συζήτηση έως την παράδοση."
+            description="Μια απλή ροή συνεργασίας για κάθε ανακαίνιση."
             className="mb-12"
           />
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">

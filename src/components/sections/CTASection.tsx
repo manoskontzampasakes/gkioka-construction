@@ -5,8 +5,8 @@ import { company } from "@/data/company";
 import { formatPhoneHref } from "@/lib/utils";
 
 export function CTASection({
-  title = "Θέλετε προσφορά για το έργο σας;",
-  description = "Περιγράψτε τις ανάγκες σας και θα επικοινωνήσουμε μαζί σας για εξατομικευμένη πρόταση.",
+  title = "Θέλετε προσφορά για την ανακαίνισή σας;",
+  description = "Περιγράψτε συνοπτικά τι θέλετε να αλλάξει και θα επικοινωνήσουμε μαζί σας.",
 }: {
   title?: string;
   description?: string;

@@ -31,10 +31,10 @@ export default function PaintingPage() {
       />
       <FeatureIconRow
         items={[
-          { title: "Εσωτερικοί χρωματισμοί", icon: PaintBucket },
-          { title: "Εξωτερικοί χρωματισμοί", icon: Home },
-          { title: "Προετοιμασία επιφανειών", icon: Brush },
-          { title: "Κατάλληλα υλικά", icon: FlaskConical },
+          { title: "Εσωτερικοί χώροι", icon: PaintBucket },
+          { title: "Εξωτερικές επιφάνειες", icon: Home },
+          { title: "Προετοιμασία", icon: Brush },
+          { title: "Τελικό φινίρισμα", icon: FlaskConical },
         ]}
       />
       <ServicePageContent service={service} />

@@ -10,7 +10,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "Υπηρεσίες",
   description:
-    "Θερμομονώσεις, γυψοσανίδες, επενδύσεις, χρωματισμοί, σκυροδέματα, ικριώματα, υδραυλικά και εξειδικευμένες κατασκευές.",
+    "Ανακαινίσεις και συναφείς εργασίες: εσωτερικές διαμορφώσεις, όψεις, χρωματισμοί, επενδύσεις και εγκαταστάσεις.",
   path: "/ypiresies",
 });
 
@@ -21,9 +21,9 @@ export default function ServicesPage() {
         compact
         eyebrow="Υπηρεσίες"
         title="Οι Υπηρεσίες μας"
-        description="Ολοκληρωμένες κατασκευαστικές λύσεις για κατοικίες και επαγγελματικούς χώρους."
+        description="Κυρίως ανακαινίσεις — και οι εργασίες που συνήθως χρειάζονται για να ολοκληρωθεί κάθε παρέμβαση."
         image="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1800&q=80"
-        imageAlt="Αρχιτεκτονικές κατασκευαστικές εργασίες"
+        imageAlt="Εργασίες ανακαίνισης — ενδεικτική εικόνα"
         breadcrumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Υπηρεσίες" },
@@ -34,7 +34,7 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
           <SectionHeading
             title="Επιλέξτε την κατηγορία που σας ενδιαφέρει"
-            description="Κάθε υπηρεσία οδηγεί σε αναλυτική παρουσίαση και αίτημα προσφοράς."
+            description="Δείτε περισσότερα για κάθε κατηγορία ή ζητήστε προσφορά."
             className="mb-10"
           />
           <ServiceGrid services={homeServices} />

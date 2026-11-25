@@ -13,7 +13,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "Η Εταιρεία",
   description:
-    "Γνωρίστε τη ΓΚΙΟΚΑ Ε. Construction — ποιότητα, αξιοπιστία και τεχνική προσέγγιση σε κάθε έργο.",
+    "Γνωρίστε τη ΓΚΙΟΚΑ Ε. Construction — ανακαινίσεις και συναφείς κατασκευαστικές εργασίες με προσοχή στη λεπτομέρεια.",
   path: "/etaireia",
 });
 
@@ -23,10 +23,10 @@ export default function AboutPage() {
       <HeroSection
         compact
         eyebrow="Η Εταιρεία"
-        title="Η ποιότητα βρίσκεται σε κάθε λεπτομέρεια."
-        description="Επαγγελματική παρουσίαση της εταιρείας χωρίς επινοημένους ισχυρισμούς ιστορίας ή μεγέθους."
+        title="Ανακαινίσεις με μέτρο και προσοχή."
+        description="Ασχολούμαστε κυρίως με ανακαινίσεις χώρων, καλύπτοντας και τις εργασίες που χρειάζονται για να ολοκληρωθεί κάθε παρέμβαση."
         image="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80"
-        imageAlt="Κατασκευαστικές εργασίες"
+        imageAlt="Εργασίες ανακαίνισης — ενδεικτική εικόνα"
         breadcrumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Η Εταιρεία" },
@@ -81,8 +81,8 @@ export default function AboutPage() {
             icon: Handshake,
           },
           {
-            title: "Τεχνογνωσία",
-            description: "Τεχνική προσέγγιση προσαρμοσμένη στο έργο.",
+            title: "Προσαρμογή",
+            description: "Η προσέγγιση προσαρμόζεται στις ανάγκες κάθε χώρου.",
             icon: Wrench,
           },
         ]}
@@ -92,7 +92,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
           <SectionHeading
             title="Υπηρεσίες"
-            description="Οι βασικές κατηγορίες δραστηριοτήτων της εταιρείας."
+            description="Οι βασικές κατηγορίες εργασιών που καλύπτουμε σε μια ανακαίνιση."
             className="mb-8"
           />
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

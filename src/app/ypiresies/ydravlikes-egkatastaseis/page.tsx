@@ -33,8 +33,8 @@ export default function PlumbingPage() {
         items={[
           { title: "Ύδρευση", icon: Droplets },
           { title: "Αποχέτευση", icon: Waves },
-          { title: "Νέες εγκαταστάσεις", icon: Wrench },
-          { title: "Ανακαίνιση δικτύων", icon: RefreshCw },
+          { title: "Παρεμβάσεις δικτύου", icon: Wrench },
+          { title: "Σε πλαίσιο ανακαίνισης", icon: RefreshCw },
         ]}
       />
       <ServicePageContent service={service} />

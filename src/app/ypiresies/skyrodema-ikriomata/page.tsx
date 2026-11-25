@@ -14,7 +14,7 @@ const scaffolding = getServiceBySlug("ikriomata")!;
 export const metadata = createMetadata({
   title: "Σκυροδέματα & Ικριώματα | ΓΚΙΟΚΑ Ε. Construction",
   description:
-    "Εργασίες σκυροδέματος και ικριωμάτων με οργανωμένη τεχνική εκτέλεση. Ζητήστε προσφορά.",
+    "Εργασίες σκυροδέματος και ικριωμάτων όπου απαιτούνται σε ανακαινίσεις. Ζητήστε προσφορά.",
   path: "/ypiresies/skyrodema-ikriomata",
 });
 
@@ -28,9 +28,9 @@ export default function ConcreteScaffoldingPage() {
           { label: "Σκυροδέματα & Ικριώματα" },
         ]}
         title="Σκυροδέματα & Ικριώματα"
-        description="Δύο διακριτές υπηρεσίες με έμφαση στην οργάνωση εργοταξίου, την τεχνική διαδικασία και την ασφαλή εκτέλεση."
+        description="Υποστηρικτικές εργασίες όταν μια ανακαίνιση ή παρέμβαση όψης το απαιτεί."
         image={scaffolding.image}
-        imageAlt="Ικριώματα και κατασκευαστικές εργασίες"
+        imageAlt="Ικριώματα — ενδεικτική εικόνα"
       />
 
       <section className="bg-white py-14 lg:py-20">
@@ -83,7 +83,7 @@ export default function ConcreteScaffoldingPage() {
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             title="Αίτημα προσφοράς"
-            description="Περιγράψτε τις ανάγκες του έργου σας."
+            description="Περιγράψτε συνοπτικά τι χρειάζεστε."
             className="mb-8"
           />
           <QuoteRequestForm defaultService="skyrodemata" />
