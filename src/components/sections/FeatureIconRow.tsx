@@ -1,5 +1,3 @@
-"use client";
-
 import type { LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/shared/Reveal";
 import { cn } from "@/lib/utils";
