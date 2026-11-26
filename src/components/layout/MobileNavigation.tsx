@@ -45,7 +45,7 @@ export function MobileNavigation({
       />
       <div
         className={cn(
-          "absolute inset-y-0 right-0 flex w-full max-w-sm flex-col bg-ink text-white shadow-2xl transition-transform duration-300 ease-premium",
+          "absolute inset-y-0 right-0 flex w-full max-w-sm flex-col bg-ink text-white shadow-2xl transition-transform duration-300 ease-premium pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]",
           open ? "translate-x-0" : "translate-x-full",
         )}
       >

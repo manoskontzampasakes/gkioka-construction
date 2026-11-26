@@ -21,9 +21,9 @@ export default function ContactPage() {
         compact
         eyebrow="Επικοινωνία"
         title="Ας μιλήσουμε για τον χώρο σας."
-        description="Καλέστε μας ή συμπληρώστε τη φόρμα — θα σας απαντήσουμε για τα επόμενα βήματα."
+        description="Καλέστε μας ή συμπληρώστε τη φόρμα, θα σας απαντήσουμε για τα επόμενα βήματα."
         image="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=80"
-        imageAlt="Εσωτερικός χώρος — ενδεικτική εικόνα"
+        imageAlt="Εσωτερικός χώρος, ενδεικτική εικόνα"
         breadcrumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Επικοινωνία" },

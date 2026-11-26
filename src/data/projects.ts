@@ -8,7 +8,7 @@ export type Project = {
   scope: string[];
   category: ServiceSlug;
   categoryLabel: string;
-  /** Demo content only — not presented as completed company projects */
+  /** Demo content only, not presented as completed company projects */
   isDemo: true;
   location?: string;
   coverImage: string;
@@ -38,7 +38,7 @@ export const projects: Project[] = [
     isDemo: true,
     coverImage:
       "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80",
-    coverAlt: "Κατοικία — ενδεικτική φωτογραφία ανακαίνισης",
+    coverAlt: "Κατοικία, ενδεικτική φωτογραφία ανακαίνισης",
     gallery: [
       {
         src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80",
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     isDemo: true,
     coverImage:
       "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80",
-    coverAlt: "Εσωτερικός χώρος — ενδεικτική φωτογραφία ανακαίνισης",
+    coverAlt: "Εσωτερικός χώρος, ενδεικτική φωτογραφία ανακαίνισης",
     gallery: [
       {
         src: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80",
@@ -100,7 +100,7 @@ export const projects: Project[] = [
     isDemo: true,
     coverImage:
       "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1600&q=80",
-    coverAlt: "Χώρος υγιεινής — ενδεικτική φωτογραφία ανακαίνισης",
+    coverAlt: "Χώρος υγιεινής, ενδεικτική φωτογραφία ανακαίνισης",
     gallery: [
       {
         src: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1400&q=80",
@@ -114,11 +114,11 @@ export const projects: Project[] = [
     beforeAfter: {
       before: {
         src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=80",
-        alt: "Ενδεικτική εικόνα πριν — demo",
+        alt: "Ενδεικτική εικόνα πριν, demo",
       },
       after: {
         src: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=80",
-        alt: "Ενδεικτική εικόνα μετά — demo",
+        alt: "Ενδεικτική εικόνα μετά, demo",
       },
     },
   },
@@ -139,7 +139,7 @@ export const projects: Project[] = [
     isDemo: true,
     coverImage:
       "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80",
-    coverAlt: "Ικριώματα — ενδεικτική φωτογραφία",
+    coverAlt: "Ικριώματα, ενδεικτική φωτογραφία",
     gallery: [
       {
         src: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=80",
@@ -147,7 +147,7 @@ export const projects: Project[] = [
       },
       {
         src: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80",
-        alt: "Εργασίες σε ύψος — ενδεικτική εικόνα",
+        alt: "Εργασίες σε ύψος, ενδεικτική εικόνα",
       },
     ],
   },
@@ -168,7 +168,7 @@ export const projects: Project[] = [
     isDemo: true,
     coverImage:
       "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1600&q=80",
-    coverAlt: "Χρωματισμός — ενδεικτική φωτογραφία ανακαίνισης",
+    coverAlt: "Χρωματισμός, ενδεικτική φωτογραφία ανακαίνισης",
     gallery: [
       {
         src: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1400&q=80",
@@ -197,7 +197,7 @@ export const projects: Project[] = [
     isDemo: true,
     coverImage:
       "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1600&q=80",
-    coverAlt: "Υδραυλικές εργασίες — ενδεικτική φωτογραφία",
+    coverAlt: "Υδραυλικές εργασίες, ενδεικτική φωτογραφία",
     gallery: [
       {
         src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1400&q=80",

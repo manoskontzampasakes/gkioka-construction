@@ -39,6 +39,7 @@ body {
   font-family: var(--font-manrope), system-ui, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 ::selection {
@@ -52,7 +53,7 @@ body {
   }
 
   .section-pad {
-    @apply py-20 lg:py-28;
+    @apply py-14 sm:py-20 lg:py-28;
   }
 
   .container-site {

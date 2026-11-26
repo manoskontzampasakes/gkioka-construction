@@ -14,7 +14,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "Η Εταιρεία",
   description:
-    "Γνωρίστε τη ΓΚΙΟΚΑ Ε. Construction — ανακαινίσεις και συναφείς κατασκευαστικές εργασίες με προσοχή στη λεπτομέρεια.",
+    "Γνωρίστε τη ΓΚΙΟΚΑ Ε. Construction, ανακαινίσεις και συναφείς κατασκευαστικές εργασίες με προσοχή στη λεπτομέρεια.",
   path: "/etaireia",
 });
 
@@ -27,7 +27,7 @@ export default function AboutPage() {
         title="Ανακαινίσεις με μέτρο και προσοχή."
         description="Ασχολούμαστε κυρίως με ανακαινίσεις χώρων, καλύπτοντας και τις εργασίες που χρειάζονται για να ολοκληρωθεί κάθε παρέμβαση."
         image="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80"
-        imageAlt="Εργασίες ανακαίνισης — ενδεικτική εικόνα"
+        imageAlt="Εργασίες ανακαίνισης, ενδεικτική εικόνα"
         breadcrumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Η Εταιρεία" },
@@ -62,7 +62,7 @@ export default function AboutPage() {
               <div className="relative aspect-[4/5] overflow-hidden rounded-btn shadow-card">
                 <Image
                   src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
-                  alt="Σύγχρονη αρχιτεκτονική — ενδεικτική εικόνα"
+                  alt="Σύγχρονη αρχιτεκτονική, ενδεικτική εικόνα"
                   fill
                   className="object-cover"
                 />

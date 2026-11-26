@@ -13,16 +13,16 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
   return (
     <section className="bg-white section-pad">
       <div className="container-site">
-        <div className="mb-12 flex flex-col gap-4 sm:mb-16 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-8 flex flex-col gap-4 sm:mb-16 sm:flex-row sm:items-end sm:justify-between">
           <Reveal direction="up">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
                 Έργα
               </p>
-              <h2 className="mt-3 text-[clamp(1.85rem,3.5vw,2.85rem)] font-semibold tracking-[-0.02em] text-charcoal">
+              <h2 className="mt-3 text-[clamp(1.65rem,6vw,2.85rem)] font-semibold tracking-[-0.02em] text-charcoal">
                 Ενδεικτικές εφαρμογές.
               </h2>
-              <p className="mt-3 max-w-lg text-muted">
+              <p className="mt-3 max-w-lg text-[15px] text-muted sm:text-base">
                 Οι παρακάτω εικόνες είναι ενδεικτικές (demo) και δεν αποτελούν
                 επαληθευμένο χαρτοφυλάκιο ολοκληρωμένων έργων της εταιρείας.
               </p>

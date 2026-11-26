@@ -41,7 +41,7 @@ function buildBusinessEmailHtml(payload: QuoteEmailPayload) {
     ["Τηλέφωνο", payload.phone],
     ["Είδος εργασίας", serviceLabel(payload.serviceCategory)],
     ["Περιοχή έργου", payload.projectLocation],
-    ["Προϋπολογισμός", payload.budget || "—"],
+    ["Προϋπολογισμός", payload.budget || "-"],
     ["Ημερομηνία", new Date(payload.createdAt).toLocaleString("el-GR")],
   ];
 
@@ -142,7 +142,7 @@ export async function sendQuoteNotification(
 
   try {
     const resend = new Resend(apiKey);
-    const subject = `[ΓΚΙΟΚΑ Ε. Construction] Νέο αίτημα προσφοράς — ${payload.reference}`;
+    const subject = `[ΓΚΙΟΚΑ Ε. Construction] Νέο αίτημα προσφοράς, ${payload.reference}`;
 
     const business = await resend.emails.send({
       from,
@@ -159,7 +159,7 @@ export async function sendQuoteNotification(
     await resend.emails.send({
       from,
       to: payload.email,
-      subject: `[ΓΚΙΟΚΑ Ε. Construction] Επιβεβαίωση αιτήματος — ${payload.reference}`,
+      subject: `[ΓΚΙΟΚΑ Ε. Construction] Επιβεβαίωση αιτήματος, ${payload.reference}`,
       html: buildCustomerConfirmationHtml(payload),
     });
 

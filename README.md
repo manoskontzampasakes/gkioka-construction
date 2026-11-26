@@ -1,6 +1,6 @@
 # ΓΚΙΟΚΑ Ε. Construction
 
-Corporate website for ΓΚΙΟΚΑ Ε. Construction — primarily renovations (ανακαινίσεις), with related works such as insulation, interiors, flooring, painting, concrete, scaffolding and plumbing.
+Corporate website for ΓΚΙΟΚΑ Ε. Construction: primarily renovations (ανακαινίσεις), with related works such as insulation, interiors, flooring, painting, concrete, scaffolding and plumbing.
 
 ## Stack
 
@@ -56,11 +56,11 @@ Full steps (domain + env vars): see `DEPLOY-VERCEL.md`.
 
 See `.env.example` / `.env.local`:
 
-- `VERCEL_TOKEN`, `VERCEL_PROJECT_NAME`, `VERCEL_SCOPE` — CLI deploy
-- `RESEND_API_KEY`, `GKIWKA_EMAIL`, `EMAIL_FROM` — email notifications
-- `NEXT_PUBLIC_COMPANY_PHONE`, `NEXT_PUBLIC_COMPANY_EMAIL`, `NEXT_PUBLIC_COMPANY_ADDRESS` — contact overrides
-- `NEXT_PUBLIC_SITE_URL` — canonical / SEO base URL
-- `DATABASE_URL` — set on Vercel/Cursor when a database is provisioned
+- `VERCEL_TOKEN`, `VERCEL_PROJECT_NAME`, `VERCEL_SCOPE`: CLI deploy
+- `RESEND_API_KEY`, `GKIWKA_EMAIL`, `EMAIL_FROM`: email notifications
+- `NEXT_PUBLIC_COMPANY_PHONE`, `NEXT_PUBLIC_COMPANY_EMAIL`, `NEXT_PUBLIC_COMPANY_ADDRESS`: contact overrides
+- `NEXT_PUBLIC_SITE_URL`: canonical / SEO base URL
+- `DATABASE_URL`: set on Vercel/Cursor when a database is provisioned
 
 If email credentials are missing, quotation requests are still saved and marked `email_status = NOT_CONFIGURED`.
 

@@ -1,4 +1,4 @@
-# Deploy στο Vercel — ΓΚΙΩΚΑ CONSTRUCTION
+# Deploy στο Vercel: ΓΚΙΩΚΑ CONSTRUCTION
 
 ## 1. Τοπικά αρχεία
 

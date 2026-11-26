@@ -17,33 +17,33 @@ export const metadata = createMetadata({
 export default function ServicesPage() {
   return (
     <>
-      <section className="relative isolate min-h-[52vh] overflow-hidden bg-charcoal pt-[76px] text-white">
+      <section className="relative isolate min-h-[44vh] overflow-hidden bg-charcoal pt-16 text-white sm:min-h-[52vh] sm:pt-[76px]">
         <Image
           src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=2000&q=80"
-          alt="Εργασίες ανακαίνισης — ενδεικτική εικόνα"
+          alt="Εργασίες ανακαίνισης, ενδεικτική εικόνα"
           fill
           priority
           className="object-cover opacity-45"
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/80 to-charcoal/40" />
-        <div className="relative mx-auto flex min-h-[52vh] max-w-site flex-col justify-end px-4 pb-14 pt-20 sm:px-6 lg:px-8">
+        <div className="relative mx-auto flex min-h-[44vh] max-w-site flex-col justify-end px-4 pb-10 pt-16 sm:min-h-[52vh] sm:px-6 sm:pb-14 sm:pt-20 lg:px-8">
           <Breadcrumbs
             light
             items={[
               { label: "Αρχική", href: "/" },
               { label: "Υπηρεσίες" },
             ]}
-            className="mb-6"
+            className="mb-4 sm:mb-6"
           />
           <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
             Υπηρεσίες
           </p>
-          <h1 className="mt-3 max-w-3xl text-[clamp(2rem,5vw,3.75rem)] font-semibold tracking-[-0.03em]">
+          <h1 className="mt-3 max-w-3xl text-[clamp(1.75rem,7vw,3.75rem)] font-semibold tracking-[-0.03em]">
             Οι υπηρεσίες μας
           </h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-            Κυρίως ανακαινίσεις — και οι εργασίες που συνήθως χρειάζονται για να
+          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/75 sm:mt-4 sm:text-lg">
+            Κυρίως ανακαινίσεις, και οι εργασίες που συνήθως χρειάζονται για να
             ολοκληρωθεί κάθε παρέμβαση.
           </p>
         </div>

@@ -31,7 +31,7 @@ export default function ConcreteScaffoldingPage() {
         title="Σκυροδέματα & Ικριώματα"
         description="Υποστηρικτικές εργασίες όταν μια ανακαίνιση ή παρέμβαση όψης το απαιτεί."
         image={scaffolding.image}
-        imageAlt="Ικριώματα — ενδεικτική εικόνα"
+        imageAlt="Ικριώματα, ενδεικτική εικόνα"
       />
 
       <section className="bg-white section-pad">

@@ -17,7 +17,7 @@ export default {
           dark: "#A01C28",
           soft: "#F8E9EB",
         },
-        /** @deprecated alias — prefer brand */
+        /** @deprecated alias: prefer brand */
         gold: {
           DEFAULT: "#C92332",
           light: "#E0454C",

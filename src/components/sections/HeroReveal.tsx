@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-/** Mount fade for hero copy — respects reduced motion */
+/** Mount fade for hero copy, respects reduced motion */
 export function HeroReveal({
   children,
   className,
