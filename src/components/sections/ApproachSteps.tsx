@@ -19,29 +19,29 @@ const icons: LucideIcon[] = [
 
 export function ApproachSteps() {
   return (
-    <section className="bg-white section-pad">
+    <section className="bg-white py-12 sm:py-16 lg:py-24">
       <div className="container-site">
-        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-14 xl:gap-20">
-          <Reveal className="lg:col-span-5" direction="up">
+        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-20">
+          <Reveal className="lg:col-span-5 lg:sticky lg:top-28" direction="up">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
               Διαδικασία
             </p>
-            <h2 className="mt-3 text-[clamp(1.55rem,6.5vw,2.65rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-charcoal">
+            <h2 className="mt-3 text-[1.55rem] font-semibold leading-[1.12] tracking-[-0.025em] text-charcoal sm:text-[clamp(1.85rem,2.8vw,2.65rem)]">
               Από την ιδέα στην παράδοση.
             </h2>
-            <p className="mt-3 text-[14px] leading-relaxed text-muted sm:mt-4 sm:text-base">
+            <p className="mt-3 text-[14px] leading-relaxed text-muted sm:mt-4 sm:text-[15px]">
               Σαφή βήματα, σταθερή ενημέρωση και οργανωμένη εκτέλεση, ώστε να
               γνωρίζετε τι ακολουθεί σε κάθε φάση της ανακαίνισης.
             </p>
           </Reveal>
 
           <div className="lg:col-span-7">
-            <ol className="space-y-0 divide-y divide-charcoal/10 border-y border-charcoal/10">
+            <ol className="divide-y divide-charcoal/10 border-y border-charcoal/10">
               {processSteps.map((step, i) => {
                 const Icon = icons[i] ?? CheckCircle2;
                 return (
-                  <li key={step.step} className="py-4 sm:py-6">
-                    <Reveal delay={i * 70} direction="up">
+                  <li key={step.step} className="py-4 sm:py-5 lg:py-6">
+                    <Reveal delay={i * 60} direction="up">
                       <div className="flex gap-3.5 sm:gap-5">
                         <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand sm:h-11 sm:w-11">
                           <Icon className="h-5 w-5" strokeWidth={1.75} />

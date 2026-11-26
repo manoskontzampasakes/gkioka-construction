@@ -37,32 +37,24 @@ export function HomeServices({ services }: { services: Service[] }) {
   if (!current) return null;
 
   return (
-    <section className="bg-white py-12 sm:py-20 lg:py-28">
+    <section className="bg-white py-12 sm:py-16 lg:py-24">
       <div className="container-site">
-        {/* Intro */}
-        <Reveal direction="up" className="max-w-xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
-            Υπηρεσίες
-          </p>
-          <h2 className="mt-2 text-[1.55rem] font-semibold leading-[1.15] tracking-[-0.025em] text-charcoal sm:mt-3 sm:text-[clamp(1.7rem,3.4vw,2.65rem)]">
-            Ολοκληρωμένες κατασκευαστικές λύσεις.
-          </h2>
-          <p className="mt-3 text-[14px] leading-relaxed text-muted sm:mt-4 sm:text-base">
-            Από θερμομονώσεις και γυψοσανίδες έως χρωματισμούς, δάπεδα και
-            υδραυλικά: καλύπτουμε ό,τι χρειάζεται μια ανακαίνιση.
-          </p>
-          <Link
-            href="/ypiresies"
-            className="mt-6 hidden items-center gap-2 rounded-btn border border-brand px-5 py-3 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white lg:inline-flex"
-          >
-            Όλες οι Υπηρεσίες
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </Reveal>
+        {/* ——— Mobile ——— */}
+        <div className="lg:hidden">
+          <Reveal direction="up">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
+              Υπηρεσίες
+            </p>
+            <h2 className="mt-2 text-[1.55rem] font-semibold leading-[1.15] tracking-[-0.025em] text-charcoal">
+              Ολοκληρωμένες κατασκευαστικές λύσεις.
+            </h2>
+            <p className="mt-3 text-[14px] leading-relaxed text-muted">
+              Από θερμομονώσεις και γυψοσανίδες έως χρωματισμούς, δάπεδα και
+              υδραυλικά: καλύπτουμε ό,τι χρειάζεται μια ανακαίνιση.
+            </p>
+          </Reveal>
 
-        {/* Mobile: stacked image + vertical list */}
-        <div className="mt-8 lg:hidden">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-card bg-surface">
+          <div className="relative mt-7 aspect-[16/10] overflow-hidden rounded-card bg-surface">
             <Image
               key={current.slug}
               src={current.image}
@@ -134,29 +126,55 @@ export function HomeServices({ services }: { services: Service[] }) {
           </Link>
         </div>
 
-        {/* Desktop / laptop layout */}
-        <div className="mt-10 hidden lg:block">
-          <div className="relative aspect-[21/10] overflow-hidden rounded-card bg-surface shadow-soft">
-            <div className="absolute inset-0 [clip-path:polygon(6%_0,100%_0,100%_100%,0_100%)]">
-              <Image
-                key={current.slug}
-                src={current.image}
-                alt={current.imageAlt}
-                fill
-                sizes="1200px"
-                className="object-cover"
-              />
-            </div>
-            <div
-              className="pointer-events-none absolute inset-y-0 left-0 w-[6%]"
-              aria-hidden
-            >
-              <div className="absolute inset-y-[-8%] left-[calc(6%-3px)] w-[3px] origin-center -skew-x-[12deg] bg-brand" />
-            </div>
+        {/* ——— Laptop / desktop: mockup two-column ——— */}
+        <div className="hidden lg:block">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+            <Reveal className="lg:col-span-5" direction="up">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
+                Υπηρεσίες
+              </p>
+              <h2 className="mt-3 text-[clamp(1.85rem,2.8vw,2.65rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-charcoal">
+                Ολοκληρωμένες κατασκευαστικές λύσεις.
+              </h2>
+              <p className="mt-4 text-[15px] leading-relaxed text-muted xl:text-base">
+                Από θερμομονώσεις και γυψοσανίδες έως χρωματισμούς, δάπεδα και
+                υδραυλικά: καλύπτουμε ό,τι χρειάζεται μια ανακαίνιση, με καθαρή
+                οργάνωση και προσεγμένη εκτέλεση.
+              </p>
+              <Link
+                href="/ypiresies"
+                className="mt-8 inline-flex items-center gap-2 rounded-btn border border-brand px-5 py-3 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white"
+              >
+                Όλες οι Υπηρεσίες
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Reveal>
+
+            <Reveal className="lg:col-span-7" delay={80} direction="up">
+              <div className="relative aspect-[16/11] overflow-hidden rounded-card bg-surface shadow-soft xl:aspect-[16/10]">
+                <div className="absolute inset-0 [clip-path:polygon(9%_0,100%_0,100%_100%,0_100%)]">
+                  <Image
+                    key={current.slug}
+                    src={current.image}
+                    alt={current.imageAlt}
+                    fill
+                    sizes="(max-width: 1280px) 55vw, 640px"
+                    className="object-cover"
+                    priority={false}
+                  />
+                </div>
+                <div
+                  className="pointer-events-none absolute inset-y-0 left-0 w-[9%]"
+                  aria-hidden
+                >
+                  <div className="absolute inset-y-[-10%] left-[calc(9%-3px)] w-[3px] origin-center -skew-x-[12deg] bg-brand" />
+                </div>
+              </div>
+            </Reveal>
           </div>
 
           <div
-            className="mt-10 grid grid-cols-7 border border-charcoal/10"
+            className="mt-12 grid grid-cols-7 overflow-hidden rounded-card border border-charcoal/10"
             role="tablist"
           >
             {services.map((service, i) => {
@@ -171,7 +189,7 @@ export function HomeServices({ services }: { services: Service[] }) {
                   onClick={() => startTransition(() => setActive(i))}
                   onMouseEnter={() => startTransition(() => setActive(i))}
                   className={cn(
-                    "flex flex-col items-center gap-2.5 border-r border-charcoal/10 px-3 py-6 text-center transition last:border-r-0",
+                    "flex flex-col items-center gap-2.5 border-r border-charcoal/10 px-2 py-5 text-center transition last:border-r-0 xl:px-3 xl:py-6",
                     selected
                       ? "bg-brand-soft text-charcoal shadow-[inset_0_-3px_0_0_#C92332]"
                       : "bg-white text-muted hover:bg-surface hover:text-charcoal",
@@ -179,12 +197,12 @@ export function HomeServices({ services }: { services: Service[] }) {
                 >
                   <Icon
                     className={cn(
-                      "h-6 w-6",
-                      selected ? "text-brand" : "text-charcoal/55",
+                      "h-5 w-5 xl:h-6 xl:w-6",
+                      selected ? "text-brand" : "text-charcoal/50",
                     )}
                     strokeWidth={1.6}
                   />
-                  <span className="text-xs font-semibold leading-snug">
+                  <span className="text-[11px] font-semibold leading-snug xl:text-xs">
                     {service.shortTitle}
                   </span>
                 </button>
@@ -192,8 +210,8 @@ export function HomeServices({ services }: { services: Service[] }) {
             })}
           </div>
 
-          <div className="mt-6 flex items-center justify-between gap-4 border-b border-charcoal/8 pb-14">
-            <p className="max-w-2xl text-sm leading-relaxed text-muted">
+          <div className="mt-6 flex items-center justify-between gap-6 border-b border-charcoal/8 pb-2">
+            <p className="max-w-2xl text-[15px] leading-relaxed text-muted">
               <span className="font-semibold text-charcoal">{current.title}.</span>{" "}
               {current.summary}
             </p>
