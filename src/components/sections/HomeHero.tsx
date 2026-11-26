@@ -61,11 +61,11 @@ export function HomeHero() {
           <span className="h-1.5 w-1.5 rounded-full bg-brand" />
         </div>
 
-        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-site flex-col justify-end px-4 pb-28 pt-28 sm:px-6 sm:pb-32 lg:min-h-[720px] lg:justify-center lg:px-8 lg:pb-36 lg:pt-24 xl:min-h-[780px]">
+        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-site flex-col justify-end px-4 pb-36 pt-28 sm:px-6 sm:pb-40 lg:min-h-[720px] lg:justify-center lg:px-8 lg:pb-44 lg:pt-24 xl:min-h-[780px]">
           <div className="max-w-2xl xl:max-w-3xl">
             <div className="mb-4 flex items-center gap-3 sm:mb-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.55)]">
-                <span className="text-brand">ΓΚΙΟΚΑ Ε.</span> Construction
+              <p className="rounded-btn bg-charcoal/45 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-white backdrop-blur-sm">
+                ΓΚΙΟΚΑ Ε. Construction
               </p>
               <span className="hidden h-px w-10 bg-brand sm:block" aria-hidden />
             </div>
@@ -106,9 +106,9 @@ export function HomeHero() {
         </div>
       </div>
 
-      {/* Trust bar overlapping hero bottom */}
-      <div className="relative z-20 mx-auto -mt-14 max-w-site px-4 sm:-mt-16 sm:px-6 lg:-mt-12 lg:px-8">
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-card bg-white/10 shadow-card backdrop-blur-md sm:grid-cols-4">
+      {/* Trust bar straddling hero and next section */}
+      <div className="relative z-20 mx-auto -mb-10 -mt-16 max-w-site px-4 sm:-mb-12 sm:-mt-20 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-white/10 bg-white/10 shadow-card backdrop-blur-md sm:grid-cols-4">
           {trustItems.map((item) => {
             const Icon = item.icon;
             return (

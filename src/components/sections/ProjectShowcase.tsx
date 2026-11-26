@@ -64,46 +64,41 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
           <div className="lg:col-span-8">
             <div
               ref={scrollerRef}
-              className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 scrollbar-none sm:mx-0 sm:gap-5 sm:px-0 lg:gap-6"
+              className="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 pt-2 scrollbar-none sm:mx-0 sm:gap-6 sm:px-0 lg:gap-7"
             >
-              {items.map((project, i) => (
+              {items.map((project) => (
                 <Link
                   key={project.slug}
                   href={`/erga/${project.slug}`}
-                  className="group relative w-[72vw] max-w-[280px] shrink-0 snap-start sm:w-[260px] lg:w-[240px] xl:w-[260px]"
-                  style={{
-                    transform:
-                      i % 2 === 0
-                        ? "skewX(-7deg)"
-                        : "skewX(-7deg) translateY(18px)",
-                  }}
+                  className="group relative w-[70vw] max-w-[280px] shrink-0 snap-start sm:w-[250px] lg:w-[230px] xl:w-[250px]"
                 >
-                  <div className="overflow-hidden rounded-card bg-graphite shadow-card">
-                    <div
-                      className="relative aspect-[3/4] overflow-hidden"
-                      style={{ transform: "skewX(7deg) scale(1.1)" }}
-                    >
-                      <Image
-                        src={project.coverImage}
-                        alt={project.coverAlt}
-                        fill
-                        sizes="280px"
-                        className="object-cover transition-transform duration-700 ease-premium group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-transparent to-transparent" />
-                      {project.isDemo && (
-                        <span className="absolute left-3 top-3 rounded-btn bg-white/95 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-charcoal">
-                          Demo
-                        </span>
-                      )}
-                      <div className="absolute inset-x-0 bottom-0 p-4">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/80">
-                          {project.categoryLabel}
-                        </p>
-                        <h3 className="mt-1 text-sm font-semibold leading-snug text-white">
-                          {project.title}
-                        </h3>
-                      </div>
+                  <div
+                    className="relative aspect-[3/4] overflow-hidden bg-graphite shadow-card transition-transform duration-500 ease-premium group-hover:-translate-y-1"
+                    style={{
+                      clipPath:
+                        "polygon(12% 0, 100% 0, 88% 100%, 0 100%)",
+                    }}
+                  >
+                    <Image
+                      src={project.coverImage}
+                      alt={project.coverAlt}
+                      fill
+                      sizes="280px"
+                      className="object-cover transition-transform duration-700 ease-premium group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/15 to-transparent" />
+                    {project.isDemo && (
+                      <span className="absolute left-[18%] top-3 rounded-btn bg-white/95 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-charcoal">
+                        Demo
+                      </span>
+                    )}
+                    <div className="absolute inset-x-0 bottom-0 px-[14%] pb-5 pt-8">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/80">
+                        {project.categoryLabel}
+                      </p>
+                      <h3 className="mt-1 line-clamp-3 text-sm font-semibold leading-snug text-white">
+                        {project.title}
+                      </h3>
                     </div>
                   </div>
                 </Link>

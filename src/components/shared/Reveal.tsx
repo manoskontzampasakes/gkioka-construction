@@ -45,6 +45,20 @@ export function Reveal({
       return () => media.removeEventListener("change", sync);
     }
 
+    const revealIfOnscreen = () => {
+      const rect = node.getBoundingClientRect();
+      const vh = window.innerHeight || 0;
+      if (rect.top < vh * 0.92 && rect.bottom > 0) {
+        setVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (revealIfOnscreen()) {
+      return () => media.removeEventListener("change", sync);
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
@@ -54,11 +68,17 @@ export function Reveal({
           setVisible(false);
         }
       },
-      { threshold: 0.14, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.05, rootMargin: "0px 0px -40px 0px" },
     );
 
     observer.observe(node);
+    // Fallback: if IO never fires (dev HMR / overflow quirks), reveal after a beat
+    const fallback = window.setTimeout(() => {
+      if (revealIfOnscreen()) observer.disconnect();
+    }, 900);
+
     return () => {
+      window.clearTimeout(fallback);
       observer.disconnect();
       media.removeEventListener("change", sync);
     };

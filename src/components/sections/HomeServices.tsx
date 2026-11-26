@@ -30,16 +30,14 @@ const iconBySlug: Record<string, LucideIcon> = {
   "eidikes-ypiresies": Home,
 };
 
-const FEATURE_IMAGE =
-  "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80";
-
 export function HomeServices({ services }: { services: Service[] }) {
   const [active, setActive] = useState(0);
   const [, startTransition] = useTransition();
   const current = services[active] ?? services[0];
+  if (!current) return null;
 
   return (
-    <section className="bg-white pt-16 sm:pt-20 lg:pt-24">
+    <section className="bg-white pt-20 sm:pt-24 lg:pt-28">
       <div className="container-site">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
           <Reveal className="lg:col-span-5" direction="up">
@@ -68,11 +66,12 @@ export function HomeServices({ services }: { services: Service[] }) {
               <div className="relative aspect-[16/11] overflow-hidden rounded-card bg-surface shadow-soft lg:rounded-card">
                 <div className="absolute inset-0 lg:[clip-path:polygon(10%_0,100%_0,100%_100%,0_100%)]">
                   <Image
-                    src={FEATURE_IMAGE}
-                    alt="Εσωτερικός χώρος με ψευδοροφή, ενδεικτική εικόνα"
+                    key={current.slug}
+                    src={current.image}
+                    alt={current.imageAlt}
                     fill
                     sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="object-cover"
+                    className="object-cover transition-opacity duration-500"
                   />
                 </div>
                 {/* Red diagonal accent — laptop */}
