@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -9,11 +6,8 @@ import {
   Handshake,
   HardHat,
   Layers,
-  Play,
-  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 const HERO_IMAGE =
   "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2200&q=80";
@@ -26,19 +20,6 @@ const trustItems = [
 ] as const;
 
 export function HomeHero() {
-  const [videoOpen, setVideoOpen] = useState(false);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (videoOpen) {
-      if (!dialog.open) dialog.showModal();
-    } else if (dialog.open) {
-      dialog.close();
-    }
-  }, [videoOpen]);
-
   return (
     <section className="relative isolate bg-charcoal text-white">
       <div className="relative min-h-[calc(100svh-4.5rem)] overflow-hidden lg:min-h-[720px] xl:min-h-[780px]">
@@ -53,7 +34,6 @@ export function HomeHero() {
         <div className="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/55 to-charcoal/25" />
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-charcoal/40" />
 
-        {/* Vertical scroll cue — laptop+ */}
         <div className="absolute bottom-36 left-5 hidden flex-col items-center gap-3 lg:left-8 lg:flex xl:left-10">
           <span className="rotate-180 text-[10px] font-semibold uppercase tracking-[0.35em] text-white/55 [writing-mode:vertical-rl]">
             Scroll
@@ -92,21 +72,10 @@ export function HomeHero() {
                 <Link href="/epikoinonia">Ζητήστε Προσφορά</Link>
               </Button>
             </div>
-            <button
-              type="button"
-              onClick={() => setVideoOpen(true)}
-              className="mt-6 inline-flex items-center gap-3 text-sm font-medium text-white/80 transition hover:text-white"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-white/10">
-                <Play className="h-4 w-4 fill-current" />
-              </span>
-              Δείτε το βίντεο (00:47)
-            </button>
           </div>
         </div>
       </div>
 
-      {/* Trust bar straddling hero and next section */}
       <div className="relative z-20 mx-auto -mb-10 -mt-16 max-w-site px-4 sm:-mb-12 sm:-mt-20 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-white/10 bg-white/10 shadow-card backdrop-blur-md sm:grid-cols-4">
           {trustItems.map((item) => {
@@ -117,7 +86,7 @@ export function HomeHero() {
                 className="flex items-center gap-3 bg-charcoal/90 px-4 py-4 sm:px-5 sm:py-5 lg:gap-3.5 lg:px-6"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-btn bg-brand/15 text-brand">
-                  <Icon className="h-4.5 w-4.5 h-[18px] w-[18px]" strokeWidth={1.75} />
+                  <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
                 </span>
                 <p className="text-[12px] font-semibold leading-snug text-white sm:text-[13px]">
                   {item.title}
@@ -127,35 +96,6 @@ export function HomeHero() {
           })}
         </div>
       </div>
-
-      <dialog
-        ref={dialogRef}
-        className={cn(
-          "fixed inset-0 z-[80] m-auto w-[min(960px,92vw)] rounded-card border-0 bg-charcoal p-0 text-white shadow-2xl open:flex open:flex-col",
-          "backdrop:bg-charcoal/80 backdrop:backdrop-blur-sm",
-        )}
-        onClose={() => setVideoOpen(false)}
-      >
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-          <p className="text-sm font-semibold">ΓΚΙΟΚΑ Ε. Construction</p>
-          <button
-            type="button"
-            className="rounded-btn p-2 hover:bg-white/10"
-            aria-label="Κλείσιμο"
-            onClick={() => setVideoOpen(false)}
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-        <video
-          className="aspect-video w-full bg-black"
-          controls
-          playsInline
-          autoPlay={videoOpen}
-          poster="/images/posters/hero.jpg"
-          src="/videos/hero.mp4"
-        />
-      </dialog>
     </section>
   );
 }
