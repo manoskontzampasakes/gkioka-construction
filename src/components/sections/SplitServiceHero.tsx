@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs, type Crumb } from "@/components/shared/Breadcrumbs";
+import { Reveal } from "@/components/shared/Reveal";
 
 export function SplitServiceHero({
   breadcrumbs,
@@ -25,7 +26,7 @@ export function SplitServiceHero({
     <section className="bg-white pt-[76px]">
       <div className="grid lg:grid-cols-2 min-h-[440px] lg:min-h-[560px]">
         <div className="flex flex-col justify-center bg-surface px-6 sm:px-10 lg:px-16 xl:px-20 py-14 lg:py-20">
-          <div className="max-w-xl">
+          <Reveal direction="right" className="max-w-xl">
             <div className="mb-6 [&_ol]:text-muted [&_span]:text-charcoal">
               <Breadcrumbs items={breadcrumbs} />
             </div>
@@ -42,9 +43,9 @@ export function SplitServiceHero({
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
-          </div>
+          </Reveal>
         </div>
-        <div className="relative min-h-[300px] lg:min-h-full overflow-hidden">
+        <Reveal direction="fade" delay={120} className="relative min-h-[300px] h-full lg:min-h-full overflow-hidden">
           <Image
             src={image}
             alt={imageAlt}
@@ -53,8 +54,8 @@ export function SplitServiceHero({
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover transition-transform duration-[1.2s] ease-premium hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/20 to-transparent lg:bg-gradient-to-l lg:from-transparent lg:to-ink/10" />
-        </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/25 to-transparent lg:bg-gradient-to-l lg:from-transparent lg:to-ink/10" />
+        </Reveal>
       </div>
     </section>
   );

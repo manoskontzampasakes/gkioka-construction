@@ -34,7 +34,7 @@ export function ServiceCard({
         <h3 className="pr-10 text-lg font-bold leading-snug text-white">
           {service.shortTitle}
         </h3>
-        <p className="mt-2 line-clamp-2 text-sm text-white/65 opacity-0 transition-all duration-300 group-hover:opacity-100">
+        <p className="mt-2 line-clamp-2 text-sm text-white/80 opacity-0 transition-all duration-300 group-hover:opacity-100">
           {service.summary}
         </p>
       </div>

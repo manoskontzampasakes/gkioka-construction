@@ -3,14 +3,29 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
+type Direction = "up" | "down" | "left" | "right" | "fade" | "scale";
+
+const hiddenByDirection: Record<Direction, string> = {
+  up: "translate-y-7 opacity-0",
+  down: "-translate-y-7 opacity-0",
+  left: "translate-x-8 opacity-0",
+  right: "-translate-x-8 opacity-0",
+  fade: "opacity-0",
+  scale: "scale-[0.96] opacity-0",
+};
+
 export function Reveal({
   children,
   className,
   delay = 0,
+  direction = "up",
+  once = true,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
+  direction?: Direction;
+  once?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -18,37 +33,45 @@ export function Reveal({
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduceMotion(media.matches);
-    if (media.matches) {
-      setVisible(true);
-      return;
-    }
+    const sync = () => {
+      setReduceMotion(media.matches);
+      if (media.matches) setVisible(true);
+    };
+    sync();
+    media.addEventListener("change", sync);
 
     const node = ref.current;
-    if (!node) return;
+    if (!node || media.matches) {
+      return () => media.removeEventListener("change", sync);
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
           setVisible(true);
-          observer.disconnect();
+          if (once) observer.disconnect();
+        } else if (!once) {
+          setVisible(false);
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.14, rootMargin: "0px 0px -8% 0px" },
     );
 
     observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      observer.disconnect();
+      media.removeEventListener("change", sync);
+    };
+  }, [once]);
 
   return (
     <div
       ref={ref}
       className={cn(
-        "transition-all duration-700 ease-premium",
+        "will-change-transform transition-all duration-700 ease-premium",
         visible || reduceMotion
-          ? "translate-y-0 opacity-100"
-          : "translate-y-5 opacity-0",
+          ? "translate-x-0 translate-y-0 scale-100 opacity-100"
+          : hiddenByDirection[direction],
         className,
       )}
       style={{ transitionDelay: reduceMotion ? undefined : `${delay}ms` }}

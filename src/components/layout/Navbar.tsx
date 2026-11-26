@@ -60,7 +60,7 @@ export function Navbar() {
                         "inline-flex items-center gap-1 rounded-btn px-3.5 py-2 text-[13px] font-medium tracking-wide transition-colors",
                         active
                           ? "text-brand"
-                          : "text-white/80 hover:text-white",
+                          : "text-white/90 hover:text-white",
                       )}
                       aria-expanded={servicesOpen}
                     >
@@ -85,7 +85,7 @@ export function Navbar() {
                           <Link
                             key={service.slug}
                             href={service.href}
-                            className="block rounded-btn px-3 py-2.5 text-sm text-white/80 transition-colors hover:bg-white/5 hover:text-white"
+                            className="block rounded-btn px-3 py-2.5 text-sm text-white/90 transition-colors hover:bg-white/5 hover:text-white"
                           >
                             {service.shortTitle}
                           </Link>
@@ -109,7 +109,7 @@ export function Navbar() {
                   href={link.href}
                   className={cn(
                     "relative rounded-btn px-3.5 py-2 text-[13px] font-medium tracking-wide transition-colors",
-                    active ? "text-brand" : "text-white/80 hover:text-white",
+                    active ? "text-brand" : "text-white/90 hover:text-white",
                   )}
                 >
                   {link.label}

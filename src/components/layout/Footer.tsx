@@ -12,7 +12,7 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo light />
-            <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/60">
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/75">
               {company.aboutShort}
             </p>
             <div className="mt-6 hairline" />
@@ -27,7 +27,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/65 transition hover:text-white"
+                    className="text-sm text-white/80 transition hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -45,7 +45,7 @@ export function Footer() {
                 <li key={service.slug}>
                   <Link
                     href={service.href}
-                    className="text-sm text-white/65 transition hover:text-white"
+                    className="text-sm text-white/80 transition hover:text-white"
                   >
                     {service.shortTitle}
                   </Link>
@@ -58,7 +58,7 @@ export function Footer() {
             <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-brand">
               Επικοινωνία
             </h3>
-            <ul className="mt-5 space-y-3 text-sm text-white/65">
+            <ul className="mt-5 space-y-3 text-sm text-white/80">
               <li>
                 <a
                   href={formatPhoneHref(company.phone)}
@@ -85,7 +85,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {company.name}. Με επιφύλαξη παντός
             δικαιώματος.

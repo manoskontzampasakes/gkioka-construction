@@ -94,7 +94,7 @@ export function MobileNavigation({
                   <Link
                     href={service.href}
                     onClick={onClose}
-                    className="block rounded-btn px-3 py-2.5 text-sm text-white/75 transition hover:bg-white/5 hover:text-white"
+                    className="block rounded-btn px-3 py-2.5 text-sm text-white/85 transition hover:bg-white/5 hover:text-white"
                   >
                     {service.shortTitle}
                   </Link>

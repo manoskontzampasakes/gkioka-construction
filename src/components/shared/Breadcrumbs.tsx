@@ -18,7 +18,7 @@ export function Breadcrumbs({
       <ol
         className={cn(
           "flex flex-wrap items-center gap-1 text-sm",
-          light ? "text-white/70" : "text-muted",
+          light ? "text-white/80" : "text-muted",
         )}
       >
         {items.map((item, index) => {

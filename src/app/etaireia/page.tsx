@@ -136,7 +136,7 @@ export default function AboutPage() {
                   <h3 className="mt-3 text-lg font-bold text-white">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-sm text-white/55">{step.description}</p>
+                  <p className="mt-2 text-sm text-white/75">{step.description}</p>
                 </div>
               </Reveal>
             ))}

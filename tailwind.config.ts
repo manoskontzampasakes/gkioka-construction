@@ -23,7 +23,7 @@ export default {
           light: "#E0454C",
         },
         surface: "#F4F5F6",
-        muted: "#737B85",
+        muted: "#556070",
       },
       fontFamily: {
         sans: ["var(--font-manrope)", "system-ui", "sans-serif"],

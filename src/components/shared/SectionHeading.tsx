@@ -40,7 +40,7 @@ export function SectionHeading({
         <p
           className={cn(
             "mt-4 text-base sm:text-lg leading-relaxed",
-            light ? "text-white/65" : "text-muted",
+            light ? "text-white/80" : "text-muted",
           )}
         >
           {description}

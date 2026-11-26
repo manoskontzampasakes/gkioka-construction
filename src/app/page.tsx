@@ -57,7 +57,7 @@ export default function HomePage() {
 
       <section className="bg-white section-pad">
         <div className="container-site">
-          <Reveal>
+          <Reveal direction="up">
             <SectionHeading
               eyebrow="Υπηρεσίες"
               title="Ό,τι χρειάζεται μια ανακαίνιση."
@@ -65,7 +65,7 @@ export default function HomePage() {
               className="mb-12"
             />
           </Reveal>
-          <Reveal delay={80}>
+          <Reveal delay={100} direction="up">
             <ServiceGrid services={homeServices} />
           </Reveal>
           <div className="mt-12 text-center">
@@ -82,7 +82,7 @@ export default function HomePage() {
       <section className="bg-surface section-pad">
         <div className="container-site">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-            <Reveal className="relative order-2 aspect-[4/5] overflow-hidden rounded-btn shadow-card lg:order-1">
+            <Reveal direction="right" className="relative order-2 aspect-[4/5] overflow-hidden rounded-btn shadow-card lg:order-1">
               <Image
                 src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80"
                 alt="Εργασίες ανακαίνισης — ενδεικτική εικόνα"
@@ -91,7 +91,7 @@ export default function HomePage() {
                 className="object-cover"
               />
             </Reveal>
-            <Reveal delay={100} className="order-1 lg:order-2">
+            <Reveal direction="left" delay={120} className="order-1 lg:order-2">
               <Image
                 src={company.logoSrc}
                 alt={company.name}
@@ -161,7 +161,7 @@ export default function HomePage() {
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {projects.slice(0, 4).map((project, i) => (
-              <Reveal key={project.slug} delay={i * 70}>
+              <Reveal key={project.slug} delay={i * 90} direction="up">
                 <ProjectCard project={project} />
               </Reveal>
             ))}
@@ -181,7 +181,7 @@ export default function HomePage() {
           </Reveal>
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {processSteps.map((step, index) => (
-              <Reveal key={step.step} delay={index * 80}>
+              <Reveal key={step.step} delay={index * 100} direction="up">
                 <div className="relative">
                   {index < processSteps.length - 1 ? (
                     <div className="absolute left-[calc(100%-4px)] top-5 hidden h-px w-[calc(100%-16px)] bg-brand/25 lg:block" />

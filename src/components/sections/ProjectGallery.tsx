@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { projects, projectFilters } from "@/data/projects";
 import { ProjectCard } from "./ProjectCard";
 import { EmptyState } from "@/components/shared/EmptyState";
+import { Reveal } from "@/components/shared/Reveal";
 import { cn } from "@/lib/utils";
 
 export function ProjectGallery() {
@@ -16,17 +17,17 @@ export function ProjectGallery() {
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2 mb-10">
+      <div className="mb-10 flex flex-wrap gap-2">
         {projectFilters.map((item) => (
           <button
             key={item.value}
             type="button"
             onClick={() => setFilter(item.value)}
             className={cn(
-              "rounded-full border px-4 py-2 text-sm font-semibold transition",
+              "rounded-btn border px-4 py-2 text-sm font-semibold transition",
               filter === item.value
                 ? "border-brand bg-brand text-white"
-                : "border-charcoal/15 bg-white text-charcoal hover:border-brand hover:text-brand",
+                : "border-charcoal/20 bg-white text-charcoal hover:border-brand hover:text-brand",
             )}
           >
             {item.label}
@@ -41,8 +42,10 @@ export function ProjectGallery() {
         />
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+          {filtered.map((project, i) => (
+            <Reveal key={project.slug} delay={i * 70} direction="up">
+              <ProjectCard project={project} />
+            </Reveal>
           ))}
         </div>
       )}
