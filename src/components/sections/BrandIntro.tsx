@@ -31,7 +31,7 @@ export function BrandIntro() {
             <Reveal delay={80} direction="up">
               <div className="relative aspect-[16/11] overflow-hidden bg-graphite">
                 <Image
-                  src="https://images.unsplash.com/photo-1487958449943-2429e8be8624?auto=format&fit=crop&w=1800&q=80"
+                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=80"
                   alt="Αρχιτεκτονική όψη σύγχρονου κτιρίου, ενδεικτική εικόνα"
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
