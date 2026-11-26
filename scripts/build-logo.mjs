@@ -1,4 +1,4 @@
-import { copyFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 
 const RED = "#A6262C";
@@ -6,104 +6,102 @@ const DARK = "#1B1F24";
 const WHITE = "#FFFFFF";
 
 /**
- * Flat recreation of the physical wall sign.
- * Key: charcoal frames with white channel gaps around red accents
- * (the 3D sign's layered look, flattened).
+ * Wall-sign mark — final photo match.
+ * viewBox: 0 0 240 260
  */
 function iconMarkup({ stroke }) {
-  const ox = 24; // outer left
-  const oy = 48; // outer left top
-  const divX = 90;
-  const peakX = 158;
-  const rx = 230; // outer right
-  const topL = 14;
-  const topR = 20;
-  const eave = 96;
-  const by = 210; // baseline y
-  const outer = 12;
-  const inner = 8;
-  const gap = 5; // white channel between dark frame and red
+  const L = 16;
+  const divX = 108;
+  const peakX = 154;
+  const R = 220;
 
-  // Inner bounds of left tower (inside dark frame + gap)
-  const lx1 = ox + outer / 2 + gap;
-  const ly1 = oy + 6;
-  const lx2 = divX - outer / 2 - gap;
-  const ly2 = by - outer / 2 - gap - 8;
+  const leftTop = 72;
+  const leftPeak = 18;
+  const housePeak = 30;
+  const eave = 90;
+  const base = 238;
 
-  // House inner red stroke inset
-  const hx = divX + gap + 2;
-  const hPeak = peakX;
-  const hR = rx - gap - 2;
-  const hEave = eave + 4;
-  const hTop = topR + 8;
-  const hBot = by - outer / 2 - gap - 8;
+  const sw = 13;
+  const gap = 5.5;
+  const redSw = 10;
+  const gSw = 13;
 
-  // G
-  const gL = divX + 22;
-  const gR = rx - 28;
-  const gT = 118;
-  const gB = 178;
-  const spurY = 154;
-  const spurX = 152;
+  const inset = sw / 2 + gap;
+
+  const pL = L + inset;
+  const pR = divX - sw / 2 - gap;
+  const slopeY = (x) =>
+    leftTop + ((leftPeak - leftTop) / (divX - L)) * (x - L);
+  const pTopL = leftTop + inset * 0.55;
+  const pTopR = slopeY(pR) + inset * 0.45;
+  // Red extends lower — tighter white channel above base
+  const pBot = base - sw / 2 - gap - 8;
+
+  const hL = divX + sw / 2 + gap + 1;
+  const hR = R - inset;
+  const hPeakY = housePeak + inset * 0.5;
+  const hEave = eave + 1;
+  const hBot = pBot;
+
+  // G with clear white margin inside house
+  const gL = hL + 11;
+  const gR = hR - 11;
+  const gT = 108;
+  const gB = hBot - 8;
+  const spurY = 148;
+  const spurX = gL + 40;
+  const openDrop = 15;
+
+  const outer = `
+    M ${L} ${leftTop}
+    L ${divX} ${leftPeak}
+    L ${divX} ${eave}
+    L ${peakX} ${housePeak}
+    L ${R} ${eave}
+    L ${R} ${base}
+    L ${L} ${base}
+    Z`;
 
   return `
-  <!-- Outer combined dark silhouette (left tower + house) -->
-  <path d="
-    M ${ox} ${oy}
-    L ${divX} ${topL}
-    L ${divX} ${eave}
-    L ${peakX} ${topR}
-    L ${rx} ${eave}
-    L ${rx} ${by}
-    L ${ox} ${by}
-    Z
-  " fill="${WHITE}" stroke="${stroke}" stroke-width="${outer}" stroke-linejoin="miter"/>
+  <path d="${outer}" fill="${WHITE}"/>
 
-  <!-- Shared divider -->
-  <line x1="${divX}" y1="${topL}" x2="${divX}" y2="${by}"
-        stroke="${stroke}" stroke-width="${outer}" stroke-linecap="square"/>
-
-  <!-- Left tower red fill (inset — white channel around it) -->
   <path d="
-    M ${lx1} ${ly1 + 8}
-    L ${lx2} ${topL + outer + gap + 4}
-    L ${lx2} ${ly2}
-    L ${lx1} ${ly2}
+    M ${pL} ${pTopL}
+    L ${pR} ${pTopR}
+    L ${pR} ${pBot}
+    L ${pL} ${pBot}
     Z
   " fill="${RED}"/>
 
-  <!-- House red inner stroke (roof + right + base), inset from dark frame -->
   <path d="
-    M ${hx} ${hEave}
-    L ${hPeak} ${hTop}
+    M ${hL} ${hEave}
+    L ${peakX} ${hPeakY}
     L ${hR} ${hEave}
     L ${hR} ${hBot}
-    L ${hx} ${hBot}
-  " fill="none" stroke="${RED}" stroke-width="${inner}" stroke-linejoin="miter" stroke-linecap="square"/>
+    L ${hL} ${hBot}
+    Z
+  " fill="none" stroke="${RED}" stroke-width="${redSw}"
+    stroke-linejoin="miter" stroke-linecap="square"/>
 
-  <!-- Blocky G -->
-  <g fill="none" stroke="${DARK}" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M${gL} ${gT} V${gB}"/>
-    <path d="M${gL} ${gT} H${gR}"/>
-    <path d="M${gL} ${gB} H${gR}"/>
-    <path d="M${gR} ${gT} V${gT + 20}"/>
-    <path d="M${gR} ${spurY} V${gB}"/>
-    <path d="M${gR} ${spurY} H${spurX}"/>
+  <g fill="none" stroke="${DARK}" stroke-width="${gSw}"
+     stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M ${gL} ${gT} V ${gB}"/>
+    <path d="M ${gL} ${gT} H ${gR}"/>
+    <path d="M ${gR} ${gT} V ${gT + openDrop}"/>
+    <path d="M ${gL} ${gB} H ${gR}"/>
+    <path d="M ${gR} ${spurY} V ${gB}"/>
+    <path d="M ${gR} ${spurY} H ${spurX}"/>
   </g>
 
-  <!-- Restroke outer silhouette on top -->
-  <path d="
-    M ${ox} ${oy}
-    L ${divX} ${topL}
-    L ${divX} ${eave}
-    L ${peakX} ${topR}
-    L ${rx} ${eave}
-    L ${rx} ${by}
-    L ${ox} ${by}
-    Z
-  " fill="none" stroke="${stroke}" stroke-width="${outer}" stroke-linejoin="miter"/>
-  <line x1="${divX}" y1="${topL}" x2="${divX}" y2="${by}"
-        stroke="${stroke}" stroke-width="${outer}" stroke-linecap="square"/>
+  <rect x="${L + sw * 0.55}" y="${base - sw / 2 - 12}"
+        width="${R - L - sw * 1.1}" height="9" fill="${RED}"/>
+
+  <path d="${outer}" fill="none" stroke="${stroke}" stroke-width="${sw}"
+        stroke-linejoin="miter"/>
+  <line x1="${divX}" y1="${leftPeak}" x2="${divX}" y2="${base}"
+        stroke="${stroke}" stroke-width="${sw}" stroke-linecap="square"/>
+  <line x1="${L}" y1="${base}" x2="${R}" y2="${base}"
+        stroke="${stroke}" stroke-width="${sw}" stroke-linecap="square"/>
 `;
 }
 
@@ -114,24 +112,22 @@ function logoSvg({ light = false } = {}) {
   const stroke = light ? WHITE : DARK;
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="280" viewBox="0 0 1120 280">
-  <g transform="translate(10,12) scale(1.02)">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <g transform="translate(6,8) scale(1.05)">
     ${iconMarkup({ stroke })}
   </g>
-  <g transform="translate(288,42)">
-    <text x="0" y="84" fill="${nameFill}" font-family="DejaVu Sans" font-size="88" font-weight="700" letter-spacing="1.5">ΓΚΙΟΚΑ Ε.</text>
-    <rect x="0" y="108" width="600" height="60" rx="1" fill="${barFill}"/>
-    <text x="300" y="149" fill="${barText}" font-family="DejaVu Sans" font-size="34" font-weight="700" letter-spacing="2.5" text-anchor="middle">Construction</text>
+  <g transform="translate(280,48)">
+    <text x="0" y="84" fill="${nameFill}" font-family="DejaVu Sans" font-size="86" font-weight="700" letter-spacing="2">ΓΚΙΟΚΑ Ε.</text>
+    <rect x="0" y="106" width="560" height="56" rx="1" fill="${barFill}"/>
+    <text x="280" y="144" fill="${barText}" font-family="DejaVu Sans" font-size="32" font-weight="700" letter-spacing="3.5" text-anchor="middle">Construction</text>
   </g>
 </svg>`;
 }
 
 function iconOnlySvg() {
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280">
-  <g transform="translate(14,18) scale(1.0)">
-    ${iconMarkup({ stroke: DARK })}
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="260" viewBox="0 0 240 260">
+  ${iconMarkup({ stroke: DARK })}
 </svg>`;
 }
 
@@ -164,14 +160,4 @@ writeFileSync("public/images/logo-mark.svg", mark);
 render(mark, "public/icon.png", 512);
 render(mark, "public/apple-touch-icon.png", 180);
 render(mark, "src/app/icon.png", 512);
-
-try {
-  copyFileSync(
-    "/home/ubuntu/.cursor/projects/agent-repos-tmp-8c53c9543966b7af/assets/c8963510-8fe7-4638-8c12-b9b3e66d3953.png",
-    "public/images/logo-source-wall.png",
-  );
-} catch {
-  /* optional reference */
-}
-
 console.log("done");

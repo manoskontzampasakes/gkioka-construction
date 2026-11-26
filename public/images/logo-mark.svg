@@ -1,64 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280">
-  <g transform="translate(14,18) scale(1.0)">
-    
-  <!-- Outer combined dark silhouette (left tower + house) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="260" viewBox="0 0 240 260">
+  
   <path d="
-    M 24 48
-    L 90 14
-    L 90 96
-    L 158 20
-    L 230 96
-    L 230 210
-    L 24 210
-    Z
-  " fill="#FFFFFF" stroke="#1B1F24" stroke-width="12" stroke-linejoin="miter"/>
+    M 16 72
+    L 108 18
+    L 108 90
+    L 154 30
+    L 220 90
+    L 220 238
+    L 16 238
+    Z" fill="#FFFFFF"/>
 
-  <!-- Shared divider -->
-  <line x1="90" y1="14" x2="90" y2="210"
-        stroke="#1B1F24" stroke-width="12" stroke-linecap="square"/>
-
-  <!-- Left tower red fill (inset — white channel around it) -->
   <path d="
-    M 35 62
-    L 79 35
-    L 79 191
-    L 35 191
+    M 28 78.6
+    L 96 30.44347826086956
+    L 96 218
+    L 28 218
     Z
   " fill="#A6262C"/>
 
-  <!-- House red inner stroke (roof + right + base), inset from dark frame -->
   <path d="
-    M 97 100
-    L 158 28
-    L 223 100
-    L 223 191
-    L 97 191
-  " fill="none" stroke="#A6262C" stroke-width="8" stroke-linejoin="miter" stroke-linecap="square"/>
-
-  <!-- Blocky G -->
-  <g fill="none" stroke="#1B1F24" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M112 118 V178"/>
-    <path d="M112 118 H202"/>
-    <path d="M112 178 H202"/>
-    <path d="M202 118 V138"/>
-    <path d="M202 154 V178"/>
-    <path d="M202 154 H152"/>
-  </g>
-
-  <!-- Restroke outer silhouette on top -->
-  <path d="
-    M 24 48
-    L 90 14
-    L 90 96
-    L 158 20
-    L 230 96
-    L 230 210
-    L 24 210
+    M 121 91
+    L 154 36
+    L 208 91
+    L 208 218
+    L 121 218
     Z
-  " fill="none" stroke="#1B1F24" stroke-width="12" stroke-linejoin="miter"/>
-  <line x1="90" y1="14" x2="90" y2="210"
-        stroke="#1B1F24" stroke-width="12" stroke-linecap="square"/>
+  " fill="none" stroke="#A6262C" stroke-width="10"
+    stroke-linejoin="miter" stroke-linecap="square"/>
 
+  <g fill="none" stroke="#1B1F24" stroke-width="13"
+     stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M 132 108 V 210"/>
+    <path d="M 132 108 H 197"/>
+    <path d="M 197 108 V 123"/>
+    <path d="M 132 210 H 197"/>
+    <path d="M 197 148 V 210"/>
+    <path d="M 197 148 H 172"/>
   </g>
+
+  <rect x="23.15" y="219.5"
+        width="189.7" height="9" fill="#A6262C"/>
+
+  <path d="
+    M 16 72
+    L 108 18
+    L 108 90
+    L 154 30
+    L 220 90
+    L 220 238
+    L 16 238
+    Z" fill="none" stroke="#1B1F24" stroke-width="13"
+        stroke-linejoin="miter"/>
+  <line x1="108" y1="18" x2="108" y2="238"
+        stroke="#1B1F24" stroke-width="13" stroke-linecap="square"/>
+  <line x1="16" y1="238" x2="220" y2="238"
+        stroke="#1B1F24" stroke-width="13" stroke-linecap="square"/>
+
 </svg>
