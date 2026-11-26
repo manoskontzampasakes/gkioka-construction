@@ -42,7 +42,7 @@ export function HeroSection({
 
   return (
     <section
-      className={`relative isolate overflow-hidden bg-ink ${compact ? "min-h-[44vh]" : "min-h-[86vh]"} flex items-end`}
+      className={`relative isolate flex items-end overflow-hidden bg-charcoal ${compact ? "min-h-[48vh]" : "min-h-[86vh]"}`}
     >
       <Image
         src={image}
@@ -52,12 +52,12 @@ export function HeroSection({
         sizes="100vw"
         className="object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/75 to-ink/35" />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-ink/35" />
+      <div className="absolute inset-0 bg-gradient-to-r from-charcoal/95 via-charcoal/75 to-charcoal/35" />
+      <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-transparent to-charcoal/35" />
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-brand via-brand/50 to-transparent" />
 
       <div
-        className={`relative z-10 mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8 ${compact ? "pb-14 pt-28" : "pb-20 pt-36 lg:pb-28"}`}
+        className={`relative z-10 mx-auto w-full max-w-cinematic px-4 sm:px-6 lg:px-10 ${compact ? "pb-14 pt-28" : "pb-20 pt-36 lg:pb-28"}`}
       >
         {breadcrumbs ? (
           <HeroReveal>
@@ -66,14 +66,14 @@ export function HeroSection({
         ) : null}
         {eyebrow ? (
           <HeroReveal delay={60}>
-            <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.22em] text-brand">
+            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
               {eyebrow}
             </p>
           </HeroReveal>
         ) : null}
         <HeroReveal delay={120}>
           <h1
-            className={`max-w-3xl font-bold tracking-tight text-white text-balance ${compact ? "text-3xl sm:text-4xl lg:text-5xl" : "text-4xl sm:text-5xl lg:text-[3.6rem]"} leading-[1.08]`}
+            className={`max-w-3xl font-semibold tracking-[-0.03em] text-white text-balance ${compact ? "text-3xl sm:text-4xl lg:text-5xl" : "text-4xl sm:text-5xl lg:text-[3.6rem]"} leading-[1.08]`}
           >
             {renderTitle()}
           </h1>

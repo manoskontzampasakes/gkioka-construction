@@ -13,12 +13,13 @@ import { cn, formatPhoneHref } from "@/lib/utils";
 
 export function Navbar() {
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -29,19 +30,23 @@ export function Navbar() {
     setServicesOpen(false);
   }, [pathname]);
 
+  const solid = !isHome || scrolled;
+
   return (
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 bg-ink/95 backdrop-blur-md transition-all duration-300",
-          scrolled && "shadow-nav border-b border-white/5",
+          "fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-premium",
+          solid
+            ? "bg-charcoal/95 shadow-nav backdrop-blur-md border-b border-white/5"
+            : "bg-transparent",
         )}
       >
-        <div className="mx-auto flex h-[76px] max-w-site items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-[76px] max-w-cinematic items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
           <Logo light />
 
           <nav
-            className="hidden lg:flex items-center gap-0.5"
+            className="hidden items-center gap-0.5 lg:flex"
             aria-label="Κύρια πλοήγηση"
           >
             {navLinks.map((link) => {
@@ -80,7 +85,7 @@ export function Navbar() {
                           : "pointer-events-none -translate-y-1 opacity-0",
                       )}
                     >
-                      <div className="w-[320px] rounded-btn border border-white/10 bg-charcoal p-2 shadow-card">
+                      <div className="w-[320px] border border-white/10 bg-charcoal p-2 shadow-card">
                         {homeServices.slice(0, 8).map((service) => (
                           <Link
                             key={service.slug}
@@ -130,7 +135,7 @@ export function Navbar() {
             </Button>
             <button
               type="button"
-              className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-btn border border-white/20 text-white transition hover:border-brand hover:text-brand"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-btn border border-white/20 text-white transition hover:border-brand hover:text-brand lg:hidden"
               onClick={() => setMobileOpen(true)}
               aria-label="Άνοιγμα μενού"
             >

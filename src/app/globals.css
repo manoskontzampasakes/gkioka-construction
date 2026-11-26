@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --charcoal: #20252d;
-  --ink: #15191f;
-  --graphite: #2a3038;
+  --charcoal: #171b21;
+  --ink: #171b21;
+  --graphite: #222831;
   --brand: #c92332;
   --brand-dark: #a01c28;
-  --surface: #f4f5f6;
+  --surface: #f3f4f5;
   --white: #ffffff;
-  --muted: #556070;
+  --muted: #77808c;
   --background: #ffffff;
-  --foreground: #20252d;
+  --foreground: #171b21;
 }
 
 html {
@@ -43,7 +43,7 @@ body {
 
 ::selection {
   background: rgba(201, 35, 50, 0.18);
-  color: #15191f;
+  color: #171b21;
 }
 
 @layer utilities {
@@ -52,7 +52,7 @@ body {
   }
 
   .section-pad {
-    @apply py-16 lg:py-24;
+    @apply py-20 lg:py-28;
   }
 
   .container-site {
@@ -62,4 +62,32 @@ body {
   .hairline {
     @apply h-px w-12 bg-brand;
   }
+
+  .mask-reveal {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .mask-reveal-in {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Cinematic overlays */
+.video-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(23, 27, 33, 0.55) 0%,
+    rgba(23, 27, 33, 0.25) 40%,
+    rgba(23, 27, 33, 0.72) 100%
+  );
+}
+
+.editorial-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(23, 27, 33, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(23, 27, 33, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
