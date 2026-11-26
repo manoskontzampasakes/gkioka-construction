@@ -1,33 +1,48 @@
 import type { LucideIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export function FeatureIconRow({
   items,
+  className,
 }: {
-  items: { title: string; description?: string; icon: LucideIcon }[];
+  items: {
+    title: string;
+    description?: string;
+    icon: LucideIcon;
+  }[];
+  className?: string;
 }) {
   return (
-    <section className="bg-white border-y border-charcoal/5">
-      <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div key={item.title} className="flex gap-4 items-start">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-brand text-brand">
-                  <Icon className="h-5 w-5" strokeWidth={1.75} />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-charcoal">{item.title}</h3>
-                  {item.description ? (
-                    <p className="mt-1 text-sm text-muted leading-relaxed">
-                      {item.description}
-                    </p>
-                  ) : null}
-                </div>
+    <section className={cn("border-y border-charcoal/5 bg-white", className)}>
+      <div className="mx-auto grid max-w-site gap-0 px-4 sm:px-6 lg:px-8 sm:grid-cols-2 lg:grid-cols-4">
+        {items.map((item, index) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={item.title}
+              className={cn(
+                "flex gap-4 px-1 py-8 lg:py-10",
+                index < items.length - 1 &&
+                  "lg:border-r lg:border-charcoal/8 lg:pr-8",
+                index > 0 && "lg:pl-8",
+              )}
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-btn border border-brand/25 bg-brand-soft text-brand">
+                <Icon className="h-5 w-5" strokeWidth={1.75} />
+              </span>
+              <div>
+                <h3 className="text-sm font-bold tracking-wide text-charcoal">
+                  {item.title}
+                </h3>
+                {item.description ? (
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                    {item.description}
+                  </p>
+                ) : null}
               </div>
-            );
-          })}
-        </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

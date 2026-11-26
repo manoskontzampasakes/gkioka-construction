@@ -3,6 +3,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { ServiceGrid } from "@/components/sections/ServiceGrid";
 import { CTASection } from "@/components/sections/CTASection";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { Reveal } from "@/components/shared/Reveal";
 import { Button } from "@/components/ui/button";
 import { homeServices } from "@/data/services";
 import { createMetadata } from "@/lib/seo";
@@ -30,15 +31,19 @@ export default function ServicesPage() {
         ]}
       />
 
-      <section className="bg-white py-14 lg:py-20">
-        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            title="Επιλέξτε την κατηγορία που σας ενδιαφέρει"
-            description="Δείτε περισσότερα για κάθε κατηγορία ή ζητήστε προσφορά."
-            className="mb-10"
-          />
-          <ServiceGrid services={homeServices} />
-          <div className="mt-12 text-center">
+      <section className="bg-white section-pad">
+        <div className="container-site">
+          <Reveal>
+            <SectionHeading
+              title="Επιλέξτε την κατηγορία που σας ενδιαφέρει"
+              description="Δείτε περισσότερα για κάθε κατηγορία ή ζητήστε προσφορά."
+              className="mb-12"
+            />
+          </Reveal>
+          <Reveal delay={80}>
+            <ServiceGrid services={homeServices} />
+          </Reveal>
+          <div className="mt-14 text-center">
             <Button asChild size="lg">
               <Link href="/epikoinonia">Ζητήστε Προσφορά</Link>
             </Button>

@@ -66,7 +66,7 @@ export function QuoteRequestForm({
     return (
       <div
         className={cn(
-          "rounded-xl border border-brand/40 bg-surface p-8 text-center",
+          "rounded-btn border border-brand/40 bg-surface p-8 text-center",
           className,
         )}
         role="status"
@@ -100,7 +100,7 @@ export function QuoteRequestForm({
     <form
       onSubmit={onSubmit}
       className={cn(
-        "relative rounded-xl border border-charcoal/10 bg-white p-6 sm:p-8 shadow-soft",
+        "relative rounded-btn border border-charcoal/10 bg-white p-6 sm:p-8 shadow-soft",
         className,
       )}
       noValidate

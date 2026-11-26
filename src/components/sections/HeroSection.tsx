@@ -41,7 +41,7 @@ export function HeroSection({
 
   return (
     <section
-      className={`relative isolate overflow-hidden bg-charcoal ${compact ? "min-h-[46vh]" : "min-h-[78vh]"} flex items-end`}
+      className={`relative isolate overflow-hidden bg-ink ${compact ? "min-h-[44vh]" : "min-h-[86vh]"} flex items-end`}
     >
       <Image
         src={image}
@@ -49,32 +49,33 @@ export function HeroSection({
         fill
         priority
         sizes="100vw"
-        className="object-cover"
+        className="object-cover scale-105 motion-safe:animate-[fade-up_1.2s_ease-premium_both]"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/65 to-charcoal/30" />
-      <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-charcoal/20" />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink/92 via-ink/70 to-ink/25" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-ink/30" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-brand via-brand/40 to-transparent" />
 
       <div
-        className={`relative z-10 mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8 ${compact ? "pb-14 pt-28" : "pb-16 pt-32 lg:pb-20"}`}
+        className={`relative z-10 mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8 ${compact ? "pb-14 pt-28" : "pb-20 pt-36 lg:pb-28"}`}
       >
         {breadcrumbs ? <Breadcrumbs items={breadcrumbs} light /> : null}
         {eyebrow ? (
-          <p className="mb-4 inline-flex rounded-sm bg-brand px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-white">
+          <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.22em] text-brand">
             {eyebrow}
           </p>
         ) : null}
         <h1
-          className={`max-w-3xl font-bold tracking-tight text-white ${compact ? "text-3xl sm:text-4xl lg:text-5xl" : "text-4xl sm:text-5xl lg:text-[3.4rem]"} leading-[1.1]`}
+          className={`max-w-3xl font-bold tracking-tight text-white text-balance ${compact ? "text-3xl sm:text-4xl lg:text-5xl" : "text-4xl sm:text-5xl lg:text-[3.6rem]"} leading-[1.08]`}
         >
           {renderTitle()}
         </h1>
         {description ? (
-          <p className="mt-5 max-w-2xl text-base sm:text-lg text-white/80 leading-relaxed">
+          <p className="mt-6 max-w-xl text-base sm:text-lg text-white/75 leading-relaxed">
             {description}
           </p>
         ) : null}
         {(primaryCta || secondaryCta) && (
-          <div className="mt-8 flex flex-col sm:flex-row gap-3">
+          <div className="mt-9 flex flex-col sm:flex-row gap-3">
             {primaryCta ? (
               <Button asChild size="lg">
                 <Link href={primaryCta.href}>

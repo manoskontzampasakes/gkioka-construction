@@ -52,17 +52,13 @@ export default function RootLayout({
       addressLocality: company.address,
       addressCountry: "GR",
     },
-    openingHoursSpecification: company.hours.map((h) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: h.days,
-      opens: h.time.includes("–") ? h.time.split("–")[0]?.trim() : undefined,
-      closes: h.time.includes("–") ? h.time.split("–")[1]?.trim() : undefined,
-    })),
   };
 
   return (
     <html lang="el">
-      <body className={`${manrope.variable} font-sans antialiased bg-white text-charcoal`}>
+      <body
+        className={`${manrope.variable} font-sans antialiased bg-white text-charcoal`}
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

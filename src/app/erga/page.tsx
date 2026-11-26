@@ -2,6 +2,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { ProjectGallery } from "@/components/sections/ProjectGallery";
 import { CTASection } from "@/components/sections/CTASection";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { Reveal } from "@/components/shared/Reveal";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
@@ -27,19 +28,23 @@ export default function ProjectsPage() {
         ]}
       />
 
-      <section className="bg-white py-14 lg:py-20">
-        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <div className="mb-6 rounded-lg border border-brand/25 bg-brand-soft px-4 py-3 text-sm text-charcoal">
-            <strong className="text-brand">Σημείωση:</strong> Οι παρουσιάσεις
-            είναι ενδεικτικές (demo) και δεν αντιπροσωπεύουν ολοκληρωμένα
-            πραγματικά έργα της εταιρείας.
-          </div>
-          <SectionHeading
-            title="Κατηγορίες εργασιών"
-            description="Φιλτράρετε ανά είδος παρέμβασης."
-            className="mb-8"
-          />
-          <ProjectGallery />
+      <section className="bg-white section-pad">
+        <div className="container-site">
+          <Reveal>
+            <div className="mb-8 rounded-btn border border-brand/25 bg-brand-soft px-4 py-3.5 text-sm text-charcoal">
+              <strong className="text-brand">Σημείωση:</strong> Οι παρουσιάσεις
+              είναι ενδεικτικές (demo) και δεν αντιπροσωπεύουν ολοκληρωμένα
+              πραγματικά έργα της εταιρείας.
+            </div>
+            <SectionHeading
+              title="Κατηγορίες εργασιών"
+              description="Φιλτράρετε ανά είδος παρέμβασης."
+              className="mb-8"
+            />
+          </Reveal>
+          <Reveal delay={80}>
+            <ProjectGallery />
+          </Reveal>
         </div>
       </section>
 

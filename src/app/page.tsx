@@ -13,6 +13,7 @@ import { ProjectCard } from "@/components/sections/ProjectCard";
 import { CTASection } from "@/components/sections/CTASection";
 import { FeatureIconRow } from "@/components/sections/FeatureIconRow";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { Reveal } from "@/components/shared/Reveal";
 import { Button } from "@/components/ui/button";
 import { company, processSteps, trustHighlights } from "@/data/company";
 import { homeServices } from "@/data/services";
@@ -22,7 +23,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: `${company.name} | Ανακαινίσεις & Κατασκευαστικές Εργασίες`,
   description:
-    "Ανακαινίσεις κατοικιών και επαγγελματικών χώρων, με συναφείς εργασίες όψης, εσωτερικών διαμορφώσεων και εγκαταστάσεων.",
+    "Ολοκληρωμένες κατασκευαστικές λύσεις, ανακαινίσεις και τεχνικές εφαρμογές με έμφαση στην ποιότητα, τη λεπτομέρεια και την αξιοπιστία.",
   path: "/",
 });
 
@@ -37,13 +38,13 @@ export default function HomePage() {
   return (
     <>
       <HeroSection
-        eyebrow="Ανακαινίσεις & συναφείς εργασίες"
-        title="Ανανεώνουμε τον χώρο σας."
-        description="Κυρίως ανακαινίσεις κατοικιών και επαγγελματικών χώρων — εσωτερικές διαμορφώσεις, εργασίες όψης και ό,τι χρειάζεται για να ολοκληρωθεί η παρέμβαση."
+        eyebrow="ΓΚΙΟΚΑ Ε. Construction"
+        title="Αναβαθμίζουμε τον χώρο σας."
+        description="Ολοκληρωμένες κατασκευαστικές λύσεις, ανακαινίσεις και τεχνικές εφαρμογές με έμφαση στην ποιότητα, τη λεπτομέρεια και την αξιοπιστία."
         image="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80"
         imageAlt="Σύγχρονη κατοικία — ενδεικτική εικόνα"
-        primaryCta={{ href: "/ypiresies", label: "Δείτε τις Υπηρεσίες μας" }}
-        secondaryCta={{ href: "/epikoinonia", label: "Ζητήστε Προσφορά" }}
+        primaryCta={{ href: "/ypiresies", label: "Δείτε τις υπηρεσίες μας" }}
+        secondaryCta={{ href: "/epikoinonia", label: "Ζητήστε προσφορά" }}
       />
 
       <FeatureIconRow
@@ -54,16 +55,20 @@ export default function HomePage() {
         }))}
       />
 
-      <section className="bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Υπηρεσίες"
-            title="Ό,τι χρειάζεται μια ανακαίνιση."
-            description="Από εσωτερικές διαμορφώσεις και χρωματισμούς έως εργασίες όψης και εγκαταστάσεις — ανάλογα με τις ανάγκες του χώρου."
-            className="mb-10"
-          />
-          <ServiceGrid services={homeServices} />
-          <div className="mt-10 text-center">
+      <section className="bg-white section-pad">
+        <div className="container-site">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Υπηρεσίες"
+              title="Ό,τι χρειάζεται μια ανακαίνιση."
+              description="Από εσωτερικές διαμορφώσεις και χρωματισμούς έως εργασίες όψης και εγκαταστάσεις — ανάλογα με τις ανάγκες του χώρου."
+              className="mb-12"
+            />
+          </Reveal>
+          <Reveal delay={80}>
+            <ServiceGrid services={homeServices} />
+          </Reveal>
+          <div className="mt-12 text-center">
             <Button asChild variant="outlineDark">
               <Link href="/ypiresies">
                 Όλες οι υπηρεσίες
@@ -74,10 +79,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-surface py-16 lg:py-24">
-        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-lg shadow-card order-2 lg:order-1">
+      <section className="bg-surface section-pad">
+        <div className="container-site">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+            <Reveal className="relative order-2 aspect-[4/5] overflow-hidden rounded-btn shadow-card lg:order-1">
               <Image
                 src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80"
                 alt="Εργασίες ανακαίνισης — ενδεικτική εικόνα"
@@ -85,24 +90,24 @@ export default function HomePage() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
-            </div>
-            <div className="order-1 lg:order-2">
+            </Reveal>
+            <Reveal delay={100} className="order-1 lg:order-2">
               <Image
                 src={company.logoSrc}
                 alt={company.name}
                 width={260}
                 height={66}
-                className="h-12 w-auto object-contain mb-6"
+                className="mb-7 h-11 w-auto object-contain"
               />
               <SectionHeading
                 eyebrow="Η Εταιρεία"
                 title={company.name}
                 description={company.aboutShort}
               />
-              <p className="mt-5 text-muted leading-relaxed">
+              <p className="mt-5 leading-relaxed text-muted">
                 {company.philosophy}
               </p>
-              <ul className="mt-8 space-y-4">
+              <ul className="mt-8 space-y-5">
                 {[
                   {
                     title: "Ποιότητα",
@@ -118,7 +123,7 @@ export default function HomePage() {
                   },
                 ].map((item) => (
                   <li key={item.title} className="flex gap-4">
-                    <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand" />
+                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand" />
                     <div>
                       <p className="font-semibold text-charcoal">{item.title}</p>
                       <p className="text-sm text-muted">{item.text}</p>
@@ -126,25 +131,27 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
-              <Button asChild className="mt-8" variant="outlineDark">
+              <Button asChild className="mt-9" variant="outlineDark">
                 <Link href="/etaireia">
                   Περισσότερα για εμάς
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between mb-10">
-            <SectionHeading
-              eyebrow="Έργα"
-              title="Ενδεικτικές παρουσιάσεις."
-              description="Παραδείγματα κατηγοριών εργασιών ανακαίνισης. Το περιεχόμενο σημειώνεται ως demo."
-            />
+      <section className="bg-white section-pad">
+        <div className="container-site">
+          <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <Reveal>
+              <SectionHeading
+                eyebrow="Έργα"
+                title="Ενδεικτικές παρουσιάσεις."
+                description="Παραδείγματα κατηγοριών εργασιών. Το περιεχόμενο σημειώνεται ως demo."
+              />
+            </Reveal>
             <Button asChild variant="outlineDark" className="shrink-0">
               <Link href="/erga">
                 Δείτε όλα τα έργα
@@ -153,37 +160,43 @@ export default function HomePage() {
             </Button>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {projects.slice(0, 4).map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+            {projects.slice(0, 4).map((project, i) => (
+              <Reveal key={project.slug} delay={i * 70}>
+                <ProjectCard project={project} />
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-surface py-16 lg:py-24">
-        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Διαδικασία"
-            title="Από την πρώτη συζήτηση έως την παράδοση."
-            description="Μια απλή ροή συνεργασίας για κάθε ανακαίνιση."
-            className="mb-12"
-          />
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="bg-surface section-pad">
+        <div className="container-site">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Διαδικασία"
+              title="Από την πρώτη συζήτηση έως την παράδοση."
+              description="Μια καθαρή ροή συνεργασίας για κάθε παρέμβαση."
+              className="mb-14"
+            />
+          </Reveal>
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {processSteps.map((step, index) => (
-              <div key={step.step} className="relative">
-                {index < processSteps.length - 1 ? (
-                  <div className="hidden lg:block absolute top-5 left-[calc(100%-8px)] w-[calc(100%-24px)] h-px bg-brand/30" />
-                ) : null}
-                <div className="text-brand text-sm font-bold tracking-[0.2em]">
-                  {step.step}
+              <Reveal key={step.step} delay={index * 80}>
+                <div className="relative">
+                  {index < processSteps.length - 1 ? (
+                    <div className="absolute left-[calc(100%-4px)] top-5 hidden h-px w-[calc(100%-16px)] bg-brand/25 lg:block" />
+                  ) : null}
+                  <div className="text-sm font-bold tracking-[0.22em] text-brand">
+                    {step.step}
+                  </div>
+                  <h3 className="mt-3 text-xl font-bold text-charcoal">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {step.description}
+                  </p>
                 </div>
-                <h3 className="mt-3 text-xl font-bold text-charcoal">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm text-muted leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

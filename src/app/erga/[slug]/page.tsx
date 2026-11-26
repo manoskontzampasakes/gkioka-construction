@@ -43,8 +43,8 @@ export default async function ProjectDetailPage({ params }: Props) {
 
   return (
     <>
-      <section className="bg-white pt-[72px]">
-        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+      <section className="bg-white pt-[76px]">
+        <div className="container-site py-10 lg:py-14">
           <Breadcrumbs
             items={[
               { label: "Αρχική", href: "/" },
@@ -53,14 +53,14 @@ export default async function ProjectDetailPage({ params }: Props) {
             ]}
           />
 
-          <div className="mb-6 rounded-lg border border-brand/25 bg-brand-soft px-4 py-3 text-sm">
+          <div className="mb-6 rounded-btn border border-brand/25 bg-brand-soft px-4 py-3.5 text-sm">
             Αυτό είναι <strong>demo περιεχόμενο</strong> για παρουσίαση της
             δομής σελίδας έργου.
           </div>
 
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8 space-y-4">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-lg">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-btn">
                 <Image
                   src={gallery[0]!.src}
                   alt={gallery[0]!.alt}
@@ -75,7 +75,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                   {gallery.slice(0, 4).map((image) => (
                     <div
                       key={image.src}
-                      className="relative aspect-[4/3] overflow-hidden rounded-md"
+                      className="relative aspect-[4/3] overflow-hidden rounded-btn"
                     >
                       <Image
                         src={image.src}
@@ -91,7 +91,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="rounded-lg border border-charcoal/10 bg-surface p-6 sticky top-24">
+              <div className="sticky top-28 rounded-btn border border-charcoal/10 bg-surface p-6">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">
                   Στοιχεία έργου
                 </p>
@@ -138,8 +138,8 @@ export default async function ProjectDetailPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="bg-surface py-14 lg:py-20">
-        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
+      <section className="bg-surface section-pad">
+        <div className="container-site">
           <SectionHeading title="Σχετικές παρουσιάσεις" className="mb-8" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (

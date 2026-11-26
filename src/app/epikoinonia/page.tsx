@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone, Clock } from "lucide-react";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { Reveal } from "@/components/shared/Reveal";
 import { company } from "@/data/company";
 import { createMetadata } from "@/lib/seo";
 import { formatPhoneHref } from "@/lib/utils";
@@ -29,10 +30,10 @@ export default function ContactPage() {
         ]}
       />
 
-      <section className="bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-4 space-y-8">
+      <section className="bg-white section-pad">
+        <div className="container-site">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="space-y-8 lg:col-span-4">
               <SectionHeading
                 title="Στοιχεία επικοινωνίας"
                 description="Επιλέξτε τον τρόπο που σας βολεύει."
@@ -42,16 +43,16 @@ export default function ContactPage() {
                 <li>
                   <a
                     href={formatPhoneHref(company.phone)}
-                    className="flex gap-3 group"
+                    className="group flex gap-3"
                   >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-brand/40 text-brand">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-btn border border-brand/35 text-brand transition group-hover:bg-brand group-hover:text-white">
                       <Phone className="h-4 w-4" />
                     </span>
                     <span>
                       <span className="block text-xs uppercase tracking-wider text-muted">
                         Τηλέφωνο
                       </span>
-                      <span className="font-semibold text-charcoal group-hover:text-brand transition">
+                      <span className="font-semibold text-charcoal transition group-hover:text-brand">
                         {company.phone}
                       </span>
                     </span>
@@ -60,23 +61,23 @@ export default function ContactPage() {
                 <li>
                   <a
                     href={`mailto:${company.email}`}
-                    className="flex gap-3 group"
+                    className="group flex gap-3"
                   >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-brand/40 text-brand">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-btn border border-brand/35 text-brand transition group-hover:bg-brand group-hover:text-white">
                       <Mail className="h-4 w-4" />
                     </span>
                     <span>
                       <span className="block text-xs uppercase tracking-wider text-muted">
                         Email
                       </span>
-                      <span className="font-semibold text-charcoal group-hover:text-brand transition">
+                      <span className="font-semibold text-charcoal transition group-hover:text-brand">
                         {company.email}
                       </span>
                     </span>
                   </a>
                 </li>
                 <li className="flex gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-brand/40 text-brand">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-btn border border-brand/35 text-brand">
                     <MapPin className="h-4 w-4" />
                   </span>
                   <span>
@@ -89,7 +90,7 @@ export default function ContactPage() {
                   </span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-brand/40 text-brand">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-btn border border-brand/35 text-brand">
                     <Clock className="h-4 w-4" />
                   </span>
                   <span>
@@ -108,7 +109,7 @@ export default function ContactPage() {
                 </li>
               </ul>
 
-              <div className="overflow-hidden rounded-xl border border-charcoal/10">
+              <div className="overflow-hidden rounded-btn border border-charcoal/10">
                 <iframe
                   title="Χάρτης τοποθεσίας"
                   src={company.mapEmbedUrl}
@@ -119,16 +120,16 @@ export default function ContactPage() {
                   href={company.mapLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block bg-surface px-4 py-2 text-xs text-muted hover:text-brand"
+                  className="block bg-surface px-4 py-2.5 text-xs text-muted transition hover:text-brand"
                 >
                   Άνοιγμα στο OpenStreetMap →
                 </a>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-8">
+            <Reveal delay={100} className="lg:col-span-8">
               <ContactFormWithQuery />
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

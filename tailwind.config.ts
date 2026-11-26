@@ -9,33 +9,47 @@ export default {
   theme: {
     extend: {
       colors: {
-        charcoal: "#171A1F",
-        graphite: "#252A30",
+        charcoal: "#20252D",
+        ink: "#15191F",
+        graphite: "#2A3038",
         brand: {
-          DEFAULT: "#D71921",
-          dark: "#A6262C",
-          soft: "#F8E8E9",
+          DEFAULT: "#C92332",
+          dark: "#A01C28",
+          soft: "#F8E9EB",
         },
         /** @deprecated alias — prefer brand */
         gold: {
-          DEFAULT: "#D71921",
+          DEFAULT: "#C92332",
           light: "#E0454C",
         },
-        surface: "#F5F5F5",
-        muted: "#6B7280",
+        surface: "#F4F5F6",
+        muted: "#737B85",
       },
       fontFamily: {
         sans: ["var(--font-manrope)", "system-ui", "sans-serif"],
       },
       maxWidth: {
-        site: "1200px",
+        site: "1180px",
       },
       boxShadow: {
-        card: "0 8px 28px rgba(23, 26, 31, 0.08)",
-        soft: "0 4px 16px rgba(23, 26, 31, 0.06)",
+        card: "0 12px 40px rgba(21, 25, 31, 0.08)",
+        soft: "0 6px 20px rgba(21, 25, 31, 0.06)",
+        nav: "0 8px 24px rgba(21, 25, 31, 0.18)",
       },
       borderRadius: {
-        btn: "6px",
+        btn: "4px",
+      },
+      transitionTimingFunction: {
+        premium: "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
+      keyframes: {
+        "fade-up": {
+          from: { opacity: "0", transform: "translateY(18px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+      },
+      animation: {
+        "fade-up": "fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both",
       },
     },
   },

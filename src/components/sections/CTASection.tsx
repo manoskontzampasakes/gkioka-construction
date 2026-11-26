@@ -12,20 +12,21 @@ export function CTASection({
   description?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-charcoal">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(215,25,33,0.22),transparent_55%)]" />
-      <div className="relative mx-auto max-w-site px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">
+    <section className="relative overflow-hidden bg-ink">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(201,35,50,0.18),transparent_55%)]" />
+      <div className="absolute inset-y-0 left-0 w-px bg-gradient-to-b from-transparent via-brand/50 to-transparent" />
+      <div className="relative mx-auto max-w-site px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+        <div className="max-w-2xl py-2">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand">
             Αίτημα προσφοράς
           </p>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-white tracking-tight text-balance">
             {title}
           </h2>
-          <p className="mt-4 text-white/70 text-lg leading-relaxed">
+          <p className="mt-4 text-lg leading-relaxed text-white/65">
             {description}
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3">
+          <div className="mt-9 flex flex-col sm:flex-row gap-3">
             <Button asChild size="lg">
               <Link href="/epikoinonia">
                 Ζητήστε Προσφορά
