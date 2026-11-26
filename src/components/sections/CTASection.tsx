@@ -21,9 +21,9 @@ export function CTASection({
         alt=""
         fill
         sizes="100vw"
-        className="object-cover opacity-40"
+        className="object-cover opacity-55"
       />
-      <div className="absolute inset-0 bg-charcoal/75" />
+      <div className="absolute inset-0 bg-charcoal/70" />
       <div className="relative mx-auto max-w-site px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <Reveal
           direction="up"

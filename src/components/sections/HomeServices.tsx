@@ -76,7 +76,7 @@ export function HomeServices({ services }: { services: Service[] }) {
                     onClick={() => startTransition(() => setActive(i))}
                     className={cn(
                       "flex w-full items-center gap-3 py-3.5 text-left transition",
-                      selected ? "text-charcoal" : "text-muted",
+                      selected ? "text-charcoal" : "text-charcoal/70",
                     )}
                   >
                     <span
@@ -93,7 +93,7 @@ export function HomeServices({ services }: { services: Service[] }) {
                       {service.shortTitle}
                     </span>
                     {selected ? (
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                      <span className="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                     ) : null}
                   </button>
                 </li>

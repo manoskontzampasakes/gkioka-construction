@@ -124,7 +124,7 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
             </div>
           </Reveal>
 
-          <div className="lg:col-span-8">
+          <div className="min-w-0 lg:col-span-8">
             <div
               ref={scrollerRef}
               className="flex gap-5 overflow-x-auto pb-3 scrollbar-none xl:gap-6"
