@@ -97,7 +97,7 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
                         </span>
                       )}
                       <div className="absolute inset-x-0 bottom-0 p-4">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/60">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/80">
                           {project.categoryLabel}
                         </p>
                         <h3 className="mt-1 text-sm font-semibold leading-snug text-white">

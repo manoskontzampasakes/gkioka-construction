@@ -30,7 +30,7 @@ export function ProjectCard({
         Demo
       </div>
       <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand">
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/75">
           {project.categoryLabel}
         </p>
         <h3 className="mt-1.5 text-base font-bold leading-snug text-white sm:text-lg">
