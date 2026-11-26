@@ -42,9 +42,9 @@ export function Navbar() {
             : "bg-transparent",
         )}
       >
-        <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] sm:h-[72px] sm:gap-4 sm:px-6 lg:px-8">
-          <Logo light size="sm" className="sm:hidden" />
-          <Logo light className="hidden sm:inline-flex" />
+        <div className="mx-auto flex h-[68px] max-w-site items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] sm:h-[80px] sm:gap-4 sm:px-6 lg:px-8">
+          <Logo light className="sm:hidden" />
+          <Logo light size="lg" className="hidden sm:inline-flex !max-h-none" />
 
           <nav
             className="hidden items-center gap-0.5 lg:flex"

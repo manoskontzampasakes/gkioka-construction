@@ -12,15 +12,18 @@ export function Logo({
   light?: boolean;
   size?: "default" | "lg" | "sm";
 }) {
-  const heights = { sm: 28, default: 36, lg: 56 } as const;
+  const heights = { sm: 34, default: 44, lg: 64 } as const;
   const height = heights[size];
   const src = light ? "/images/logo-light.png" : "/images/logo.png";
-  const maxWidths = { sm: 150, default: 168, lg: 280 } as const;
+  const maxWidths = { sm: 176, default: 210, lg: 300 } as const;
 
   return (
     <Link
       href="/"
-      className={cn("inline-flex max-w-[58vw] items-center shrink-0 sm:max-w-none", className)}
+      className={cn(
+        "inline-flex max-w-[68vw] items-center shrink-0 sm:max-w-none",
+        className,
+      )}
       aria-label="ΓΚΙΟΚΑ Ε. Construction, Αρχική"
     >
       <Image
