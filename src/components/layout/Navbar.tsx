@@ -42,9 +42,9 @@ export function Navbar() {
             : "bg-transparent",
         )}
       >
-        <div className="mx-auto flex h-[68px] max-w-site items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] sm:h-[80px] sm:gap-4 sm:px-6 lg:px-8">
-          <Logo light className="sm:hidden" />
-          <Logo light size="lg" className="hidden sm:inline-flex !max-h-none" />
+        <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] sm:h-[80px] sm:gap-4 sm:px-6 lg:px-8">
+          <Logo light size="sm" className="sm:hidden" />
+          <Logo light size="lg" className="hidden sm:inline-flex" />
 
           <nav
             className="hidden items-center gap-0.5 lg:flex"
@@ -134,9 +134,16 @@ export function Navbar() {
                 {company.phone}
               </a>
             </Button>
+            <a
+              href={formatPhoneHref(company.phone)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-btn bg-brand text-white sm:hidden"
+              aria-label={`Κλήση ${company.phone}`}
+            >
+              <Phone className="h-4 w-4" />
+            </a>
             <button
               type="button"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-btn border border-white/20 text-white transition hover:border-brand hover:text-brand lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-btn border border-white/25 text-white transition hover:border-brand hover:text-brand lg:hidden"
               onClick={() => setMobileOpen(true)}
               aria-label="Άνοιγμα μενού"
             >
