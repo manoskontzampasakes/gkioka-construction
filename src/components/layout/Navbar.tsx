@@ -13,12 +13,13 @@ import { cn, formatPhoneHref } from "@/lib/utils";
 
 export function Navbar() {
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -29,12 +30,16 @@ export function Navbar() {
     setServicesOpen(false);
   }, [pathname]);
 
+  const solid = !isHome || scrolled;
+
   return (
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 bg-charcoal transition-shadow duration-300",
-          scrolled && "shadow-nav",
+          "fixed inset-x-0 top-0 z-50 transition-all duration-400 ease-premium",
+          solid
+            ? "bg-charcoal/95 shadow-nav backdrop-blur-md"
+            : "bg-transparent",
         )}
       >
         <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] sm:h-[72px] sm:gap-4 sm:px-6 lg:px-8">

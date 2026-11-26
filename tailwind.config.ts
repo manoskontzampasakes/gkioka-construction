@@ -29,7 +29,7 @@ export default {
         sans: ["var(--font-manrope)", "system-ui", "sans-serif"],
       },
       maxWidth: {
-        site: "1180px",
+        site: "1200px",
         cinematic: "1400px",
       },
       boxShadow: {

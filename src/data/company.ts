@@ -37,7 +37,7 @@ export const navLinks = [
 
 export const trustHighlights = [
   {
-    title: "Ποιότητα Εργασίας",
+    title: "Ποιότητα σε κάθε έργο",
     description: "Προσεγμένη εκτέλεση σε κάθε στάδιο της ανακαίνισης.",
     icon: "shield" as const,
   },
@@ -79,7 +79,7 @@ export const processSteps = [
   },
   {
     step: "04",
-    title: "Επιτυχής Παράδοση",
+    title: "Παράδοση",
     description:
       "Ολοκληρώνουμε τις εργασίες και παραδίδουμε τον χώρο έτοιμο προς χρήση.",
   },

@@ -1,6 +1,5 @@
 import { HomeHero } from "@/components/sections/HomeHero";
-import { StudyIntro } from "@/components/sections/StudyIntro";
-import { IconServices } from "@/components/sections/IconServices";
+import { HomeServices } from "@/components/sections/HomeServices";
 import { ProjectShowcase } from "@/components/sections/ProjectShowcase";
 import { ApproachSteps } from "@/components/sections/ApproachSteps";
 import { CTASection } from "@/components/sections/CTASection";
@@ -16,7 +15,6 @@ export const metadata = createMetadata({
   path: "/",
 });
 
-/** Curated interactive list matching the mockups. */
 const interactiveServices = (() => {
   const bySlug = Object.fromEntries(homeServices.map((s) => [s.slug, s]));
   const order = [
@@ -31,23 +29,35 @@ const interactiveServices = (() => {
   return order
     .map((slug) => bySlug[slug])
     .filter(Boolean)
-    .map((s) =>
-      s.slug === "skyrodemata"
-        ? {
-            ...s,
-            shortTitle: "Σκυροδέματα & Ικριώματα",
-            title: "Σκυροδέματα & Ικριώματα",
-          }
-        : s,
-    );
+    .map((s) => {
+      if (s.slug === "skyrodemata") {
+        return {
+          ...s,
+          shortTitle: "Σκυροδέματα & Ικριώματα",
+          title: "Σκυροδέματα & Ικριώματα",
+        };
+      }
+      if (s.slug === "gypsosanides") {
+        return {
+          ...s,
+          shortTitle: "Γυψοσανίδες & Ψευδοροφές",
+        };
+      }
+      if (s.slug === "ydravlikes-egkatastaseis") {
+        return {
+          ...s,
+          shortTitle: "Υδραυλικές Εγκαταστάσεις",
+        };
+      }
+      return s;
+    });
 })();
 
 export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <StudyIntro />
-      <IconServices services={interactiveServices} />
+      <HomeServices services={interactiveServices} />
       <ProjectShowcase projects={projects} />
       <ApproachSteps />
       <CTASection />
