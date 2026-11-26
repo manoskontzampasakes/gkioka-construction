@@ -25,10 +25,10 @@ export function Logo({
       <Image
         src={src}
         alt="ΓΚΙΟΚΑ Ε. Construction"
-        width={Math.round(height * (1400 / 350))}
+        width={Math.round(height * (1400 / 469))}
         height={height}
         className="h-auto w-auto object-contain object-left"
-        style={{ height, width: "auto", maxWidth: size === "lg" ? 300 : 220 }}
+        style={{ height, width: "auto", maxWidth: size === "lg" ? 320 : 240 }}
         priority
       />
     </Link>

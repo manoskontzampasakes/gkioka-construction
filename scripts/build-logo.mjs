@@ -1,163 +1,96 @@
-import { writeFileSync } from "node:fs";
-import { Resvg } from "@resvg/resvg-js";
-
-const RED = "#A6262C";
-const DARK = "#1B1F24";
-const WHITE = "#FFFFFF";
+import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 
 /**
- * Wall-sign mark — final photo match.
- * viewBox: 0 0 240 260
+ * Build logo assets from assets/logo-source.png (official artwork).
+ * Removes white background and generates dark/light PNG variants + icons.
  */
-function iconMarkup({ stroke }) {
-  const L = 16;
-  const divX = 108;
-  const peakX = 154;
-  const R = 220;
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const src = join(root, "assets/logo-source.png");
+if (!existsSync(src)) {
+  console.error("Missing assets/logo-source.png");
+  process.exit(1);
+}
 
-  const leftTop = 72;
-  const leftPeak = 18;
-  const housePeak = 30;
-  const eave = 90;
-  const base = 238;
+const py = `
+from PIL import Image
+import numpy as np
+from pathlib import Path
 
-  const sw = 13;
-  const gap = 5.5;
-  const redSw = 10;
-  const gSw = 13;
+src = Image.open(${JSON.stringify(src)}).convert("RGBA")
+arr = np.array(src).astype(np.float32)
+r, g, b = arr[:,:,0], arr[:,:,1], arr[:,:,2]
+lum = 0.299*r + 0.587*g + 0.114*b
+is_red = (r > 140) & (r > g + 40) & (r > b + 40) & (g < 120)
+is_dark = (lum < 90) & ~is_red
+is_bg = (r > 235) & (g > 235) & (b > 235) & ~is_red
+soft = (r > 200) & (g > 200) & (b > 200) & ~is_bg & ~is_red & ~is_dark
 
-  const inset = sw / 2 + gap;
+alpha = np.full_like(r, 255.0)
+alpha[is_bg] = 0
+alpha[soft] = np.clip((255 - lum[soft]) / 55.0 * 255.0, 0, 255)
+out = arr.copy(); out[:,:,3] = alpha
 
-  const pL = L + inset;
-  const pR = divX - sw / 2 - gap;
-  const slopeY = (x) =>
-    leftTop + ((leftPeak - leftTop) / (divX - L)) * (x - L);
-  const pTopL = leftTop + inset * 0.55;
-  const pTopR = slopeY(pR) + inset * 0.45;
-  // Red extends lower — tighter white channel above base
-  const pBot = base - sw / 2 - gap - 8;
+mask = out[:,:,3] > 10
+ys, xs = np.where(mask)
+pad = 8
+cropped = out[max(0,ys.min()-pad):ys.max()+pad+1, max(0,xs.min()-pad):xs.max()+pad+1].astype(np.uint8)
+logo_dark = Image.fromarray(cropped, "RGBA")
 
-  const hL = divX + sw / 2 + gap + 1;
-  const hR = R - inset;
-  const hPeakY = housePeak + inset * 0.5;
-  const hEave = eave + 1;
-  const hBot = pBot;
+# Light variant: dark↔white, keep red
+la = cropped.astype(np.float32)
+lr, lg, lb, aa = la[:,:,0], la[:,:,1], la[:,:,2], la[:,:,3]
+llum = 0.299*lr + 0.587*lg + 0.114*lb
+l_red = (lr > 140) & (lr > lg + 40) & (lr > lb + 40) & (lg < 120) & (aa > 10)
+l_dark = (llum < 90) & ~l_red & (aa > 10)
+l_white = (llum > 200) & ~l_red & (aa > 10)
+light = la.copy()
+light[l_dark, 0:3] = 255
+light[l_white, 0] = 27; light[l_white, 1] = 31; light[l_white, 2] = 36
+logo_light = Image.fromarray(light.astype(np.uint8), "RGBA")
 
-  // G with clear white margin inside house
-  const gL = hL + 11;
-  const gR = hR - 11;
-  const gT = 108;
-  const gB = hBot - 8;
-  const spurY = 148;
-  const spurX = gL + 40;
-  const openDrop = 15;
+def save_w(im, path, width):
+  h = int(im.height * width / im.width)
+  im.resize((width, h), Image.Resampling.LANCZOS).save(path, "PNG", optimize=True)
+  print("wrote", path, width, "x", h)
 
-  const outer = `
-    M ${L} ${leftTop}
-    L ${divX} ${leftPeak}
-    L ${divX} ${eave}
-    L ${peakX} ${housePeak}
-    L ${R} ${eave}
-    L ${R} ${base}
-    L ${L} ${base}
-    Z`;
+Path("public/images").mkdir(parents=True, exist_ok=True)
+save_w(logo_dark, "public/images/logo.png", 1400)
+save_w(logo_light, "public/images/logo-light.png", 1400)
 
-  return `
-  <path d="${outer}" fill="${WHITE}"/>
+# Mark: crop through last red column + small pad
+full = np.array(Image.open("public/images/logo.png").convert("RGBA"))
+fr, fg, fb, fa = [full[:,:,i].astype(int) for i in range(4)]
+is_red2 = (fr>140)&(fr>fg+40)&(fr>fb+40)&(fg<120)&(fa>20)
+rx = np.where(is_red2.any(axis=0))[0]
+mark_end = int(rx.max() + 14)
+mark = Image.open("public/images/logo.png").convert("RGBA").crop((0,0,mark_end,full.shape[0]))
+ma = np.array(mark); m = ma[:,:,3] > 10
+ys, xs = np.where(m)
+mark = mark.crop((max(0,xs.min()-2), max(0,ys.min()-2), min(mark.width,xs.max()+3), min(mark.height,ys.max()+3)))
+mark.save("public/images/logo-mark.png")
 
-  <path d="
-    M ${pL} ${pTopL}
-    L ${pR} ${pTopR}
-    L ${pR} ${pBot}
-    L ${pL} ${pBot}
-    Z
-  " fill="${RED}"/>
+side = max(mark.size) + 48
+icon = Image.new("RGBA", (side, side), (0,0,0,0))
+icon.paste(mark, ((side-mark.width)//2, (side-mark.height)//2), mark)
+icon.resize((512,512), Image.Resampling.LANCZOS).save("public/icon.png")
+icon.resize((512,512), Image.Resampling.LANCZOS).save("src/app/icon.png")
+icon.resize((180,180), Image.Resampling.LANCZOS).save("public/apple-touch-icon.png")
 
-  <path d="
-    M ${hL} ${hEave}
-    L ${peakX} ${hPeakY}
-    L ${hR} ${hEave}
-    L ${hR} ${hBot}
-    L ${hL} ${hBot}
-    Z
-  " fill="none" stroke="${RED}" stroke-width="${redSw}"
-    stroke-linejoin="miter" stroke-linecap="square"/>
-
-  <g fill="none" stroke="${DARK}" stroke-width="${gSw}"
-     stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M ${gL} ${gT} V ${gB}"/>
-    <path d="M ${gL} ${gT} H ${gR}"/>
-    <path d="M ${gR} ${gT} V ${gT + openDrop}"/>
-    <path d="M ${gL} ${gB} H ${gR}"/>
-    <path d="M ${gR} ${spurY} V ${gB}"/>
-    <path d="M ${gR} ${spurY} H ${spurX}"/>
-  </g>
-
-  <rect x="${L + sw * 0.55}" y="${base - sw / 2 - 12}"
-        width="${R - L - sw * 1.1}" height="9" fill="${RED}"/>
-
-  <path d="${outer}" fill="none" stroke="${stroke}" stroke-width="${sw}"
-        stroke-linejoin="miter"/>
-  <line x1="${divX}" y1="${leftPeak}" x2="${divX}" y2="${base}"
-        stroke="${stroke}" stroke-width="${sw}" stroke-linecap="square"/>
-  <line x1="${L}" y1="${base}" x2="${R}" y2="${base}"
-        stroke="${stroke}" stroke-width="${sw}" stroke-linecap="square"/>
+# Lightweight SVG shells (PNG is the source of truth for raster fidelity)
+for name in ("logo", "logo-light", "logo-mark"):
+  png = Image.open(f"public/images/{name}.png")
+  writeFile = open(f"public/images/{name}.svg", "w")
+  writeFile.write(f'''<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="{png.width}" height="{png.height}" viewBox="0 0 {png.width} {png.height}">
+  <image href="{name}.png" width="{png.width}" height="{png.height}"/>
+</svg>
+''')
+  writeFile.close()
+  print("wrote public/images/%s.svg" % name)
+print("done")
 `;
-}
 
-function logoSvg({ light = false } = {}) {
-  const nameFill = light ? WHITE : DARK;
-  const barFill = light ? WHITE : DARK;
-  const barText = light ? DARK : WHITE;
-  const stroke = light ? WHITE : DARK;
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
-  <g transform="translate(6,8) scale(1.05)">
-    ${iconMarkup({ stroke })}
-  </g>
-  <g transform="translate(280,48)">
-    <text x="0" y="84" fill="${nameFill}" font-family="DejaVu Sans" font-size="86" font-weight="700" letter-spacing="2">ΓΚΙΟΚΑ Ε.</text>
-    <rect x="0" y="106" width="560" height="56" rx="1" fill="${barFill}"/>
-    <text x="280" y="144" fill="${barText}" font-family="DejaVu Sans" font-size="32" font-weight="700" letter-spacing="3.5" text-anchor="middle">Construction</text>
-  </g>
-</svg>`;
-}
-
-function iconOnlySvg() {
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="260" viewBox="0 0 240 260">
-  ${iconMarkup({ stroke: DARK })}
-</svg>`;
-}
-
-function render(svg, outPath, width) {
-  const resvg = new Resvg(svg, {
-    fitTo: { mode: "width", value: width },
-    font: {
-      fontFiles: [
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-      ],
-      loadSystemFonts: true,
-      defaultFontFamily: "DejaVu Sans",
-    },
-    background: "rgba(0,0,0,0)",
-  });
-  writeFileSync(outPath, resvg.render().asPng());
-  console.log("wrote", outPath);
-}
-
-const dark = logoSvg({ light: false });
-const light = logoSvg({ light: true });
-writeFileSync("public/images/logo.svg", dark);
-writeFileSync("public/images/logo-light.svg", light);
-render(dark, "public/images/logo.png", 1400);
-render(light, "public/images/logo-light.png", 1400);
-
-const mark = iconOnlySvg();
-writeFileSync("public/images/logo-mark.svg", mark);
-render(mark, "public/icon.png", 512);
-render(mark, "public/apple-touch-icon.png", 180);
-render(mark, "src/app/icon.png", 512);
-console.log("done");
+execFileSync("python3", ["-c", py], { cwd: root, stdio: "inherit" });
