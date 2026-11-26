@@ -36,9 +36,9 @@ export default function ThermalInsulationPage() {
       />
       <FeatureIconRow
         items={[
-          { title: "Εργασίες όψης", icon: Home },
-          { title: "Προετοιμασία επιφανειών", icon: ShieldCheck },
-          { title: "Ανανέωση εμφάνισης", icon: Paintbrush },
+          { title: "Ενεργειακή αναβάθμιση", icon: ShieldCheck },
+          { title: "Θερμική άνεση", icon: Home },
+          { title: "Αισθητική βελτίωση", icon: Paintbrush },
           { title: "Προσεγμένη εφαρμογή", icon: Layers },
         ]}
       />

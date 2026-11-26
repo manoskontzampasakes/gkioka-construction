@@ -1,5 +1,7 @@
 import type { ServiceSlug } from "./services";
 
+export type ProjectSegment = "katoikies" | "epaggelmatikoi" | "eidikes";
+
 export type Project = {
   slug: string;
   title: string;
@@ -8,6 +10,7 @@ export type Project = {
   scope: string[];
   category: ServiceSlug;
   categoryLabel: string;
+  segment: ProjectSegment;
   /** Demo content only, not presented as completed company projects */
   isDemo: true;
   location?: string;
@@ -35,6 +38,7 @@ export const projects: Project[] = [
     ],
     category: "thermomonoseis",
     categoryLabel: "Θερμομονώσεις",
+    segment: "katoikies",
     isDemo: true,
     coverImage:
       "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80",
@@ -68,6 +72,7 @@ export const projects: Project[] = [
     ],
     category: "gypsosanides",
     categoryLabel: "Γυψοσανίδες",
+    segment: "epaggelmatikoi",
     isDemo: true,
     coverImage:
       "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80",
@@ -97,6 +102,7 @@ export const projects: Project[] = [
     ],
     category: "dapeda-ependiseis",
     categoryLabel: "Δάπεδα & Επενδύσεις",
+    segment: "katoikies",
     isDemo: true,
     coverImage:
       "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1600&q=80",
@@ -136,6 +142,7 @@ export const projects: Project[] = [
     ],
     category: "ikriomata",
     categoryLabel: "Ικριώματα",
+    segment: "eidikes",
     isDemo: true,
     coverImage:
       "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80",
@@ -165,6 +172,7 @@ export const projects: Project[] = [
     ],
     category: "chromatismoi",
     categoryLabel: "Χρωματισμοί",
+    segment: "katoikies",
     isDemo: true,
     coverImage:
       "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1600&q=80",
@@ -194,6 +202,7 @@ export const projects: Project[] = [
     ],
     category: "ydravlikes-egkatastaseis",
     categoryLabel: "Υδραυλικά",
+    segment: "epaggelmatikoi",
     isDemo: true,
     coverImage:
       "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1600&q=80",
@@ -217,7 +226,9 @@ export function getProjectBySlug(slug: string) {
 
 export function getProjectsByCategory(category: string) {
   if (!category || category === "all") return projects;
-  return projects.filter((p) => p.category === category);
+  return projects.filter(
+    (p) => p.category === category || p.segment === category,
+  );
 }
 
 export function getRelatedProjects(slug: string, limit = 3) {
@@ -235,10 +246,7 @@ export function getRelatedProjects(slug: string, limit = 3) {
 
 export const projectFilters = [
   { value: "all", label: "Όλα" },
-  { value: "thermomonoseis", label: "Θερμομονώσεις" },
-  { value: "gypsosanides", label: "Γυψοσανίδες" },
-  { value: "dapeda-ependiseis", label: "Δάπεδα & Επενδύσεις" },
-  { value: "chromatismoi", label: "Χρωματισμοί" },
-  { value: "ikriomata", label: "Ικριώματα" },
-  { value: "ydravlikes-egkatastaseis", label: "Υδραυλικά" },
+  { value: "katoikies", label: "Κατοικίες" },
+  { value: "epaggelmatikoi", label: "Επαγγελματικοί Χώροι" },
+  { value: "eidikes", label: "Ειδικές Κατασκευές" },
 ] as const;

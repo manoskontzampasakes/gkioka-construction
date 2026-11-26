@@ -38,7 +38,8 @@ export default {
         nav: "0 8px 24px rgba(23, 27, 33, 0.18)",
       },
       borderRadius: {
-        btn: "2px",
+        btn: "10px",
+        card: "12px",
       },
       transitionTimingFunction: {
         premium: "cubic-bezier(0.22, 1, 0.36, 1)",

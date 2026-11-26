@@ -57,7 +57,7 @@ export function HeroSection({
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-brand via-brand/50 to-transparent" />
 
       <div
-        className={`relative z-10 mx-auto w-full max-w-cinematic px-4 sm:px-6 lg:px-10 ${compact ? "pb-10 pt-24 sm:pb-14 sm:pt-28" : "pb-12 pt-28 sm:pb-20 sm:pt-36 lg:pb-28"}`}
+        className={`relative z-10 mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8 ${compact ? "pb-10 pt-24 sm:pb-14 sm:pt-28" : "pb-12 pt-28 sm:pb-20 sm:pt-36 lg:pb-28"}`}
       >
         {breadcrumbs ? (
           <HeroReveal>

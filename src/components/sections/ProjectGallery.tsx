@@ -12,7 +12,9 @@ export function ProjectGallery() {
 
   const filtered = useMemo(() => {
     if (filter === "all") return projects;
-    return projects.filter((p) => p.category === filter);
+    return projects.filter(
+      (p) => p.segment === filter || p.category === filter,
+    );
   }, [filter]);
 
   return (

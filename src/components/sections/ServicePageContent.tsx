@@ -22,7 +22,7 @@ export function ServicePageContent({
               {materialsGallery.map((item, i) => (
                 <Reveal key={item.label} delay={i * 60}>
                   <div className="group">
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-btn">
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-card">
                       <Image
                         src={item.src}
                         alt={item.alt}
@@ -117,7 +117,7 @@ export function ServicePageContent({
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {service.gallery.map((image, i) => (
                 <Reveal key={image.src} delay={i * 60}>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-btn">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-card">
                     <Image
                       src={image.src}
                       alt={image.alt}

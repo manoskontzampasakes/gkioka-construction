@@ -92,3 +92,12 @@ body {
     linear-gradient(to bottom, rgba(23, 27, 33, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
 }
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}

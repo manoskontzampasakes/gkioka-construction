@@ -13,13 +13,12 @@ import { cn, formatPhoneHref } from "@/lib/utils";
 
 export function Navbar() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -30,19 +29,15 @@ export function Navbar() {
     setServicesOpen(false);
   }, [pathname]);
 
-  const solid = !isHome || scrolled;
-
   return (
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-premium",
-          solid
-            ? "bg-charcoal/95 shadow-nav backdrop-blur-md border-b border-white/5"
-            : "bg-transparent",
+          "fixed inset-x-0 top-0 z-50 bg-charcoal transition-shadow duration-300",
+          scrolled && "shadow-nav",
         )}
       >
-        <div className="mx-auto flex h-[64px] max-w-cinematic items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] sm:h-[76px] sm:gap-4 sm:px-6 lg:px-10">
+        <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] sm:h-[72px] sm:gap-4 sm:px-6 lg:px-8">
           <Logo light size="sm" className="sm:hidden" />
           <Logo light className="hidden sm:inline-flex" />
 
@@ -86,7 +81,7 @@ export function Navbar() {
                           : "pointer-events-none -translate-y-1 opacity-0",
                       )}
                     >
-                      <div className="w-[320px] border border-white/10 bg-charcoal p-2 shadow-card">
+                      <div className="w-[300px] rounded-card border border-white/10 bg-charcoal p-2 shadow-card">
                         {homeServices.slice(0, 8).map((service) => (
                           <Link
                             key={service.slug}
@@ -128,7 +123,7 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Button asChild size="sm" className="hidden md:inline-flex">
+            <Button asChild size="sm" className="hidden sm:inline-flex">
               <a href={formatPhoneHref(company.phone)}>
                 <Phone className="h-4 w-4" />
                 {company.phone}

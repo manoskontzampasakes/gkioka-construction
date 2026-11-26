@@ -15,7 +15,7 @@ export function ServiceCard({
     <Link
       href={service.href}
       className={cn(
-        "group relative block min-h-[260px] overflow-hidden rounded-btn shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
+        "group relative block min-h-[260px] overflow-hidden rounded-card shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
         className,
       )}
     >

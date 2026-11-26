@@ -100,16 +100,15 @@ export function QuoteRequestForm({
     <form
       onSubmit={onSubmit}
       className={cn(
-        "relative rounded-btn border border-charcoal/10 bg-white p-6 sm:p-8 shadow-soft",
+        "relative rounded-card border border-charcoal/10 bg-white p-5 sm:p-8 shadow-soft",
+        compact && "border-0 p-0 shadow-none",
         className,
       )}
       noValidate
     >
       {!compact ? (
         <div className="mb-6">
-          <h3 className="text-xl font-bold text-charcoal">
-            Αίτημα προσφοράς
-          </h3>
+          <h3 className="text-xl font-bold text-charcoal">Ζήτηση Προσφοράς</h3>
           <p className="mt-1 text-sm text-muted">
             Συμπληρώστε τα στοιχεία σας και θα επικοινωνήσουμε μαζί σας.
           </p>
@@ -266,7 +265,7 @@ export function QuoteRequestForm({
             Αποστολή...
           </>
         ) : (
-          "Αποστολή Αιτήματος Προσφοράς"
+          "Αποστολή Αιτήματος"
         )}
       </Button>
     </form>

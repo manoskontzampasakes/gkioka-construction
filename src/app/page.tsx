@@ -1,10 +1,8 @@
-import { CinematicHero } from "@/components/sections/CinematicHero";
-import { ScrollVideoStory } from "@/components/sections/ScrollVideoStory";
-import { BrandIntro } from "@/components/sections/BrandIntro";
-import { InteractiveServices } from "@/components/sections/InteractiveServices";
+import { HomeHero } from "@/components/sections/HomeHero";
+import { StudyIntro } from "@/components/sections/StudyIntro";
+import { IconServices } from "@/components/sections/IconServices";
 import { ProjectShowcase } from "@/components/sections/ProjectShowcase";
 import { ApproachSteps } from "@/components/sections/ApproachSteps";
-import { CompanyEditorial } from "@/components/sections/CompanyEditorial";
 import { CTASection } from "@/components/sections/CTASection";
 import { company } from "@/data/company";
 import { homeServices } from "@/data/services";
@@ -18,7 +16,7 @@ export const metadata = createMetadata({
   path: "/",
 });
 
-/** Curated interactive list matching the brief (combined concrete/scaffolding). */
+/** Curated interactive list matching the mockups. */
 const interactiveServices = (() => {
   const bySlug = Object.fromEntries(homeServices.map((s) => [s.slug, s]));
   const order = [
@@ -47,13 +45,11 @@ const interactiveServices = (() => {
 export default function HomePage() {
   return (
     <>
-      <CinematicHero />
-      <ScrollVideoStory />
-      <BrandIntro />
-      <InteractiveServices services={interactiveServices} />
+      <HomeHero />
+      <StudyIntro />
+      <IconServices services={interactiveServices} />
       <ProjectShowcase projects={projects} />
       <ApproachSteps />
-      <CompanyEditorial />
       <CTASection />
     </>
   );

@@ -14,7 +14,7 @@ export function ProjectCard({
     <Link
       href={`/erga/${project.slug}`}
       className={cn(
-        "group relative block aspect-[4/3] overflow-hidden rounded-btn shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
+        "group relative block aspect-[4/3] overflow-hidden rounded-card shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
         className,
       )}
     >

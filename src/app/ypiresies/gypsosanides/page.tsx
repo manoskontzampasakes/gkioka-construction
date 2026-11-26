@@ -31,10 +31,10 @@ export default function DrywallPage() {
       />
       <FeatureIconRow
         items={[
-          { title: "Διαμόρφωση χώρου", icon: LayoutGrid },
+          { title: "Διαχωρισμός χώρων", icon: LayoutGrid },
           { title: "Ψευδοροφές", icon: Lightbulb },
-          { title: "Χωρίσματα", icon: Volume2 },
-          { title: "Καθαρό φινίρισμα", icon: Sparkles },
+          { title: "Ειδικές κατασκευές", icon: Volume2 },
+          { title: "Αισθητική & λειτουργικότητα", icon: Sparkles },
         ]}
       />
       <ServicePageContent service={service} />

@@ -1,7 +1,4 @@
-import { Mail, MapPin, Phone, Clock } from "lucide-react";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { Reveal } from "@/components/shared/Reveal";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { company } from "@/data/company";
 import { createMetadata } from "@/lib/seo";
 import { formatPhoneHref } from "@/lib/utils";
@@ -16,123 +13,98 @@ export const metadata = createMetadata({
 
 export default function ContactPage() {
   return (
-    <>
-      <HeroSection
-        compact
-        eyebrow="Επικοινωνία"
-        title="Ας μιλήσουμε για τον χώρο σας."
-        description="Καλέστε μας ή συμπληρώστε τη φόρμα, θα σας απαντήσουμε για τα επόμενα βήματα."
-        image="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=80"
-        imageAlt="Εσωτερικός χώρος, ενδεικτική εικόνα"
-        breadcrumbs={[
-          { label: "Αρχική", href: "/" },
-          { label: "Επικοινωνία" },
-        ]}
-      />
+    <section className="min-h-[calc(100svh-4rem)] pt-16 sm:pt-[72px]">
+      <div className="grid min-h-[calc(100svh-4rem)] lg:grid-cols-2">
+        <div className="relative flex flex-col justify-center overflow-hidden bg-charcoal px-5 py-14 text-white sm:px-10 lg:px-14 lg:py-20">
+          <div
+            className="absolute inset-0 opacity-35"
+            style={{
+              backgroundImage:
+                "url(https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=70)",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+            aria-hidden
+          />
+          <div className="absolute inset-0 bg-charcoal/75" aria-hidden />
+          <div className="relative z-10 max-w-md">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
+              Επικοινωνία
+            </p>
+            <h1 className="mt-3 text-[clamp(1.75rem,4vw,2.75rem)] font-semibold tracking-[-0.02em]">
+              Επικοινωνήστε μαζί μας
+            </h1>
+            <p className="mt-4 text-[15px] leading-relaxed text-white/75">
+              Καλέστε μας ή συμπληρώστε τη φόρμα. Θα σας απαντήσουμε για τα
+              επόμενα βήματα της ανακαίνισής σας.
+            </p>
 
-      <section className="bg-white section-pad">
-        <div className="container-site">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="space-y-8 lg:col-span-4">
-              <SectionHeading
-                title="Στοιχεία επικοινωνίας"
-                description="Επιλέξτε τον τρόπο που σας βολεύει."
-              />
-
-              <ul className="space-y-5">
-                <li>
-                  <a
-                    href={formatPhoneHref(company.phone)}
-                    className="group flex gap-3"
-                  >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-btn border border-brand/35 text-brand transition group-hover:bg-brand group-hover:text-white">
-                      <Phone className="h-4 w-4" />
-                    </span>
-                    <span>
-                      <span className="block text-xs uppercase tracking-wider text-muted">
-                        Τηλέφωνο
-                      </span>
-                      <span className="font-semibold text-charcoal transition group-hover:text-brand">
-                        {company.phone}
-                      </span>
-                    </span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={`mailto:${company.email}`}
-                    className="group flex gap-3"
-                  >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-btn border border-brand/35 text-brand transition group-hover:bg-brand group-hover:text-white">
-                      <Mail className="h-4 w-4" />
-                    </span>
-                    <span>
-                      <span className="block text-xs uppercase tracking-wider text-muted">
-                        Email
-                      </span>
-                      <span className="font-semibold text-charcoal transition group-hover:text-brand">
-                        {company.email}
-                      </span>
-                    </span>
-                  </a>
-                </li>
-                <li className="flex gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-btn border border-brand/35 text-brand">
-                    <MapPin className="h-4 w-4" />
-                  </span>
-                  <span>
-                    <span className="block text-xs uppercase tracking-wider text-muted">
-                      Διεύθυνση
-                    </span>
-                    <span className="font-semibold text-charcoal">
-                      {company.address}
-                    </span>
-                  </span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-btn border border-brand/35 text-brand">
-                    <Clock className="h-4 w-4" />
-                  </span>
-                  <span>
-                    <span className="block text-xs uppercase tracking-wider text-muted">
-                      Ώρες λειτουργίας
-                    </span>
-                    <ul className="mt-1 space-y-1 text-sm text-charcoal">
-                      {company.hours.map((h) => (
-                        <li key={h.days}>
-                          <span className="font-medium">{h.days}:</span>{" "}
-                          {h.time}
-                        </li>
-                      ))}
-                    </ul>
-                  </span>
-                </li>
-              </ul>
-
-              <div className="overflow-hidden rounded-btn border border-charcoal/10">
-                <iframe
-                  title="Χάρτης τοποθεσίας"
-                  src={company.mapEmbedUrl}
-                  className="h-56 w-full"
-                  loading="lazy"
-                />
+            <ul className="mt-10 space-y-5">
+              <li>
                 <a
-                  href={company.mapLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block bg-surface px-4 py-2.5 text-xs text-muted transition hover:text-brand"
+                  href={formatPhoneHref(company.phone)}
+                  className="group flex items-center gap-4"
                 >
-                  Άνοιγμα στο OpenStreetMap →
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white">
+                    <Phone className="h-5 w-5" />
+                  </span>
+                  <span>
+                    <span className="block text-xs uppercase tracking-wider text-white/55">
+                      Τηλέφωνο
+                    </span>
+                    <span className="text-lg font-semibold transition group-hover:text-brand">
+                      {company.phone}
+                    </span>
+                  </span>
                 </a>
-              </div>
-            </Reveal>
-
-            <Reveal delay={100} className="lg:col-span-8">
-              <ContactFormWithQuery />
-            </Reveal>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${company.email}`}
+                  className="group flex items-center gap-4"
+                >
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white">
+                    <Mail className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs uppercase tracking-wider text-white/55">
+                      Email
+                    </span>
+                    <span className="break-all text-lg font-semibold transition group-hover:text-brand">
+                      {company.email}
+                    </span>
+                  </span>
+                </a>
+              </li>
+              <li className="flex items-center gap-4">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-white">
+                  <MapPin className="h-5 w-5" />
+                </span>
+                <span>
+                  <span className="block text-xs uppercase tracking-wider text-white/55">
+                    Διεύθυνση
+                  </span>
+                  <span className="text-lg font-semibold">{company.address}</span>
+                </span>
+              </li>
+            </ul>
           </div>
         </div>
-      </section>
-    </>
+
+        <div className="flex items-center bg-white px-4 py-12 sm:px-8 lg:px-12 lg:py-16">
+          <div className="mx-auto w-full max-w-lg">
+            <h2 className="text-2xl font-semibold tracking-[-0.02em] text-charcoal">
+              Ζήτηση Προσφοράς
+            </h2>
+            <p className="mt-2 text-sm text-muted">
+              Συμπληρώστε τα στοιχεία σας και θα επικοινωνήσουμε μαζί σας.
+            </p>
+            <div className="mt-8">
+              <ContactFormWithQuery />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
