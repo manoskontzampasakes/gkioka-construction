@@ -24,16 +24,16 @@ export function CTASection({
         className="object-cover opacity-40"
       />
       <div className="absolute inset-0 bg-charcoal/75" />
-      <div className="relative mx-auto max-w-site px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <div className="relative mx-auto max-w-site px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <Reveal
           direction="up"
-          className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center lg:gap-12"
+          className="flex flex-col items-stretch justify-between gap-6 sm:items-start sm:gap-8 lg:flex-row lg:items-center lg:gap-12"
         >
           <div className="max-w-2xl">
-            <h2 className="text-[clamp(1.65rem,3.5vw,2.75rem)] font-semibold tracking-[-0.025em] text-white text-balance">
+            <h2 className="text-[clamp(1.5rem,6.5vw,2.75rem)] font-semibold tracking-[-0.025em] text-white text-balance">
               {title}
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-white/70 sm:text-base">
+            <p className="mt-2.5 text-[14px] leading-relaxed text-white/70 sm:mt-3 sm:text-base">
               {description}
             </p>
           </div>
