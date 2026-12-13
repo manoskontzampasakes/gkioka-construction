@@ -5,7 +5,7 @@ export const company = {
   logoSrc: "/images/logo.png",
   logoLightSrc: "/images/logo-light.png",
 
-  phone: process.env.NEXT_PUBLIC_COMPANY_PHONE ?? "210 123 4567",
+  phone: process.env.NEXT_PUBLIC_COMPANY_PHONE ?? "698 704 2691",
   email: process.env.NEXT_PUBLIC_COMPANY_EMAIL ?? "info@gkiokaconstruction.gr",
   address:
     process.env.NEXT_PUBLIC_COMPANY_ADDRESS ?? "Αθήνα, Ελλάδα",
