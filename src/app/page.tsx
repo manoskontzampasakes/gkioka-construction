@@ -1,4 +1,3 @@
-import { HomeBackdrop } from "@/components/home/HomeBackdrop";
 import { HomeMotion } from "@/components/home/HomeMotion";
 import { HomeHero } from "@/components/sections/HomeHero";
 import { HomeServices } from "@/components/sections/HomeServices";
@@ -61,7 +60,6 @@ const interactiveServices = (() => {
 export default function HomePage() {
   return (
     <>
-      <HomeBackdrop />
       <HomeMotion />
       <HomeHero />
       <HomeServices services={interactiveServices} />

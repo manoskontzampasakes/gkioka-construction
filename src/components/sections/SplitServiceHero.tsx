@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,30 +8,23 @@ export function SplitServiceHero({
   breadcrumbs,
   title,
   description,
-  image,
-  imageAlt,
   ctaHref = "/epikoinonia",
   ctaLabel = "Ζητήστε Προσφορά",
 }: {
   breadcrumbs: Crumb[];
   title: string;
   description: string;
-  image: string;
-  imageAlt: string;
+  /** Kept for callers; the hero now shows the site-wide backdrop. */
+  image?: string;
+  imageAlt?: string;
   ctaHref?: string;
   ctaLabel?: string;
 }) {
   return (
-    <section className="relative isolate min-h-[52vh] overflow-hidden bg-charcoal pt-16 text-white sm:min-h-[60vh] sm:pt-[72px]">
-      <Image
-        src={image}
-        alt={imageAlt}
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover opacity-50"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/80 to-charcoal/45" />
+    <section className="relative isolate min-h-[52vh] overflow-hidden pt-16 text-white sm:min-h-[60vh] sm:pt-[72px]">
+      {/* The site-wide photo backdrop shows through; gradients keep the text readable. */}
+      <div className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/55 to-charcoal/10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-charcoal/40" />
       <div className="relative mx-auto flex min-h-[52vh] max-w-site flex-col justify-end px-4 pb-10 pt-16 sm:min-h-[60vh] sm:px-6 sm:pb-14 sm:pt-20 lg:px-8">
         <Reveal direction="up">
           <div className="mb-4 [&_a]:text-white/70 [&_span]:text-white/90">

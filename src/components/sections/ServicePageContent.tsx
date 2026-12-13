@@ -58,7 +58,7 @@ export function ServicePageContent({
       ) : null}
 
       {/* Overview + quote form */}
-      <section className="bg-white py-14 sm:py-20 lg:py-24" aria-labelledby={`${service.slug}-overview`}>
+      <section className="bg-white/[0.94] py-14 sm:py-20 lg:py-24" aria-labelledby={`${service.slug}-overview`}>
         <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className={form ? "lg:col-span-7" : "lg:col-span-12 lg:max-w-4xl"}>
             <div data-g="heading">
@@ -127,7 +127,7 @@ export function ServicePageContent({
 
       {/* Steps */}
       {service.process?.length ? (
-        <section className="bg-[#f4f3f0] py-14 sm:py-20" aria-labelledby={`${service.slug}-steps`}>
+        <section className="bg-[#f4f3f0]/[0.95] py-14 sm:py-20" aria-labelledby={`${service.slug}-steps`}>
           <div className="container-site">
             <div data-g="heading" className="max-w-2xl">
               <Kicker>Βήματα εργασιών</Kicker>
@@ -139,7 +139,7 @@ export function ServicePageContent({
               <span aria-hidden="true" className="absolute left-0 right-0 top-6 hidden h-px bg-charcoal/15 lg:block" />
               {service.process.map((step, i) => (
                 <li key={step} data-item className="relative flex gap-4 lg:block">
-                  <span className="relative z-[1] inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white ring-8 ring-[#f4f3f0]">
+                  <span className="relative z-[1] inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white ring-8 ring-[#f4f3f0]/0">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <p className="pt-3 text-[15px] font-medium leading-relaxed text-charcoal lg:mt-5 lg:pt-0">{step}</p>
@@ -152,7 +152,7 @@ export function ServicePageContent({
 
       {/* Photos */}
       {gallery.length ? (
-        <section className="on-dark bg-[#0d0e0f] py-14 text-white sm:py-20 lg:py-24" aria-labelledby={`${service.slug}-photos`}>
+        <section className="on-dark bg-[#0d0e0f]/[0.86] py-14 text-white sm:py-20 lg:py-24" aria-labelledby={`${service.slug}-photos`}>
           <div className="container-site">
             <div data-g="heading" className="flex flex-wrap items-end justify-between gap-4">
               <div>
@@ -195,7 +195,7 @@ export function ServicePageContent({
 
       {/* Related projects */}
       {projects.length ? (
-        <section className="bg-white py-14 sm:py-20" aria-labelledby={`${service.slug}-projects`}>
+        <section className="bg-white/[0.94] py-14 sm:py-20" aria-labelledby={`${service.slug}-projects`}>
           <div className="container-site">
             <div data-g="heading" className="max-w-2xl">
               <Kicker>Σχετικά έργα</Kicker>
@@ -233,7 +233,7 @@ export function ServicePageContent({
 
       {/* FAQ */}
       {service.faqs?.length ? (
-        <section className="bg-[#f4f3f0] py-14 sm:py-20" aria-labelledby={`${service.slug}-faq`}>
+        <section className="bg-[#f4f3f0]/[0.95] py-14 sm:py-20" aria-labelledby={`${service.slug}-faq`}>
           <div className="container-site grid gap-8 lg:grid-cols-12 lg:gap-16">
             <div data-g="heading" className="lg:col-span-4">
               <Kicker>Συχνές ερωτήσεις</Kicker>
@@ -265,7 +265,7 @@ export function ServicePageContent({
 
 export function OtherServices({ exclude }: { exclude: string[] }) {
   return (
-    <section className="border-t border-charcoal/10 bg-white py-12 sm:py-14" aria-label="Άλλες υπηρεσίες">
+    <section className="border-t border-charcoal/10 bg-white/[0.94] py-12 sm:py-14" aria-label="Άλλες υπηρεσίες">
       <div className="container-site">
         <h2 className="text-lg font-semibold text-charcoal">Άλλες υπηρεσίες</h2>
         <ul className="mt-5 flex flex-wrap gap-2.5">

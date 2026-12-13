@@ -36,7 +36,7 @@ export default function ServicesPage() {
       />
       <HomeMotion />
 
-      <section className="bg-[#f4f3f0] py-14 sm:py-20" aria-label="Όλες οι υπηρεσίες">
+      <section className="bg-[#f4f3f0]/[0.95] py-14 sm:py-20" aria-label="Όλες οι υπηρεσίες">
         <div className="container-site">
           <ul data-g="stagger" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
@@ -72,7 +72,7 @@ export default function ServicesPage() {
         <section
           key={s.slug}
           id={s.slug}
-          className={`scroll-mt-24 py-14 sm:py-20 ${i % 2 ? "bg-[#f4f3f0]" : "bg-white"}`}
+          className={`scroll-mt-24 py-14 sm:py-20 ${i % 2 ? "bg-[#f4f3f0]/[0.95]" : "bg-white/[0.94]"}`}
           aria-labelledby={`${s.slug}-title`}
         >
           <div className="container-site grid items-center gap-10 lg:grid-cols-12 lg:gap-16">

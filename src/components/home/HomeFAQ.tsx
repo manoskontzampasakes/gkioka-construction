@@ -33,7 +33,7 @@ export const homeFaqs = [
 
 export function HomeFAQ() {
   return (
-    <section className="bg-[#f4f3f0] py-16 sm:py-24" aria-labelledby="home-faq-title">
+    <section className="bg-[#f4f3f0]/[0.95] py-16 sm:py-24" aria-labelledby="home-faq-title">
       <JsonLd data={faqSchema(homeFaqs)} />
       <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div data-g="heading" className="lg:col-span-4">

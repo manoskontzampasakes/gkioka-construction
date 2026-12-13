@@ -7,6 +7,7 @@ import { company } from "@/data/company";
 import { services } from "@/data/services";
 import { businessId } from "@/lib/schema";
 import { RevealRoot } from "@/components/shared/RevealRoot";
+import { HomeBackdrop } from "@/components/home/HomeBackdrop";
 import "./globals.css";
 
 const commissioner = Commissioner({
@@ -105,6 +106,7 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           Μετάβαση στο περιεχόμενο
         </a>
+        <HomeBackdrop />
         <Navbar />
         <main id="main" className="min-h-screen">{children}</main>
         <Footer />

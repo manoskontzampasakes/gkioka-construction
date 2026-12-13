@@ -12,6 +12,10 @@ import {
   projects,
 } from "@/data/projects";
 import { createMetadata } from "@/lib/seo";
+import { HomeMotion } from "@/components/home/HomeMotion";
+import { JsonLd, breadcrumbSchema, businessId } from "@/lib/schema";
+import { company } from "@/data/company";
+import { getServiceBySlug } from "@/data/services";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,7 +28,7 @@ export async function generateMetadata({ params }: Props) {
   const project = getProjectBySlug(slug);
   if (!project) return {};
   return createMetadata({
-    title: project.title,
+    title: `${project.title}: ${project.categoryLabel}`,
     description: project.summary,
     path: `/erga/${project.slug}`,
     image: project.coverImage,
@@ -43,7 +47,28 @@ export default async function ProjectDetailPage({ params }: Props) {
 
   return (
     <>
-      <section className="bg-white pt-[76px]">
+      <HomeMotion />
+      <JsonLd
+        data={[
+          {
+            "@type": "CreativeWork",
+            "@id": `${company.siteUrl}/erga/${project.slug}#project`,
+            name: project.title,
+            description: project.description,
+            about: getServiceBySlug(project.category)?.title ?? project.categoryLabel,
+            dateCreated: project.year,
+            image: gallery.map((g) => `${company.siteUrl}${g.src}`),
+            creator: { "@id": businessId },
+            keywords: project.scope.join(", "),
+          },
+          breadcrumbSchema([
+            { name: "Αρχική", path: "/" },
+            { name: "Έργα", path: "/erga" },
+            { name: project.title, path: `/erga/${project.slug}` },
+          ]),
+        ]}
+      />
+      <section className="bg-white/[0.94] pt-[76px]">
         <div className="container-site py-10 lg:py-14">
           <Breadcrumbs
             items={[
@@ -55,7 +80,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8 space-y-4">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-btn">
+              <div data-g="clip" data-from="left" className="relative aspect-[16/10] overflow-hidden rounded-btn">
                 <Image
                   src={gallery[0]!.src}
                   alt={gallery[0]!.alt}
@@ -66,9 +91,10 @@ export default async function ProjectDetailPage({ params }: Props) {
                 />
               </div>
               {gallery.length > 1 ? (
-                <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
-                  {gallery.slice(0, 4).map((image) => (
+                <div data-g="stagger" className="grid grid-cols-3 sm:grid-cols-4 gap-3">
+                  {gallery.slice(1).map((image) => (
                     <div
+                      data-item
                       key={image.src}
                       className="relative aspect-[4/3] overflow-hidden rounded-btn"
                     >
@@ -86,7 +112,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="sticky top-28 rounded-btn border border-charcoal/10 bg-surface p-6">
+              <div data-g="panel" className="sticky top-28 rounded-btn border border-charcoal/10 bg-surface p-6">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">
                   Στοιχεία έργου
                 </p>
@@ -133,12 +159,12 @@ export default async function ProjectDetailPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="bg-surface section-pad">
+      <section className="bg-[#f4f3f0]/[0.95] section-pad">
         <div className="container-site">
-          <SectionHeading title="Σχετικές παρουσιάσεις" className="mb-8" />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-g="heading"><SectionHeading title="Σχετικές παρουσιάσεις" className="mb-8" /></div>
+          <div data-g="stagger" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
-              <ProjectCard key={item.slug} project={item} />
+              <div data-item key={item.slug}><ProjectCard project={item} /></div>
             ))}
           </div>
         </div>

@@ -1,8 +1,11 @@
+import { JsonLd, businessId } from "@/lib/schema";
+import { company } from "@/data/company";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ProjectsExplorer } from "@/components/projects/ProjectsExplorer";
 import { projects } from "@/data/projects";
 import { CTASection } from "@/components/sections/CTASection";
 import { createMetadata } from "@/lib/seo";
+import { HomeMotion } from "@/components/home/HomeMotion";
 
 export const metadata = createMetadata({
   title: "Έργα",
@@ -27,6 +30,19 @@ export default function ProjectsPage() {
         ]}
       />
 
+      <HomeMotion />
+      <JsonLd
+        data={{
+          "@type": "CollectionPage",
+          name: "Επιλεγμένα έργα",
+          url: `${company.siteUrl}/erga`,
+          about: { "@id": businessId },
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: projects.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${company.siteUrl}/erga/${p.slug}`, name: p.title })),
+          },
+        }}
+      />
       <ProjectsExplorer projects={projects} />
 
       <CTASection />

@@ -1,8 +1,10 @@
+import { JsonLd, businessId } from "@/lib/schema";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { company } from "@/data/company";
 import { createMetadata } from "@/lib/seo";
 import { formatPhoneHref } from "@/lib/utils";
 import { ContactFormWithQuery } from "./ContactFormWithQuery";
+import { HomeMotion } from "@/components/home/HomeMotion";
 
 export const metadata = createMetadata({
   title: "Επικοινωνία & Αίτημα Προσφοράς",
@@ -14,20 +16,12 @@ export const metadata = createMetadata({
 export default function ContactPage() {
   return (
     <section className="min-h-[calc(100svh-4rem)] pt-16 sm:pt-[72px]">
+      <HomeMotion />
+      <JsonLd data={{ "@type": "ContactPage", name: "Επικοινωνία & Αίτημα Προσφοράς", url: `${company.siteUrl}/epikoinonia`, about: { "@id": businessId }, inLanguage: "el" }} />
       <div className="grid min-h-[calc(100svh-4rem)] lg:grid-cols-2">
-        <div className="relative flex flex-col justify-center overflow-hidden bg-charcoal px-5 py-14 text-white sm:px-10 lg:px-14 lg:py-20">
-          <div
-            className="absolute inset-0 opacity-35"
-            style={{
-              backgroundImage:
-                "url(/photos/glass-partition-corridor.jpg)",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-            }}
-            aria-hidden
-          />
-          <div className="absolute inset-0 bg-charcoal/75" aria-hidden />
-          <div className="relative z-10 max-w-md">
+        <div className="relative flex flex-col justify-center overflow-hidden bg-charcoal/55 px-5 py-14 text-white sm:px-10 lg:px-14 lg:py-20">
+          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 to-transparent" aria-hidden />
+          <div data-g="heading" className="relative z-10 max-w-md">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
               Επικοινωνία
             </p>
@@ -39,8 +33,8 @@ export default function ContactPage() {
               επόμενα βήματα της ανακαίνισής σας.
             </p>
 
-            <ul className="mt-10 space-y-5">
-              <li>
+            <ul data-g="stagger" className="mt-10 space-y-5">
+              <li data-item>
                 <a
                   href={formatPhoneHref(company.phone)}
                   className="group flex items-center gap-4"
@@ -58,7 +52,7 @@ export default function ContactPage() {
                   </span>
                 </a>
               </li>
-              <li>
+              <li data-item>
                 <a
                   href={`mailto:${company.email}`}
                   className="group flex items-center gap-4"
@@ -76,7 +70,7 @@ export default function ContactPage() {
                   </span>
                 </a>
               </li>
-              <li className="flex items-center gap-4">
+              <li data-item className="flex items-center gap-4">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-white">
                   <MapPin className="h-5 w-5" />
                 </span>
@@ -91,7 +85,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="flex items-center bg-white px-4 py-12 sm:px-8 lg:px-12 lg:py-16">
+        <div data-g="panel" className="flex items-center bg-white/[0.96] px-4 py-12 sm:px-8 lg:px-12 lg:py-16">
           <div className="mx-auto w-full max-w-lg">
             <h2 className="text-2xl font-semibold tracking-[-0.02em] text-charcoal">
               Ζήτηση Προσφοράς

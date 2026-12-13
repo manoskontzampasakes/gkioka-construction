@@ -1,3 +1,4 @@
+import { JsonLd, businessId } from "@/lib/schema";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ClipboardCheck, HardHat, Layers, MessagesSquare } from "lucide-react";
@@ -71,9 +72,10 @@ export default function AboutPage() {
         ]}
       />
       <HomeMotion />
+      <JsonLd data={{ "@type": "AboutPage", name: `Η ${company.name}`, url: `${company.siteUrl}/etaireia`, about: { "@id": businessId }, inLanguage: "el" }} />
 
       {/* Who we are */}
-      <section className="overflow-hidden bg-white py-14 sm:py-20 lg:py-28" aria-labelledby="who-title">
+      <section className="overflow-hidden bg-white/[0.94] py-14 sm:py-20 lg:py-28" aria-labelledby="who-title">
         <div className="container-site grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div data-g="heading" className="lg:col-span-6">
             <Kicker>Ποιοι είμαστε</Kicker>
@@ -130,7 +132,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="bg-[#f4f3f0] py-14 sm:py-20 lg:py-24" aria-labelledby="values-title">
+      <section className="bg-[#f4f3f0]/[0.95] py-14 sm:py-20 lg:py-24" aria-labelledby="values-title">
         <div className="container-site">
           <div data-g="heading" className="max-w-2xl">
             <Kicker>Πώς δουλεύουμε</Kicker>
@@ -160,7 +162,7 @@ export default function AboutPage() {
       </section>
 
       {/* Scope of work: all services */}
-      <section className="bg-white py-14 sm:py-20 lg:py-24" aria-labelledby="scope-title">
+      <section className="bg-white/[0.94] py-14 sm:py-20 lg:py-24" aria-labelledby="scope-title">
         <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <div data-g="heading" className="lg:sticky lg:top-28">
@@ -202,7 +204,7 @@ export default function AboutPage() {
       </section>
 
       <HomeSectors />
-      <div className="bg-[#0d0e0f]">
+      <div>
         <HomeBuildToDone />
       </div>
       <ApproachSteps />

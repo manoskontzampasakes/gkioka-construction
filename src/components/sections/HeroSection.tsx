@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ClipboardList } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,8 +9,6 @@ export function HeroSection({
   title,
   titleAccent,
   description,
-  image,
-  imageAlt,
   breadcrumbs,
   primaryCta,
   secondaryCta,
@@ -21,8 +18,9 @@ export function HeroSection({
   title: string;
   titleAccent?: string;
   description?: string;
-  image: string;
-  imageAlt: string;
+  /** Kept for callers; the hero now shows the site-wide backdrop. */
+  image?: string;
+  imageAlt?: string;
   breadcrumbs?: Crumb[];
   primaryCta?: { href: string; label: string };
   secondaryCta?: { href: string; label: string };
@@ -42,18 +40,11 @@ export function HeroSection({
 
   return (
     <section
-      className={`relative isolate flex items-end overflow-hidden bg-charcoal ${compact ? "min-h-[42vh] sm:min-h-[48vh]" : "min-h-[72svh] sm:min-h-[86vh]"}`}
+      className={`relative isolate flex items-end overflow-hidden ${compact ? "min-h-[42vh] sm:min-h-[48vh]" : "min-h-[72svh] sm:min-h-[86vh]"}`}
     >
-      <Image
-        src={image}
-        alt={imageAlt}
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-charcoal/95 via-charcoal/75 to-charcoal/35" />
-      <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-transparent to-charcoal/35" />
+      {/* The site-wide photo backdrop shows through; gradients keep the text readable. */}
+      <div className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/55 to-charcoal/10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-charcoal/40" />
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-brand via-brand/50 to-transparent" />
 
       <div

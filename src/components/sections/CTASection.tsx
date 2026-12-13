@@ -9,7 +9,7 @@ const CTA_IMAGE = "/photos/commercial-hall-progress.jpg";
 export function CTASection({
   title = "Σχεδιάζετε ανακαίνιση ή κατασκευή;",
   description = "Περιγράψτε μας το έργο σας και θα επικοινωνήσουμε μαζί σας για τα επόμενα βήματα.",
-  overBackdrop = false,
+  overBackdrop = true,
 }: {
   title?: string;
   description?: string;
