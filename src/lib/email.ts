@@ -274,15 +274,26 @@ export async function sendQuoteNotification(payload: QuoteEmailPayload): Promise
     const recipients = to.split(",").map((s) => s.trim()).filter(Boolean);
     const service = serviceLabel(payload.serviceCategory);
 
-    const business = await resend.emails.send({
-      from,
-      to: recipients,
-      replyTo: payload.email,
-      subject: `Νέο αίτημα προσφοράς: ${service}, ${payload.projectLocation} (${payload.customerName})`,
-      html: buildBusinessEmailHtml(payload),
-      text: buildBusinessEmailText(payload),
-      attachments: payload.files?.length ? payload.files : undefined,
-    });
+    const send = (toList: string[]) =>
+      resend.emails.send({
+        from,
+        to: toList,
+        replyTo: payload.email,
+        subject: `Νέο αίτημα προσφοράς: ${service}, ${payload.projectLocation} (${payload.customerName})`,
+        html: buildBusinessEmailHtml(payload),
+        text: buildBusinessEmailText(payload),
+        attachments: payload.files?.length ? payload.files : undefined,
+      });
+
+    let business = await send(recipients);
+
+    // Safety net so a request is never lost: if the main address is refused
+    // (for example before the sending domain is verified in Resend), try the backup address.
+    const fallback = process.env.EMAIL_FALLBACK_TO?.split(",").map((s) => s.trim()).filter(Boolean) ?? [];
+    if (business.error && fallback.length) {
+      console.warn("quote_email_primary_failed", business.error.message);
+      business = await send(fallback);
+    }
 
     if (business.error) {
       return { status: "FAILED", error: business.error.message };
