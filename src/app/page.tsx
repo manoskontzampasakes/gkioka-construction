@@ -1,30 +1,36 @@
+import { HomeBackdrop } from "@/components/home/HomeBackdrop";
+import { HomeMotion } from "@/components/home/HomeMotion";
 import { HomeHero } from "@/components/sections/HomeHero";
 import { HomeServices } from "@/components/sections/HomeServices";
 import { ProjectShowcase } from "@/components/sections/ProjectShowcase";
 import { ApproachSteps } from "@/components/sections/ApproachSteps";
 import { CTASection } from "@/components/sections/CTASection";
+import { HomeBuildToDone, HomePhotoRibbon, HomeSectors } from "@/components/home/HomeExtras";
 import { company } from "@/data/company";
-import { homeServices } from "@/data/services";
+import { services } from "@/data/services";
 import { projects } from "@/data/projects";
 import { createMetadata } from "@/lib/seo";
+import { HomeFAQ } from "@/components/home/HomeFAQ";
 
 export const metadata = createMetadata({
-  title: `${company.name} | Ανακαινίσεις & Κατασκευαστικές Εργασίες`,
+  title: "Ανακαινίσεις & Κατασκευαστικές Εργασίες στην Αθήνα",
   description:
-    "Ολοκληρωμένες κατασκευαστικές λύσεις με έμφαση στην ποιότητα, τη λεπτομέρεια και την αξιοπιστία.",
+    "Ανακαινίσεις κατοικιών και επαγγελματικών χώρων στην Αθήνα: θερμομόνωση, γυψοσανίδες, μάρμαρο και μικροτσιμέντο, χρωματισμοί, υδραυλικά και ειδικές κατασκευές, με έναν συντονισμό.",
   path: "/",
 });
 
 const interactiveServices = (() => {
-  const bySlug = Object.fromEntries(homeServices.map((s) => [s.slug, s]));
+  const bySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
   const order = [
     "thermomonoseis",
     "gypsosanides",
     "dapeda-ependiseis",
     "chromatismoi",
     "skyrodemata",
+    "ikriomata",
     "ydravlikes-egkatastaseis",
     "eidikes-kataskeves",
+    "eidikes-ypiresies",
   ] as const;
   return order
     .map((slug) => bySlug[slug])
@@ -33,8 +39,7 @@ const interactiveServices = (() => {
       if (s.slug === "skyrodemata") {
         return {
           ...s,
-          shortTitle: "Σκυροδέματα & Ικριώματα",
-          title: "Σκυροδέματα & Ικριώματα",
+          shortTitle: "Σκυροδέματα",
         };
       }
       if (s.slug === "gypsosanides") {
@@ -56,11 +61,17 @@ const interactiveServices = (() => {
 export default function HomePage() {
   return (
     <>
+      <HomeBackdrop />
+      <HomeMotion />
       <HomeHero />
       <HomeServices services={interactiveServices} />
+      <HomeSectors />
       <ProjectShowcase projects={projects} />
+      <HomeBuildToDone />
       <ApproachSteps />
-      <CTASection />
+      <HomePhotoRibbon />
+      <HomeFAQ />
+      <CTASection overBackdrop />
     </>
   );
 }

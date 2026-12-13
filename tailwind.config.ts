@@ -23,10 +23,12 @@ export default {
           light: "#E0454C",
         },
         surface: "#F3F4F5",
+        stone: "#E6E4DF",
         muted: "#77808C",
       },
       fontFamily: {
         sans: ["var(--font-manrope)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-manrope)", "system-ui", "sans-serif"],
       },
       maxWidth: {
         site: "1180px",

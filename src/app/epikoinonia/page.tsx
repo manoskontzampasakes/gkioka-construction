@@ -7,7 +7,7 @@ import { ContactFormWithQuery } from "./ContactFormWithQuery";
 export const metadata = createMetadata({
   title: "Επικοινωνία & Αίτημα Προσφοράς",
   description:
-    "Επικοινωνήστε με τη ΓΚΙΟΚΑ Ε. Construction ή υποβάλετε αίτημα προσφοράς για την ανακαίνισή σας.",
+    "Επικοινωνήστε με τη Gjoka Construction ή υποβάλετε αίτημα προσφοράς για την ανακαίνισή σας.",
   path: "/epikoinonia",
 });
 
@@ -20,7 +20,7 @@ export default function ContactPage() {
             className="absolute inset-0 opacity-35"
             style={{
               backgroundImage:
-                "url(https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=70)",
+                "url(/photos/glass-partition-corridor.jpg)",
               backgroundSize: "cover",
               backgroundPosition: "center",
             }}
@@ -31,7 +31,7 @@ export default function ContactPage() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
               Επικοινωνία
             </p>
-            <h1 className="mt-3 text-[clamp(1.75rem,4vw,2.75rem)] font-semibold tracking-[-0.02em]">
+            <h1 className="mt-3 font-display text-[clamp(2rem,5vw,3.75rem)] font-extrabold uppercase leading-[1]">
               Επικοινωνήστε μαζί μας
             </h1>
             <p className="mt-4 text-[15px] leading-relaxed text-white/75">

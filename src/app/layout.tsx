@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Commissioner, Manrope } from "next/font/google";
 import { Toaster } from "sonner";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { company } from "@/data/company";
+import { services } from "@/data/services";
+import { businessId } from "@/lib/schema";
+import { RevealRoot } from "@/components/shared/RevealRoot";
 import "./globals.css";
+
+const commissioner = Commissioner({
+  variable: "--font-display",
+  subsets: ["latin", "greek"],
+  display: "swap",
+});
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -15,7 +24,7 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(company.siteUrl),
   title: {
-    default: `${company.name} | Ανακαινίσεις & Κατασκευαστικές Εργασίες`,
+    default: `Ανακαινίσεις & Κατασκευαστικές Εργασίες στην Αθήνα | ${company.name}`,
     template: `%s | ${company.name}`,
   },
   description: company.aboutShort,
@@ -41,10 +50,15 @@ export default function RootLayout({
 }>) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
+    "@type": ["HomeAndConstructionBusiness", "GeneralContractor"],
+    "@id": businessId,
     name: company.name,
+    alternateName: "ΓΚΙΟΚΑ Ε. Construction",
     description: company.aboutShort,
+    slogan: company.tagline,
     url: company.siteUrl,
+    logo: `${company.siteUrl}${company.logoSrc}`,
+    image: `${company.siteUrl}/photos/house-sea-exterior.jpg`,
     telephone: company.phone,
     email: company.email,
     address: {
@@ -52,21 +66,50 @@ export default function RootLayout({
       addressLocality: company.address,
       addressCountry: "GR",
     },
+    areaServed: { "@type": "City", name: "Αθήνα" },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
+    knowsAbout: services.map((s) => s.title),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Υπηρεσίες",
+      itemListElement: services.map((s) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: s.title,
+          description: s.summary,
+          url: `${company.siteUrl}${s.href}`,
+        },
+      })),
+    },
   };
 
   return (
-    <html lang="el">
+    <html lang="el" suppressHydrationWarning>
+      <head>
+        {/* Scroll reveals are opt-in: content stays visible if scripts never run. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body
-        className={`${manrope.variable} font-sans antialiased bg-white text-charcoal`}
+        className={`${manrope.variable} ${commissioner.variable} font-sans antialiased bg-white text-charcoal`}
       >
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
+        <a href="#main" className="skip-link">
+          Μετάβαση στο περιεχόμενο
+        </a>
         <Navbar />
-        <main className="min-h-screen">{children}</main>
+        <main id="main" className="min-h-screen">{children}</main>
         <Footer />
         <Toaster richColors position="top-center" />
+        <RevealRoot />
       </body>
     </html>
   );

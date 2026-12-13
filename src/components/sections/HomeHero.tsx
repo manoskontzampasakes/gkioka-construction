@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -9,31 +8,20 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2200&q=80";
-
 const trustItems = [
-  { title: "Ποιότητα σε κάθε έργο", icon: HardHat },
-  { title: "Οργανωμένο Συνεργείο", icon: Layers },
-  { title: "Συνέπεια & Ενημέρωση", icon: CalendarDays },
-  { title: "Ολοκληρωμένες Παρεμβάσεις", icon: Handshake },
+  { title: "Προσεγμένη εκτέλεση", icon: HardHat },
+  { title: "Οργανωμένο συνεργείο", icon: Layers },
+  { title: "Τακτική ενημέρωση", icon: CalendarDays },
+  { title: "Ολοκληρωμένες παρεμβάσεις", icon: Handshake },
 ] as const;
 
 export function HomeHero() {
   return (
-    <section className="relative isolate bg-charcoal text-white">
+    <section data-g="hero" className="relative isolate text-white">
       <div className="relative overflow-hidden lg:min-h-[calc(100svh-5.5rem)]">
         <div className="absolute inset-0">
-          <Image
-            src={HERO_IMAGE}
-            alt="Σύγχρονη κατοικία με πισίνα, ενδεικτική εικόνα"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[center_38%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-charcoal/80 via-charcoal/55 to-charcoal" />
-          <div className="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/55 to-charcoal/25" />
+          <div className="absolute inset-0 bg-gradient-to-b from-charcoal/50 via-transparent to-charcoal/80" />
+          <div className="absolute inset-0 bg-gradient-to-r from-charcoal/75 via-charcoal/25 to-transparent" />
         </div>
 
         <div className="absolute bottom-28 left-6 hidden flex-col items-center gap-3 xl:left-10 xl:flex">
@@ -43,22 +31,27 @@ export function HomeHero() {
           <span className="h-1.5 w-1.5 rounded-full bg-brand" />
         </div>
 
-        <div className="relative z-10 mx-auto flex max-w-site flex-col justify-end px-5 pb-8 pt-[5.75rem] sm:px-6 sm:pb-10 sm:pt-28 lg:min-h-[calc(100svh-5.5rem)] lg:justify-center lg:px-8 lg:pb-24 lg:pt-24">
+        <div data-hero-content className="relative z-10 mx-auto flex max-w-site flex-col justify-end px-5 pb-8 pt-[5.75rem] sm:px-6 sm:pb-10 sm:pt-28 lg:min-h-[calc(100svh-5.5rem)] lg:justify-center lg:px-8 lg:pb-24 lg:pt-24">
           <div className="max-w-xl lg:max-w-2xl xl:max-w-3xl">
-            <div className="mb-3 flex items-center gap-3 sm:mb-4">
+            <div data-hero-item className="mb-3 flex items-center gap-3 sm:mb-4">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand sm:text-[11px] sm:tracking-[0.22em]">
-                ΓΚΙΟΚΑ Ε. Construction
+                Gjoka Construction
               </p>
               <span className="hidden h-px w-12 bg-brand lg:block" aria-hidden />
             </div>
             <h1 className="text-[1.9rem] font-semibold leading-[1.08] tracking-[-0.03em] text-balance sm:text-4xl lg:text-[3.25rem] xl:text-[3.6rem]">
-              Αναβαθμίζουμε τον χώρο σας.
+              {"Ανακαινίσεις και κατασκευές με ακρίβεια.".split(" ").map((w, i) => (
+                <span key={i} className="mr-[0.25em] inline-block overflow-hidden pb-[0.08em] align-top last:mr-0">
+                  <span data-word className="inline-block">
+                    {w}
+                  </span>
+                </span>
+              ))}
             </h1>
-            <p className="mt-3 max-w-md text-[14px] leading-relaxed text-white/90 sm:mt-5 sm:max-w-lg sm:text-base lg:text-lg">
-              Ολοκληρωμένες κατασκευαστικές λύσεις με έμφαση στην ποιότητα, τη
-              λεπτομέρεια και την αξιοπιστία.
+            <p data-hero-item className="mt-3 max-w-md text-[14px] leading-relaxed text-white/90 sm:mt-5 sm:max-w-lg sm:text-base lg:text-lg">
+              Αναλαμβάνουμε ανακαινίσεις κατοικιών και επαγγελματικών χώρων, από τη θερμομόνωση και την ξηρά δόμηση έως τις εγκαταστάσεις και τα τελειώματα.
             </p>
-            <div className="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:gap-3 lg:mt-10">
+            <div data-hero-item className="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:gap-3 lg:mt-10">
               <Button asChild size="lg" className="w-full sm:w-auto">
                 <Link href="/ypiresies">
                   Δείτε τις Υπηρεσίες μας
@@ -78,8 +71,8 @@ export function HomeHero() {
         </div>
       </div>
 
-      <div className="relative z-20 border-t border-white/10 bg-charcoal">
-        <div className="mx-auto grid max-w-site grid-cols-2 lg:grid-cols-4">
+      <div className="relative z-20 border-t border-white/10 bg-charcoal/80 backdrop-blur-md">
+        <div data-hero-trust className="mx-auto grid max-w-site grid-cols-2 lg:grid-cols-4">
           {trustItems.map((item, i) => {
             const Icon = item.icon;
             return (

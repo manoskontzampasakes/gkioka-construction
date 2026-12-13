@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props) {
   const project = getProjectBySlug(slug);
   if (!project) return {};
   return createMetadata({
-    title: `${project.title} (Demo)`,
+    title: project.title,
     description: project.summary,
     path: `/erga/${project.slug}`,
     image: project.coverImage,
@@ -52,11 +52,6 @@ export default async function ProjectDetailPage({ params }: Props) {
               { label: project.title },
             ]}
           />
-
-          <div className="mb-6 rounded-btn border border-brand/25 bg-brand-soft px-4 py-3.5 text-sm">
-            Αυτό είναι <strong>demo περιεχόμενο</strong> για παρουσίαση της
-            δομής σελίδας έργου.
-          </div>
 
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8 space-y-4">
@@ -95,7 +90,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand">
                   Στοιχεία έργου
                 </p>
-                <h1 className="mt-3 text-2xl font-bold text-charcoal leading-snug">
+                <h1 className="mt-3 font-display text-3xl font-bold uppercase leading-[1.05] text-charcoal">
                   {project.title}
                 </h1>
 

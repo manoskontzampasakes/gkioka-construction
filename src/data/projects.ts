@@ -1,4 +1,5 @@
 import type { ServiceSlug } from "./services";
+import { photo } from "./photos";
 
 export type ProjectSegment = "katoikies" | "epaggelmatikoi" | "eidikes";
 
@@ -11,213 +12,195 @@ export type Project = {
   category: ServiceSlug;
   categoryLabel: string;
   segment: ProjectSegment;
-  /** Demo content only, not presented as completed company projects */
-  isDemo: true;
+  /** Year(s) the photos were taken. */
+  year: string;
+  isDemo?: false;
   location?: string;
   coverImage: string;
   coverAlt: string;
   gallery: { src: string; alt: string }[];
+  /** Ids into the photo catalogue (src/data/photos.ts), in display order. */
+  photoIds: string[];
   beforeAfter?: {
     before: { src: string; alt: string };
     after: { src: string; alt: string };
   };
 };
 
+/**
+ * Real work, grouped by the day the photos were taken.
+ * Titles describe what the photos show. Client names and locations are not published.
+ * TODO (owner): add location / description where the client agrees.
+ */
+function build(p: {
+  slug: string;
+  title: string;
+  year: string;
+  category: ServiceSlug;
+  categoryLabel: string;
+  segment: ProjectSegment;
+  photos: string[];
+  scope: string[];
+}): Project {
+  const [cover, ...rest] = p.photos.map(photo);
+  return {
+    slug: p.slug,
+    title: p.title,
+    year: p.year,
+    category: p.category,
+    categoryLabel: p.categoryLabel,
+    segment: p.segment,
+    scope: p.scope,
+    summary: `${cover.title}. Φωτογραφίες από το έργο, ${p.year}.`,
+    description: `Φωτογραφίες από δικό μας έργο (${p.year}). Τα στοιχεία του πελάτη και η τοποθεσία δεν δημοσιεύονται.`,
+    coverImage: cover.src,
+    coverAlt: cover.alt,
+    gallery: [cover, ...rest].map((x) => ({ src: x.src, alt: x.alt })),
+    photoIds: p.photos,
+  };
+}
+
 export const projects: Project[] = [
-  {
-    slug: "demo-thermomonosi-katoikia",
-    title: "Ενδεικτική θερμομόνωση κατοικίας",
-    summary:
-      "Παράδειγμα εργασιών εξωτερικής θερμομόνωσης στο πλαίσιο ανακαίνισης όψης.",
-    description:
-      "Ενδεικτικό demo περιεχόμενο για θερμομόνωση ως μέρος ανακαίνισης. Δεν αντιπροσωπεύει ολοκληρωμένο έργο της εταιρείας.",
-    scope: [
-      "Προετοιμασία εξωτερικών επιφανειών",
-      "Εργασίες θερμομόνωσης όψης",
-      "Τελική επένδυση επιφανειών",
-    ],
-    category: "thermomonoseis",
-    categoryLabel: "Θερμομονώσεις",
-    segment: "katoikies",
-    isDemo: true,
-    coverImage:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80",
-    coverAlt: "Κατοικία, ενδεικτική φωτογραφία ανακαίνισης",
-    gallery: [
-      {
-        src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80",
-        alt: "Εξωτερική όψη κατοικίας",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80",
-        alt: "Λεπτομέρεια όψης",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80",
-        alt: "Πρόσοψη κτιρίου",
-      },
-    ],
-  },
-  {
-    slug: "demo-psevdorofi-salon",
-    title: "Ενδεικτική ψευδοροφή εσωτερικού χώρου",
-    summary:
-      "Παράδειγμα εσωτερικής διαμόρφωσης με ψευδοροφή σε ανακαίνιση.",
-    description:
-      "Demo παρουσίαση εσωτερικής ανακαίνισης με γυψοσανίδα και ψευδοροφή. Το περιεχόμενο είναι ενδεικτικό.",
-    scope: [
-      "Διαμόρφωση ψευδοροφής",
-      "Τοποθέτηση σκελετού και πλακών",
-      "Ενσωμάτωση φωτισμού όπου χρειάζεται",
-    ],
+  build({
+    slug: "grafeia-neo-ktirio",
+    title: "Γραφεία σε νέο κτίριο",
+    year: "2025",
+    category: "gypsosanides",
+    categoryLabel: "Ψευδοροφές & χωρίσματα",
+    segment: "epaggelmatikoi",
+    photos: ["stair-elevator-lobby", "glass-partition-corridor", "meeting-room"],
+    scope: ["Ψευδοροφές με γραμμικό φωτισμό", "Γυάλινα χωρίσματα σε μεταλλικό πλαίσιο", "Τελειώματα κοινόχρηστων χώρων"],
+  }),
+  build({
+    slug: "ektheseakos-xoros-grafeia",
+    title: "Εκθεσιακός χώρος και υποδοχή γραφείων",
+    year: "2025",
+    category: "dapeda-ependiseis",
+    categoryLabel: "Δάπεδα & επενδύσεις",
+    segment: "epaggelmatikoi",
+    photos: ["showroom-mezzanine", "office-reception"],
+    scope: ["Πατάρι με γυάλινο κιγκλίδωμα", "Δάπεδα και επενδύσεις", "Χώρος υποδοχής"],
+  }),
+  build({
+    slug: "katastima-grammikos-fotismos",
+    title: "Κατάστημα με γραμμικό φωτισμό",
+    year: "2025",
+    category: "gypsosanides",
+    categoryLabel: "Ψευδοροφές & χωρίσματα",
+    segment: "epaggelmatikoi",
+    photos: ["commercial-linear-lighting", "steel-glass-partition"],
+    scope: ["Λευκή ψευδοροφή με γραμμικά φωτιστικά", "Μεταλλικά κουφώματα με γυαλί", "Επένδυση τεχνητού βράχου"],
+  }),
+  build({
+    slug: "xira-domisi-se-exelixi",
+    title: "Ξηρά δόμηση σε εξέλιξη",
+    year: "2025",
     category: "gypsosanides",
     categoryLabel: "Γυψοσανίδες",
-    segment: "epaggelmatikoi",
-    isDemo: true,
-    coverImage:
-      "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80",
-    coverAlt: "Εσωτερικός χώρος, ενδεικτική φωτογραφία ανακαίνισης",
-    gallery: [
-      {
-        src: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80",
-        alt: "Ψευδοροφή σε εσωτερικό χώρο",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80",
-        alt: "Ανανεωμένος εσωτερικός χώρος",
-      },
-    ],
-  },
-  {
-    slug: "demo-mpanio-ependyseis",
-    title: "Ενδεικτική ανανέωση χώρου υγιεινής",
-    summary:
-      "Παράδειγμα επενδύσεων σε χώρο υγιεινής στο πλαίσιο ανακαίνισης.",
-    description:
-      "Demo περιεχόμενο για αισθητική κατεύθυνση επενδύσεων δαπέδων και τοίχων σε ανακαίνιση. Δεν πρόκειται για πραγματικό ολοκληρωμένο έργο της εταιρείας.",
-    scope: [
-      "Επένδυση δαπέδου",
-      "Επένδυση τοίχων",
-      "Φινίρισμα επιφανειών",
-    ],
-    category: "dapeda-ependiseis",
-    categoryLabel: "Δάπεδα & Επενδύσεις",
-    segment: "katoikies",
-    isDemo: true,
-    coverImage:
-      "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1600&q=80",
-    coverAlt: "Χώρος υγιεινής, ενδεικτική φωτογραφία ανακαίνισης",
-    gallery: [
-      {
-        src: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1400&q=80",
-        alt: "Επενδύσεις σε χώρο υγιεινής",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=80",
-        alt: "Υλικά δαπέδου",
-      },
-    ],
-    beforeAfter: {
-      before: {
-        src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=80",
-        alt: "Ενδεικτική εικόνα πριν, demo",
-      },
-      after: {
-        src: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=80",
-        alt: "Ενδεικτική εικόνα μετά, demo",
-      },
-    },
-  },
-  {
-    slug: "demo-ikriomata-opsi",
-    title: "Ενδεικτικές εργασίες ικριωμάτων",
-    summary:
-      "Παράδειγμα ικριωμάτων όταν η ανακαίνιση ή οι εργασίες όψης το απαιτούν.",
-    description:
-      "Demo παρουσίαση ικριωμάτων ως υποστήριξη εργασιών ανακαίνισης/όψης. Οι φωτογραφίες είναι ενδεικτικές και δεν αντιστοιχούν σε συγκεκριμένο έργο της εταιρείας.",
-    scope: [
-      "Τοποθέτηση ικριωμάτων",
-      "Υποστήριξη εργασιών όψης",
-      "Οργάνωση πρόσβασης σε ύψος",
-    ],
+    segment: "eidikes",
+    photos: ["team-drywall-site", "drywall-framing-worker", "ceiling-ducts-framing", "black-ceiling-linear-led"],
+    scope: ["Μεταλλικοί σκελετοί τοίχων και οροφών", "Συντονισμός με αεραγωγούς", "Ψευδοροφή με ενσωματωμένο φωτισμό"],
+  }),
+  build({
+    slug: "opsi-polykatoikias",
+    title: "Εργασίες όψης πολυκατοικίας",
+    year: "2025",
     category: "ikriomata",
     categoryLabel: "Ικριώματα",
-    segment: "eidikes",
-    isDemo: true,
-    coverImage:
-      "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80",
-    coverAlt: "Ικριώματα, ενδεικτική φωτογραφία",
-    gallery: [
-      {
-        src: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=80",
-        alt: "Ικριώματα σε πρόσοψη",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80",
-        alt: "Εργασίες σε ύψος, ενδεικτική εικόνα",
-      },
-    ],
-  },
-  {
-    slug: "demo-chromatismos-esoterikou",
-    title: "Ενδεικτικός εσωτερικός χρωματισμός",
-    summary:
-      "Παράδειγμα ανανέωσης εσωτερικών χώρων με χρωματισμό σε ανακαίνιση.",
-    description:
-      "Ενδεικτικό demo για χρωματισμούς ως μέρος ανακαίνισης. Το υλικό είναι διακοσμητικό και δεν παρουσιάζεται ως ολοκληρωμένο έργο της εταιρείας.",
-    scope: [
-      "Προετοιμασία επιφανειών",
-      "Εσωτερικός χρωματισμός",
-      "Τελικό φινίρισμα",
-    ],
+    segment: "katoikies",
+    photos: ["facade-scaffolding"],
+    scope: ["Σκαλωσιά σε όλη την πρόσοψη", "Προστατευτικό δίχτυ"],
+  }),
+  build({
+    slug: "nees-katoikies",
+    title: "Νέες κατοικίες",
+    year: "2025",
+    category: "eidikes-ypiresies",
+    categoryLabel: "Κατασκευές",
+    segment: "katoikies",
+    photos: ["house-sea-exterior", "house-hillside"],
+    scope: ["Λευκές όψεις", "Πέτρινοι μαντρότοιχοι και αντιστηρίξεις"],
+  }),
+  build({
+    slug: "paradosiaki-katoikia",
+    title: "Κατοικία με μικροτσιμέντο και πέτρα",
+    year: "2025",
+    category: "dapeda-ependiseis",
+    categoryLabel: "Δάπεδα & επενδύσεις",
+    segment: "katoikies",
+    photos: ["traditional-living-microcement", "stone-wall-living"],
+    scope: ["Δάπεδα και τοίχοι από μικροτσιμέντο", "Χτιστός καναπές", "Επένδυση πέτρας"],
+  }),
+  build({
+    slug: "mpania-mikrotsimento",
+    title: "Μπάνια από μικροτσιμέντο",
+    year: "2020 – 2025",
+    category: "ydravlikes-egkatastaseis",
+    categoryLabel: "Υδραυλικά & μπάνια",
+    segment: "katoikies",
+    photos: ["bathroom-tub-microcement", "shower-microcement-curve", "bathroom-microcement-basin", "bathroom-led-mirror"],
+    scope: ["Χτιστές μπανιέρες, ντουζιέρες και πάγκοι", "Μικροτσιμέντο σε τοίχους και δάπεδα", "Ενσωματωμένος φωτισμός"],
+  }),
+  build({
+    slug: "marmaro-kai-orofes",
+    title: "Μάρμαρο και γυαλιστερές οροφές",
+    year: "2020",
+    category: "dapeda-ependiseis",
+    categoryLabel: "Δάπεδα & επενδύσεις",
+    segment: "katoikies",
+    photos: ["marble-cladding", "ceiling-lacquer-cove", "ceiling-lacquer-detail"],
+    scope: ["Επένδυση μαρμάρου τοίχων και δαπέδου", "Ψευδοροφή με γυαλιστερό τελείωμα", "Κρυφός φωτισμός"],
+  }),
+  build({
+    slug: "salonia-epixrismata",
+    title: "Σαλόνια με επιχρίσματα και ψευδοροφές",
+    year: "2019 – 2020",
     category: "chromatismoi",
     categoryLabel: "Χρωματισμοί",
     segment: "katoikies",
-    isDemo: true,
-    coverImage:
-      "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1600&q=80",
-    coverAlt: "Χρωματισμός, ενδεικτική φωτογραφία ανακαίνισης",
-    gallery: [
-      {
-        src: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1400&q=80",
-        alt: "Χρωματισμός τοίχου",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80",
-        alt: "Ανανεωμένος εσωτερικός χώρος",
-      },
-    ],
-  },
-  {
-    slug: "demo-ydravliki-anakenisi",
-    title: "Ενδεικτικές υδραυλικές εργασίες",
-    summary:
-      "Παράδειγμα υδραυλικών εργασιών στο πλαίσιο ανακαίνισης.",
-    description:
-      "Demo περιεχόμενο για υδραυλικές εργασίες ύδρευσης και αποχέτευσης σε ανακαίνιση. Δεν πρόκειται για τεκμηριωμένο έργο της εταιρείας.",
-    scope: [
-      "Εργασίες ύδρευσης",
-      "Εργασίες αποχέτευσης",
-      "Ένταξη σε πλαίσιο ανακαίνισης",
-    ],
-    category: "ydravlikes-egkatastaseis",
-    categoryLabel: "Υδραυλικά",
+    photos: ["living-room-ceiling-cove", "venetian-plaster-dining", "living-fireplace-marble", "lounge-gypsum-ceiling"],
+    scope: ["Διακοσμητικά επιχρίσματα", "Ψευδοροφές με κρυφό φωτισμό", "Τζάκι με επένδυση"],
+  }),
+  build({
+    slug: "kouzina-kai-saloni",
+    title: "Κουζίνα και σαλόνι",
+    year: "2020",
+    category: "gypsosanides",
+    categoryLabel: "Γυψοσανίδες",
+    segment: "katoikies",
+    photos: ["kitchen-stone-wall", "kitchen-install-progress", "living-room-progress"],
+    scope: ["Ανάδειξη πέτρινου τοίχου", "Καμπύλες και κυκλικές ψευδοροφές", "Τοποθέτηση κουζίνας"],
+  }),
+  build({
+    slug: "eisodos-marmaro",
+    title: "Είσοδος με μαρμάρινες επενδύσεις",
+    year: "2021",
+    category: "dapeda-ependiseis",
+    categoryLabel: "Δάπεδα & επενδύσεις",
     segment: "epaggelmatikoi",
-    isDemo: true,
-    coverImage:
-      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1600&q=80",
-    coverAlt: "Υδραυλικές εργασίες, ενδεικτική φωτογραφία",
-    gallery: [
-      {
-        src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1400&q=80",
-        alt: "Υδραυλικές σωληνώσεις",
-      },
-      {
-        src: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1400&q=80",
-        alt: "Χώρος υγιεινής",
-      },
-    ],
-  },
+    photos: ["lobby-marble-lounge", "drywall-partitions"],
+    scope: ["Μαρμάρινες επενδύσεις τοίχων", "Κρυφός φωτισμός οροφής", "Χωρίσματα από γυψοσανίδα"],
+  }),
+  build({
+    slug: "aithousa-se-ergasies",
+    title: "Επαγγελματική αίθουσα σε εργασίες",
+    year: "2020",
+    category: "gypsosanides",
+    categoryLabel: "Ψευδοροφές & χωρίσματα",
+    segment: "epaggelmatikoi",
+    photos: ["commercial-hall-progress"],
+    scope: ["Σκελετός ψευδοροφής", "Προστασία υποστυλωμάτων"],
+  }),
+  build({
+    slug: "taratsa-xtistos-kanapes",
+    title: "Ταράτσα με χτιστό καναπέ",
+    year: "2020",
+    category: "eidikes-kataskeves",
+    categoryLabel: "Ειδικές κατασκευές",
+    segment: "katoikies",
+    photos: ["terrace-built-in-bench"],
+    scope: ["Χτιστός καναπές σε σχήμα Γ", "Τσιμεντοκονία"],
+  }),
 ];
 
 export function getProjectBySlug(slug: string) {

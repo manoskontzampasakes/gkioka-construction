@@ -12,6 +12,8 @@ import {
   Paintbrush,
   SquareStack,
   Thermometer,
+  Construction,
+  Wrench,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Service } from "@/data/services";
@@ -24,10 +26,10 @@ const iconBySlug: Record<string, LucideIcon> = {
   "dapeda-ependiseis": SquareStack,
   chromatismoi: Paintbrush,
   skyrodemata: Hammer,
-  ikriomata: Hammer,
+  ikriomata: Construction,
   "ydravlikes-egkatastaseis": Droplets,
   "eidikes-kataskeves": Home,
-  "eidikes-ypiresies": Home,
+  "eidikes-ypiresies": Wrench,
 };
 
 export function HomeServices({ services }: { services: Service[] }) {
@@ -37,7 +39,7 @@ export function HomeServices({ services }: { services: Service[] }) {
   if (!current) return null;
 
   return (
-    <section className="bg-white py-12 sm:py-16 lg:py-24">
+    <section className="bg-white/[0.94] py-12 sm:py-16 lg:py-24">
       <div className="container-site">
         {/* ——— Mobile ——— */}
         <div className="lg:hidden">
@@ -46,22 +48,21 @@ export function HomeServices({ services }: { services: Service[] }) {
               Υπηρεσίες
             </p>
             <h2 className="mt-2 text-[1.55rem] font-semibold leading-[1.15] tracking-[-0.025em] text-charcoal">
-              Ολοκληρωμένες κατασκευαστικές λύσεις.
+              Ολοκληρωμένες κατασκευαστικές υπηρεσίες.
             </h2>
             <p className="mt-3 text-[14px] leading-relaxed text-muted">
-              Από θερμομονώσεις και γυψοσανίδες έως χρωματισμούς, δάπεδα και
-              υδραυλικά: καλύπτουμε ό,τι χρειάζεται μια ανακαίνιση.
+              Θερμομονώσεις, ξηρά δόμηση, δάπεδα, χρωματισμοί, σκυροδέματα, ικριώματα και υδραυλικά, με συντονισμό όλων των εργασιών.
             </p>
           </Reveal>
 
-          <div className="relative mt-7 aspect-[16/10] overflow-hidden rounded-card bg-surface">
+          <div data-g="clip" className="relative mt-7 aspect-[16/10] overflow-hidden rounded-card bg-surface">
             <Image
               key={current.slug}
               src={current.image}
               alt={current.imageAlt}
               fill
               sizes="100vw"
-              className="object-cover"
+              className="svc-swap object-cover"
             />
           </div>
 
@@ -134,12 +135,10 @@ export function HomeServices({ services }: { services: Service[] }) {
                 Υπηρεσίες
               </p>
               <h2 className="mt-3 text-[clamp(1.85rem,2.8vw,2.65rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-charcoal">
-                Ολοκληρωμένες κατασκευαστικές λύσεις.
+                Ολοκληρωμένες κατασκευαστικές υπηρεσίες.
               </h2>
               <p className="mt-4 text-[15px] leading-relaxed text-muted xl:text-base">
-                Από θερμομονώσεις και γυψοσανίδες έως χρωματισμούς, δάπεδα και
-                υδραυλικά: καλύπτουμε ό,τι χρειάζεται μια ανακαίνιση, με καθαρή
-                οργάνωση και προσεγμένη εκτέλεση.
+                Θερμομονώσεις, ξηρά δόμηση, δάπεδα και επενδύσεις, χρωματισμοί, σκυροδέματα, ικριώματα και υδραυλικά. Συντονίζουμε όλες τις εργασίες, ώστε κάθε στάδιο να ακολουθεί ομαλά το προηγούμενο.
               </p>
               <Link
                 href="/ypiresies"
@@ -151,7 +150,7 @@ export function HomeServices({ services }: { services: Service[] }) {
             </Reveal>
 
             <Reveal className="lg:col-span-7" delay={80} direction="up">
-              <div className="relative aspect-[16/11] overflow-hidden rounded-card bg-surface shadow-soft xl:aspect-[16/10]">
+              <div data-g="clip" data-from="right" className="relative aspect-[16/11] overflow-hidden rounded-card bg-surface shadow-soft xl:aspect-[16/10]">
                 <div className="absolute inset-0 [clip-path:polygon(9%_0,100%_0,100%_100%,0_100%)]">
                   <Image
                     key={current.slug}
@@ -159,7 +158,7 @@ export function HomeServices({ services }: { services: Service[] }) {
                     alt={current.imageAlt}
                     fill
                     sizes="(max-width: 1280px) 55vw, 640px"
-                    className="object-cover"
+                    className="svc-swap object-cover"
                     priority={false}
                   />
                 </div>
@@ -174,8 +173,10 @@ export function HomeServices({ services }: { services: Service[] }) {
           </div>
 
           <div
-            className="mt-12 grid grid-cols-7 overflow-hidden rounded-card border border-charcoal/10"
+            className="mt-12 grid grid-cols-9 overflow-hidden rounded-card border border-charcoal/10"
             role="tablist"
+            data-g="clip"
+            data-from="left"
           >
             {services.map((service, i) => {
               const Icon = iconBySlug[service.slug] ?? Home;

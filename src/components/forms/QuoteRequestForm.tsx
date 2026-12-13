@@ -75,10 +75,6 @@ export function QuoteRequestForm({
         <h3 className="mt-4 text-xl font-bold text-charcoal">
           Το αίτημά σας καταχωρήθηκε
         </h3>
-        <p className="mt-2 text-muted">
-          Αριθμός αναφοράς:{" "}
-          <span className="font-semibold text-charcoal">{reference}</span>
-        </p>
         <p className="mt-3 text-sm text-muted">
           Θα επικοινωνήσουμε μαζί σας το συντομότερο δυνατό.
         </p>

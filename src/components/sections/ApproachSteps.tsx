@@ -19,7 +19,7 @@ const icons: LucideIcon[] = [
 
 export function ApproachSteps() {
   return (
-    <section className="bg-white py-12 sm:py-16 lg:py-24">
+    <section className="bg-white/[0.94] py-12 sm:py-16 lg:py-24">
       <div className="container-site">
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-20">
           <Reveal className="lg:col-span-5 lg:sticky lg:top-28" direction="up">
@@ -27,23 +27,23 @@ export function ApproachSteps() {
               Διαδικασία
             </p>
             <h2 className="mt-3 text-[1.55rem] font-semibold leading-[1.12] tracking-[-0.025em] text-charcoal sm:text-[clamp(1.85rem,2.8vw,2.65rem)]">
-              Από την ιδέα στην παράδοση.
+              Από την πρώτη επικοινωνία έως την παράδοση.
             </h2>
             <p className="mt-3 text-[14px] leading-relaxed text-muted sm:mt-4 sm:text-[15px]">
-              Σαφή βήματα, σταθερή ενημέρωση και οργανωμένη εκτέλεση, ώστε να
-              γνωρίζετε τι ακολουθεί σε κάθε φάση της ανακαίνισης.
+              Σαφές πλάνο εργασιών και τακτική ενημέρωση σε κάθε φάση, ώστε να γνωρίζετε πάντα σε ποιο σημείο βρίσκεται το έργο σας.
             </p>
           </Reveal>
 
-          <div className="lg:col-span-7">
+          <div data-g="vsteps" className="relative lg:col-span-7">
+            <div data-line aria-hidden="true" className="absolute -left-4 top-0 hidden h-full w-[2px] origin-top bg-brand sm:block lg:-left-6" />
             <ol className="divide-y divide-charcoal/10 border-y border-charcoal/10">
               {processSteps.map((step, i) => {
                 const Icon = icons[i] ?? CheckCircle2;
                 return (
-                  <li key={step.step} className="py-4 sm:py-5 lg:py-6">
+                  <li key={step.step} data-step className="py-4 sm:py-5 lg:py-6">
                     <Reveal delay={i * 60} direction="up">
                       <div className="flex gap-3.5 sm:gap-5">
-                        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand sm:h-11 sm:w-11">
+                        <span data-icon className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand sm:h-11 sm:w-11">
                           <Icon className="h-5 w-5" strokeWidth={1.75} />
                         </span>
                         <div className="min-w-0 flex-1">

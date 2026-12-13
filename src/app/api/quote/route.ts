@@ -101,7 +101,8 @@ export async function POST(request: Request) {
     const createdAt = new Date().toISOString();
     const data = parsed.data;
 
-    await sql(
+    // Saving is best effort: the email to the company is what must not be lost.
+    const saved = await sql(
       `INSERT INTO quotation_requests (
         id, reference, customer_name, email, phone, service_category,
         project_location, description, budget, attachments, privacy_consent,
@@ -123,6 +124,16 @@ export async function POST(request: Request) {
         true,
         createdAt,
       ],
+    ).then(
+      () => true,
+      (error: unknown) => {
+        console.error("quote_save_error", error instanceof Error ? error.message : "unknown");
+        return false;
+      },
+    );
+
+    const fileBuffers = await Promise.all(
+      files.map(async (f) => ({ filename: f.name, content: Buffer.from(await f.arrayBuffer()) })),
     );
 
     const emailResult = await sendQuoteNotification({
@@ -135,10 +146,17 @@ export async function POST(request: Request) {
       description: data.description,
       budget: data.budget || null,
       attachments,
+      files: fileBuffers,
       createdAt,
     });
 
-    if (emailResult.status === "SENT") {
+    if (!saved && emailResult.status !== "SENT") {
+      throw new Error(`quote not saved and email ${emailResult.status}`);
+    }
+
+    if (!saved) {
+      // nothing to update
+    } else if (emailResult.status === "SENT") {
       await sql(
         `UPDATE quotation_requests SET email_status = 'SENT', updated_at = now() WHERE id = $1`,
         [id],

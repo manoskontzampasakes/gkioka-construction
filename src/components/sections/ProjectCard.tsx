@@ -26,9 +26,6 @@ export function ProjectCard({
         className="object-cover transition-transform duration-700 ease-premium group-hover:scale-[1.06]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/25 to-transparent" />
-      <div className="absolute left-3 top-3 rounded-btn bg-brand px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
-        Demo
-      </div>
       <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/75">
           {project.categoryLabel}

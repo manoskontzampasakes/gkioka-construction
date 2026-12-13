@@ -1,6 +1,4 @@
-import { LayoutGrid, Lightbulb, Volume2, Sparkles } from "lucide-react";
 import { SplitServiceHero } from "@/components/sections/SplitServiceHero";
-import { FeatureIconRow } from "@/components/sections/FeatureIconRow";
 import { ServicePageContent } from "@/components/sections/ServicePageContent";
 import { getServiceBySlug } from "@/data/services";
 import { createMetadata } from "@/lib/seo";
@@ -28,14 +26,6 @@ export default function DrywallPage() {
         image={service.image}
         imageAlt={service.imageAlt}
         ctaHref="/epikoinonia?service=gypsosanides"
-      />
-      <FeatureIconRow
-        items={[
-          { title: "Διαχωρισμός χώρων", icon: LayoutGrid },
-          { title: "Ψευδοροφές", icon: Lightbulb },
-          { title: "Ειδικές κατασκευές", icon: Volume2 },
-          { title: "Αισθητική & λειτουργικότητα", icon: Sparkles },
-        ]}
       />
       <ServicePageContent service={service} />
     </>

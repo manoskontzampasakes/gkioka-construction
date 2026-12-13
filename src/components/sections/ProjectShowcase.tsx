@@ -22,7 +22,7 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
   };
 
   return (
-    <section className="bg-charcoal text-white py-12 sm:py-16 lg:py-24">
+    <section className="bg-charcoal/[0.82] text-white py-12 sm:py-16 lg:py-24">
       <div className="container-site">
         {/* Mobile / tablet grid */}
         <div className="lg:hidden">
@@ -33,10 +33,10 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
                   Έργα
                 </p>
                 <h2 className="mt-2 text-[1.55rem] font-semibold leading-[1.15] tracking-[-0.025em]">
-                  Ενδεικτικά έργα μας.
+                  Επιλεγμένα έργα.
                 </h2>
                 <p className="mt-3 max-w-md text-[14px] leading-relaxed text-white/65">
-                  Ενδεικτικές παρουσιάσεις (demo), όχι επαληθευμένο χαρτοφυλάκιο.
+                  Κατοικίες και επαγγελματικοί χώροι, κατά την κατασκευή και μετά την παράδοση.
                 </p>
               </div>
               <Link
@@ -65,11 +65,6 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
                       className="object-cover transition-transform duration-700 ease-premium group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent" />
-                    {project.isDemo && (
-                      <span className="absolute left-3 top-3 rounded-btn bg-white/95 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-charcoal">
-                        Demo
-                      </span>
-                    )}
                     <div className="absolute inset-x-0 bottom-0 p-4">
                       <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/75">
                         {project.categoryLabel}
@@ -92,11 +87,10 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
               Έργα
             </p>
             <h2 className="mt-3 text-[clamp(1.85rem,2.8vw,2.65rem)] font-semibold leading-[1.12] tracking-[-0.025em]">
-              Ενδεικτικά έργα μας.
+              Επιλεγμένα έργα.
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-white/65">
-              Ενδεικτικές παρουσιάσεις κατηγοριών εργασιών. Οι εικόνες είναι
-              demo και δεν αποτελούν επαληθευμένο χαρτοφυλάκιο.
+              Κατοικίες και επαγγελματικοί χώροι, κατά την κατασκευή και μετά την παράδοση.
             </p>
             <div className="mt-8 flex items-center gap-3">
               <button
@@ -127,11 +121,14 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
           <div className="min-w-0 lg:col-span-8">
             <div
               ref={scrollerRef}
+              data-g="stagger"
+              data-hscroll
               className="flex gap-5 overflow-x-auto pb-3 scrollbar-none xl:gap-6"
             >
               {laptopItems.map((project) => (
                 <Link
                   key={project.slug}
+                  data-item
                   href={`/erga/${project.slug}`}
                   className="group relative w-[220px] shrink-0 xl:w-[240px]"
                 >
@@ -149,11 +146,6 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
                       className="object-cover transition-transform duration-700 ease-premium group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-transparent to-transparent" />
-                    {project.isDemo && (
-                      <span className="absolute left-[16%] top-3 rounded-btn bg-white/95 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-charcoal">
-                        Demo
-                      </span>
-                    )}
                     <div className="absolute inset-x-0 bottom-0 px-[14%] pb-5">
                       <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/75">
                         {project.categoryLabel}
