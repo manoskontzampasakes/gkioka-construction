@@ -5,7 +5,7 @@ import { landings } from "@/data/landing";
 /** The most common needs, each with its own page. Text only, so no photo repeats. */
 export function RenovationLinks() {
   return (
-    <section className="bg-[#f4f3f0]/[0.96] py-12 sm:py-16 lg:py-20" aria-labelledby="renovations-title">
+    <section className="depth depth-c bg-[#f4f3f0]/[0.96] py-12 sm:py-16 lg:py-20" aria-labelledby="renovations-title">
       <div className="container-site grid gap-7 lg:grid-cols-12 lg:gap-16">
         <div data-g="heading" className="lg:col-span-4">
           <h2 id="renovations-title" className="text-[1.55rem] font-semibold leading-[1.12] tracking-[-0.025em] text-charcoal sm:text-[clamp(1.85rem,2.8vw,2.65rem)]">
@@ -15,7 +15,7 @@ export function RenovationLinks() {
             Δείτε τι περιλαμβάνει κάθε ανακαίνιση, με ποια σειρά γίνονται οι εργασίες και από τι εξαρτάται το κόστος.
           </p>
         </div>
-        <ul data-g="stagger" className="divide-y divide-charcoal/15 border-y border-charcoal/15 lg:col-span-8">
+        <ul data-g="stagger" data-move="side" className="divide-y divide-charcoal/15 border-y border-charcoal/15 lg:col-span-8">
           {landings.map((l) => (
             <li key={l.slug} data-item>
               <Link href={`/${l.slug}`} className="group flex items-center gap-4 py-4 sm:py-5">

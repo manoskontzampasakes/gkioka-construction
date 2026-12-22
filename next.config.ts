@@ -16,6 +16,7 @@ const nextConfig = {
         destination: "https://www.gjokaconstruction.gr/:path",
         permanent: true,
       },
+      { source: "/erga/mpania-mikrotsimento", destination: "/erga/mpania-xtistes-kataskeves", permanent: true },
     ];
   },
   images: {

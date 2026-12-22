@@ -67,7 +67,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           ]),
         ]}
       />
-      <section className="bg-white/[0.94] pt-[76px]">
+      <section className="depth depth-a bg-white/[0.94] pt-[76px]">
         <div className="container-site py-10 lg:py-14">
           <Breadcrumbs
             items={[
@@ -158,7 +158,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="bg-[#f4f3f0]/[0.95] section-pad">
+      <section className="depth depth-b bg-[#f4f3f0]/[0.95] section-pad">
         <div className="container-site">
           <div data-g="heading"><SectionHeading title="Σχετικά έργα" className="mb-0" /></div>
           <RelatedProjects projects={related} />

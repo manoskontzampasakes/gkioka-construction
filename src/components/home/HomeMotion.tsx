@@ -2,27 +2,25 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { startPhoneMotion } from "./motion-phone";
 
 /**
- * Scroll choreography, split by screen so phones never download the animation library:
- * large screens load GSAP on demand (motion-desktop.ts), phones use native animations (motion-phone.ts).
- * The hero entrance and the progress line are plain CSS (globals.css).
+ * Scroll choreography. Everything appears little by little as the page moves: the browser itself ties each
+ * movement to the scroll position (scroll-motion.css), so there is no animation library to download.
+ * Browsers without that feature get one-time reveals instead (motion-fallback.ts).
  *
- * Markup hooks: data-g="heading" | "clip" | "stagger" ([data-item]) | "panel" | "vsteps" ([data-step]) | "letters" ([data-letter])
- * Large screens only: data-speed, data-g="backdrop" | "bgzoom" | "hero" ([data-hero-content])
+ * Markup hooks: data-g="heading" | "clip" | "stagger" ([data-item], optional data-move="tilt" | "side") | "row" ([data-item])
+ * | "panel" | "vsteps" ([data-step], [data-line]) | "letters" ([data-letter]) | "backdrop" | "bgzoom" | "hero", and data-speed.
  */
 export function HomeMotion() {
   const pathname = usePathname();
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!window.matchMedia("(min-width: 1024px)").matches) return startPhoneMotion();
-
+    if (CSS.supports("animation-timeline: view()")) return;
     let stop: (() => void) | undefined;
     let left = false;
-    import("./motion-desktop").then((m) => {
-      if (!left) stop = m.start();
+    import("./motion-fallback").then((m) => {
+      if (!left) stop = m.startFallbackMotion();
     });
     return () => {
       left = true;

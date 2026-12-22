@@ -22,7 +22,7 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
   };
 
   return (
-    <section className="overflow-hidden bg-charcoal/[0.84] py-12 text-white sm:py-16 lg:py-24" aria-labelledby="showcase-title">
+    <section className="overflow-clip bg-charcoal/[0.84] py-12 text-white sm:py-16 lg:py-24" aria-labelledby="showcase-title">
       <div className="container-site lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 xl:gap-14">
         <div data-g="heading" className="lg:col-span-4">
           <span className="kicker flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/70">
@@ -52,7 +52,7 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
 
         <ul
           ref={scrollerRef}
-          data-g="stagger"
+          data-g="row"
           className="-mx-4 mt-7 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-1 scrollbar-none sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:col-span-8 lg:mx-0 lg:mt-0 lg:min-w-0 lg:scroll-px-0 lg:gap-5 lg:px-0"
         >
           {projects.map((project) => (

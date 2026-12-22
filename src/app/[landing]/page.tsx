@@ -56,7 +56,7 @@ export default async function LandingPage({ params }: Props) {
         ctaHref="#prosfora"
       />
 
-      <section className="bg-white/[0.94] py-14 sm:py-20 lg:py-24">
+      <section className="depth depth-b bg-white/[0.94] py-14 sm:py-20 lg:py-24">
         <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <div className="rounded-card bg-brand-soft/60 px-5 py-5 sm:px-7 sm:py-6">
@@ -91,7 +91,7 @@ export default async function LandingPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="bg-[#f4f3f0]/[0.95] py-14 sm:py-20">
+      <section className="depth depth-c bg-[#f4f3f0]/[0.95] py-14 sm:py-20">
         <div className="container-site grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
             <div data-g="heading">
@@ -122,7 +122,7 @@ export default async function LandingPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="bg-white/[0.94] py-14 sm:py-20">
+      <section className="depth depth-a bg-white/[0.94] py-14 sm:py-20">
         <div className="container-site">
           <h2 className={h2}>Σχετικά έργα</h2>
           <RelatedProjects projects={projects} />
@@ -131,7 +131,7 @@ export default async function LandingPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="bg-[#f4f3f0]/[0.95] py-14 sm:py-20">
+      <section className="depth depth-b bg-[#f4f3f0]/[0.95] py-14 sm:py-20">
         <div className="container-site grid gap-8 lg:grid-cols-12 lg:gap-16">
           <div data-g="heading" className="lg:col-span-4">
             <h2 className={h2}>Συχνές ερωτήσεις</h2>

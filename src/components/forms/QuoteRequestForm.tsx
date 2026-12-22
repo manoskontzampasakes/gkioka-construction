@@ -16,12 +16,14 @@ type FormState = "idle" | "loading" | "success" | "error";
 export function QuoteRequestForm({
   options,
   defaultService,
+  defaultDescription,
   className,
   compact = false,
 }: {
   /** Passed in, so the full service texts stay out of the browser bundle. */
   options: ServiceOption[];
   defaultService?: string;
+  defaultDescription?: string;
   className?: string;
   compact?: boolean;
 }) {
@@ -196,6 +198,7 @@ export function QuoteRequestForm({
             id="description"
             name="description"
             required
+            defaultValue={defaultDescription}
             placeholder="Περιγράψτε συνοπτικά την ανακαίνιση ή τις εργασίες που σας ενδιαφέρουν..."
             aria-invalid={!!fieldErrors.description}
           />

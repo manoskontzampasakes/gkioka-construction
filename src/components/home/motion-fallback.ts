@@ -1,4 +1,4 @@
-/** Scroll reveals for phones and tablets: one IntersectionObserver and native animations, no library. */
+/** One-time reveals for browsers without scroll-driven animations: one IntersectionObserver, no library. */
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 type Step = { el: HTMLElement; from: Keyframe; delay: number; duration: number };
@@ -37,11 +37,11 @@ function stepsFor(root: HTMLElement): Step[] {
   }
 }
 
-export function startPhoneMotion() {
+export function startFallbackMotion() {
   // Lists reveal item by item, everything else as one block.
   const targets = Array.from(
     document.querySelectorAll<HTMLElement>(
-      "[data-g='heading'], [data-g='clip'], [data-g='panel'], [data-g='letters'], [data-g='stagger'] [data-item], [data-g='vsteps'] [data-step]",
+      "[data-g='heading'], [data-g='clip'], [data-g='panel'], [data-g='letters'], [data-g='stagger'] [data-item], [data-g='row'] [data-item], [data-g='vsteps'] [data-step]",
     ),
   );
   const running: Animation[] = [];

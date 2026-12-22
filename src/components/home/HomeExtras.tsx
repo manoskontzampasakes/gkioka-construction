@@ -33,7 +33,7 @@ export function HomeSectors() {
   ];
 
   return (
-    <section className="bg-[#f4f3f0]/[0.96] py-12 sm:py-16 lg:py-24" aria-labelledby="sectors-title">
+    <section className="depth depth-a bg-[#f4f3f0]/[0.96] py-12 sm:py-16 lg:py-24" aria-labelledby="sectors-title">
       <div className="container-site">
         <div data-g="heading" className="grid gap-4 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -47,7 +47,7 @@ export function HomeSectors() {
           </p>
         </div>
 
-        <div data-g="stagger" className="mt-8 grid gap-4 sm:mt-10 md:grid-cols-3 lg:gap-6">
+        <div data-g="stagger" data-move="tilt" className="mt-8 grid gap-4 sm:mt-10 md:grid-cols-3 lg:gap-6">
           {sectors.map((s, i) => (
             <Link
               key={s.title}

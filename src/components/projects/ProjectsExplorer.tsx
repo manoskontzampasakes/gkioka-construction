@@ -54,7 +54,7 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
   const current = open ? projects.find((p) => p.slug === open.slug) : undefined;
 
   return (
-    <section className="bg-[#f4f3f0]/[0.95] pb-16 sm:pb-24" aria-label="Έργα">
+    <section className="depth depth-c bg-[#f4f3f0]/[0.95] pb-16 sm:pb-24" aria-label="Έργα">
       {/* Filter bar: sticks under the navbar, scrolls sideways on phones */}
       <div className="sticky top-[4.25rem] z-20 border-b border-charcoal/10 bg-[#f4f3f0]/[0.97] lg:bg-[#f4f3f0]/90 lg:backdrop-blur-md sm:top-20">
         <div className="container-site">

@@ -86,7 +86,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="flex items-center bg-white/[0.96] px-4 py-12 sm:px-8 lg:px-12 lg:py-16">
+        <div id="aitima" className="depth depth-b flex scroll-mt-16 items-center bg-white/[0.96] px-4 py-12 sm:px-8 lg:px-12 lg:py-16">
           <div className="mx-auto w-full max-w-lg">
             <h2 className="text-2xl font-semibold tracking-[-0.02em] text-charcoal">
               Ζήτηση Προσφοράς

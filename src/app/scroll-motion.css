@@ -1,0 +1,300 @@
+/*
+ * Scroll-driven motion: each movement follows the scroll position, forwards and backwards.
+ * Only transform, opacity and clip-path move, so the browser can run it off the main thread.
+ * fill "backwards": hidden before its turn, and free of any animation once it is in place (hover keeps working).
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-g="heading"] :is(h2, p, ol, a),
+    [data-g="stagger"] [data-item],
+    [data-g="vsteps"] [data-step],
+    [data-g="panel"],
+    [data-reveal] {
+      animation: sm-rise ease-out backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    [data-g="heading"] :is(li p, p a, li a) {
+      animation: none;
+    }
+    [data-g="heading"] h2 {
+      animation-name: sm-title;
+      animation-range: entry 10% cover 34%;
+    }
+    .kicker > span {
+      transform-origin: left;
+      animation: sm-line linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 36%;
+    }
+
+    /* Lists: neighbours in the same row follow one another. */
+    @media (min-width: 640px) {
+      [data-g="stagger"] > [data-item]:nth-child(3n + 2) {
+        animation-range: entry 0% cover 36%;
+      }
+      [data-g="stagger"] > [data-item]:nth-child(3n) {
+        animation-range: entry 0% cover 42%;
+      }
+    }
+    [data-move="tilt"] > [data-item] {
+      animation-name: sm-tilt;
+    }
+    [data-move="side"] > [data-item] {
+      animation-name: sm-side;
+      animation-range: entry 0% cover 30%;
+    }
+
+    /* Swipe row: the cards follow the row itself, because the row is their own scroll area. */
+    [data-g="row"] {
+      view-timeline: --row block;
+    }
+    [data-g="row"] > [data-item] {
+      animation: sm-deal ease-out backwards;
+      animation-timeline: --row;
+      animation-range: entry 0% cover 34%;
+    }
+    [data-g="row"] > [data-item]:nth-child(2) {
+      animation-range: entry 0% cover 41%;
+    }
+    [data-g="row"] > [data-item]:nth-child(n + 3) {
+      animation-range: entry 0% cover 48%;
+    }
+
+    /* Photos open like a curtain while the picture settles. */
+    [data-g="clip"] {
+      view-timeline: --clip block;
+      animation: sm-wipe-up ease-out backwards;
+      animation-timeline: --clip;
+      animation-range: entry 5% cover 42%;
+    }
+    [data-g="clip"][data-from="left"] {
+      animation-name: sm-wipe-left;
+    }
+    [data-g="clip"][data-from="right"] {
+      animation-name: sm-wipe-right;
+    }
+    [data-g="clip"] img {
+      animation: sm-settle linear backwards;
+      animation-timeline: --clip;
+      animation-range: entry 0% cover 60%;
+    }
+
+    [data-g="letters"] {
+      view-timeline: --letters block;
+    }
+    [data-g="letters"] [data-letter] {
+      animation: sm-word ease-out backwards;
+      animation-timeline: --letters;
+      animation-range: entry 0% cover 26%;
+    }
+    [data-g="letters"] > :nth-child(n + 3) [data-letter] {
+      animation-range: entry 0% cover 32%;
+    }
+
+    [data-g="vsteps"] {
+      view-timeline: --steps block;
+    }
+    [data-g="vsteps"] [data-step] {
+      animation-name: sm-step;
+    }
+    [data-g="vsteps"] [data-line] {
+      animation: sm-line-down linear backwards;
+      animation-timeline: --steps;
+      animation-range: entry 20% exit 0%;
+    }
+
+    /* 3D drawings behind the white sections turn slightly as they pass. */
+    .depth {
+      view-timeline: --depth block;
+    }
+    .depth::before {
+      animation: sm-depth linear both;
+      animation-timeline: --depth;
+    }
+
+    /* The old one-time reveal is replaced by the scroll itself. */
+    .js [data-reveal] {
+      opacity: 1;
+      transform: none;
+      clip-path: none;
+      transition: none;
+    }
+
+    @media (min-width: 1024px) {
+      [data-g="hero"] {
+        view-timeline: --hero block;
+      }
+      [data-g="hero"] [data-hero-content] {
+        animation: sm-hero linear both;
+        animation-timeline: --hero;
+        animation-range: exit 0% exit 100%;
+      }
+      [data-g="backdrop"] {
+        transform-origin: 50% 60%;
+        animation: sm-backdrop linear both;
+        animation-timeline: scroll(root);
+      }
+      [data-speed] {
+        animation: sm-drift linear both;
+        animation-timeline: view();
+      }
+      [data-speed^="-"] {
+        animation-direction: reverse;
+      }
+    }
+  }
+}
+
+@keyframes sm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(56px);
+  }
+}
+@keyframes sm-title {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 -20% 0);
+  }
+}
+@keyframes sm-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes sm-line-down {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes sm-tilt {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(90px) rotateX(-16deg) scale(0.94);
+  }
+}
+@keyframes sm-side {
+  from {
+    opacity: 0;
+    transform: translateX(-56px);
+  }
+}
+@keyframes sm-step {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+@keyframes sm-deal {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateX(120px) rotateY(-18deg);
+  }
+}
+@keyframes sm-wipe-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes sm-wipe-left {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes sm-wipe-right {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes sm-settle {
+  from {
+    transform: scale(1.18);
+  }
+}
+@keyframes sm-word {
+  from {
+    opacity: 0;
+    transform: translateY(90%);
+  }
+}
+@keyframes sm-hero {
+  to {
+    transform: translateY(-8%);
+  }
+}
+@keyframes sm-backdrop {
+  to {
+    transform: scale(1.1);
+  }
+}
+@keyframes sm-drift {
+  from {
+    transform: translateY(5%);
+  }
+  to {
+    transform: translateY(-5%);
+  }
+}
+@keyframes sm-depth {
+  from {
+    transform: perspective(1200px) translateY(90px) rotateY(-26deg) rotateX(10deg);
+  }
+  to {
+    transform: perspective(1200px) translateY(-90px) rotateY(18deg) rotateX(-8deg);
+  }
+}
+
+/* Light 3D construction drawings behind the plain white sections. Three small SVG files, no script. */
+.depth {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.depth::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 24px;
+  right: -4%;
+  width: min(48vw, 620px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: url("/depth/frame.svg") center / contain no-repeat;
+  opacity: 0.62;
+}
+.depth-b::before {
+  background-image: url("/depth/room.svg");
+}
+.depth-c::before {
+  top: auto;
+  right: auto;
+  bottom: 0;
+  left: -8%;
+  opacity: 0.5;
+  background-image: url("/depth/stairs.svg");
+}
+@media (max-width: 1023px) {
+  .depth::before {
+    width: 88vw;
+    right: -34vw;
+    opacity: 0.5;
+  }
+  .depth-c::before {
+    right: auto;
+    left: -34vw;
+  }
+}

@@ -9,6 +9,7 @@ import { areaServed, businessId, websiteId } from "@/lib/schema";
 import { RevealRoot } from "@/components/shared/RevealRoot";
 import { HomeBackdrop } from "@/components/home/HomeBackdrop";
 import "./globals.css";
+import "./scroll-motion.css";
 
 const commissioner = Commissioner({
   variable: "--font-display",

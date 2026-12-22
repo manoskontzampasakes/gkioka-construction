@@ -10,7 +10,7 @@ import { HomeMotion } from "@/components/home/HomeMotion";
 export const metadata = createMetadata({
   title: "Έργα Ανακαίνισης: Κατοικίες & Γραφεία",
   description:
-    "Δείτε φωτογραφίες από έργα της Gjoka Construction: ανακαινίσεις κατοικιών, μπάνια με μικροτσιμέντο, γραφεία, ψευδοροφές και μαρμάρινες επενδύσεις.",
+    "Δείτε φωτογραφίες από έργα της Gjoka Construction: ανακαινίσεις κατοικιών, μπάνια με χτιστές κατασκευές, γραφεία, ψευδοροφές και μαρμάρινες επενδύσεις.",
   path: "/erga",
 });
 

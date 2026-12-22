@@ -17,7 +17,7 @@ export function CTASection({
   overBackdrop?: boolean;
 }) {
   return (
-    <section className={`relative isolate overflow-hidden ${overBackdrop ? "bg-charcoal/60" : "bg-charcoal"}`}>
+    <section className={`relative isolate overflow-clip ${overBackdrop ? "bg-charcoal/60" : "bg-charcoal"}`}>
       {overBackdrop ? null : (
         <Image
         data-g="bgzoom"

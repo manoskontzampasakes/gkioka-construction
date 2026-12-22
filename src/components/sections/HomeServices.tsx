@@ -29,7 +29,7 @@ const iconBySlug: Record<string, LucideIcon> = {
 /** All services as direct links: compact rows on phones, a 3×3 grid on larger screens. */
 export function HomeServices({ services }: { services: Service[] }) {
   return (
-    <section className="bg-white/[0.95] py-12 sm:py-16 lg:py-24" aria-labelledby="services-title">
+    <section className="depth depth-b bg-white/[0.95] py-12 sm:py-16 lg:py-24" aria-labelledby="services-title">
       <div className="container-site">
         <div data-g="heading" className="grid gap-3 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="lg:col-span-7">

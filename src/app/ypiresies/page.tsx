@@ -36,7 +36,7 @@ export default function ServicesPage() {
       />
       <HomeMotion />
 
-      <section className="bg-[#f4f3f0]/[0.95] py-14 sm:py-20" aria-label="Όλες οι υπηρεσίες">
+      <section className="depth depth-c bg-[#f4f3f0]/[0.95] py-14 sm:py-20" aria-label="Όλες οι υπηρεσίες">
         <div className="container-site">
           <ul data-g="stagger" className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {services.map((s, i) => (
