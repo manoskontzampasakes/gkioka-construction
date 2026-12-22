@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { company, navLinks } from "@/data/company";
 import { homeServices } from "@/data/services";
-import { landingNav } from "@/data/landing";
 import { MadeBy } from "./MadeBy";
 import { Logo } from "@/components/shared/Logo";
 import { formatPhoneHref } from "@/lib/utils";
@@ -12,7 +11,7 @@ export function Footer() {
     <footer className="bg-ink text-white">
       <div className="mx-auto max-w-site px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          <div className="col-span-2 lg:col-span-3">
+          <div className="col-span-2 lg:col-span-4">
             <Logo light />
             <p className="mt-3 max-w-sm text-[13px] leading-relaxed text-white/70 sm:mt-4 sm:text-sm">
               {company.tagline}. Ανακαινίσεις κατοικιών και επαγγελματικών χώρων
@@ -38,7 +37,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3">
             <h3 className="text-[12px] font-bold uppercase tracking-[0.16em] text-brand-light">
               Υπηρεσίες
             </h3>
@@ -64,20 +63,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
-            <h3 className="text-[12px] font-bold uppercase tracking-[0.16em] text-brand-light">Ανακαινίσεις</h3>
-            <ul className="mt-3 space-y-1.5 sm:mt-3.5 sm:space-y-2">
-              {landingNav.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="text-[13px] text-white/80 transition hover:text-white sm:text-sm">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3">
+          <div className="col-span-2 lg:col-span-3">
             <h3 className="text-[12px] font-bold uppercase tracking-[0.16em] text-brand-light">
               Επικοινωνία
             </h3>

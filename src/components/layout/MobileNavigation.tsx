@@ -13,10 +13,8 @@ export function MobileNavigation({
   open,
   onClose,
   services,
-  renovations,
 }: {
   services: NavItem[];
-  renovations: NavItem[];
   open: boolean;
   onClose: () => void;
 }) {
@@ -93,23 +91,6 @@ export function MobileNavigation({
               </li>
             ))}
           </ul>
-
-          <div className="mt-8">
-            <p className="px-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-light">Ανακαινίσεις</p>
-            <ul className="mt-3 space-y-1">
-              {renovations.map((r) => (
-                <li key={r.href}>
-                  <Link
-                    href={r.href}
-                    onClick={onClose}
-                    className="block rounded-btn px-3 py-2.5 text-sm text-white/85 transition hover:bg-white/5 hover:text-white"
-                  >
-                    {r.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
 
           <div className="mt-8">
             <p className="px-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-light">

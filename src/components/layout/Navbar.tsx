@@ -12,7 +12,7 @@ import { cn, formatPhoneHref } from "@/lib/utils";
 
 export type NavItem = { href: string; label: string };
 
-export function Navbar({ services, renovations }: { services: NavItem[]; renovations: NavItem[] }) {
+export function Navbar({ services }: { services: NavItem[] }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
@@ -91,9 +91,7 @@ export function Navbar({ services, renovations }: { services: NavItem[]; renovat
                           : "pointer-events-none -translate-y-1 opacity-0",
                       )}
                     >
-                      <div className="grid w-[540px] grid-cols-2 gap-x-2 rounded-card border border-white/10 bg-charcoal p-3 shadow-card">
-                        <div>
-                        <p className="px-3 pb-1 pt-2 text-[11px] font-semibold text-white/60">Εργασίες</p>
+                      <div className="w-[300px] rounded-card border border-white/10 bg-charcoal p-2 shadow-card">
                         {services.map((service) => (
                           <Link
                             key={service.href}
@@ -109,19 +107,6 @@ export function Navbar({ services, renovations }: { services: NavItem[]; renovat
                         >
                           Όλες οι υπηρεσίες
                         </Link>
-                        </div>
-                        <div>
-                          <p className="px-3 pb-1 pt-2 text-[11px] font-semibold text-white/60">Ανακαινίσεις</p>
-                          {renovations.map((r) => (
-                            <Link
-                              key={r.href}
-                              href={r.href}
-                              className="block rounded-btn px-3 py-2.5 text-sm text-white/90 transition-colors hover:bg-white/5 hover:text-white"
-                            >
-                              {r.label}
-                            </Link>
-                          ))}
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -173,7 +158,7 @@ export function Navbar({ services, renovations }: { services: NavItem[]; renovat
           </div>
         </div>
       </header>
-      <MobileNavigation services={services} renovations={renovations} open={mobileOpen} onClose={closeMobile} />
+      <MobileNavigation services={services} open={mobileOpen} onClose={closeMobile} />
     </>
   );
 }

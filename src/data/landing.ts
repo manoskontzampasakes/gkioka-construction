@@ -383,7 +383,6 @@ export const landings: Landing[] = [
   },
 ];
 
-export const landingNav = landings.map((l) => ({ href: `/${l.slug}`, label: l.label }));
 
 export function getLanding(slug: string) {
   return landings.find((l) => l.slug === slug);

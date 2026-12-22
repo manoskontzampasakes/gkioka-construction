@@ -4,7 +4,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { company } from "@/data/company";
 import { homeServices, services } from "@/data/services";
-import { landingNav, landings } from "@/data/landing";
+import { landings } from "@/data/landing";
 import { areaServed, businessId, websiteId } from "@/lib/schema";
 import { RevealRoot } from "@/components/shared/RevealRoot";
 import { HomeBackdrop } from "@/components/home/HomeBackdrop";
@@ -121,7 +121,7 @@ export default function RootLayout({
           Μετάβαση στο περιεχόμενο
         </a>
         <HomeBackdrop />
-        <Navbar services={homeServices.slice(0, 8).map((s) => ({ href: s.href, label: s.shortTitle }))} renovations={landingNav} />
+        <Navbar services={homeServices.slice(0, 8).map((s) => ({ href: s.href, label: s.shortTitle }))} />
         <main id="main" className="min-h-screen">{children}</main>
         <Footer />
         <RevealRoot />
