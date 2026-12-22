@@ -9,7 +9,6 @@ import { company } from "@/data/company";
 import { services } from "@/data/services";
 import { getProjectBySlug, type Project } from "@/data/projects";
 import { createMetadata } from "@/lib/seo";
-import { RenovationLinks } from "@/components/sections/RenovationLinks";
 import { HomeRoom } from "@/components/home/HomeRoom";
 import { roomWorks } from "@/data/room";
 import { photo } from "@/data/photos";
@@ -83,7 +82,6 @@ export default function HomePage() {
     <>
       <HomeMotion />
       <HomeHero />
-      <RenovationLinks />
       <HomeServices services={interactiveServices} />
       <HomeRoom works={room} />
       <HomeSectors />

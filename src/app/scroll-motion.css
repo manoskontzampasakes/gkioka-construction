@@ -61,6 +61,12 @@
       animation-range: entry 0% cover 48%;
     }
 
+    /* Service cards swing in from the side as the row moves, and lie flat in the middle. */
+    .service-card {
+      animation: sm-fan linear both;
+      animation-timeline: view(inline);
+    }
+
     /* Photos open like a curtain while the picture settles. */
     [data-g="clip"] {
       view-timeline: --clip block;
@@ -196,6 +202,21 @@
     transform: perspective(900px) translateX(120px) rotateY(-18deg);
   }
 }
+@keyframes sm-fan {
+  0% {
+    opacity: 0.25;
+    transform: perspective(900px) rotateY(-38deg) scale(0.88);
+  }
+  24%,
+  76% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0.25;
+    transform: perspective(900px) rotateY(38deg) scale(0.88);
+  }
+}
 @keyframes sm-wipe-up {
   from {
     clip-path: inset(100% 0 0 0);
@@ -296,5 +317,12 @@
   .depth-c::before {
     right: auto;
     left: -34vw;
+  }
+}
+
+/* Snapping helps a finger, and would fight the mouse. */
+@media (pointer: coarse) {
+  .service-row {
+    scroll-snap-type: x mandatory;
   }
 }

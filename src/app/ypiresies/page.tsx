@@ -4,7 +4,6 @@ import { ArrowRight, Check } from "lucide-react";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { HomeMotion } from "@/components/home/HomeMotion";
-import { RenovationLinks } from "@/components/sections/RenovationLinks";
 import { services } from "@/data/services";
 import { createMetadata } from "@/lib/seo";
 
@@ -68,7 +67,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <RenovationLinks />
 
       {detailed.map((s, i) => (
         <section
