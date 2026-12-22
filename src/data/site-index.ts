@@ -15,6 +15,7 @@ export const siteIndex = [
       { path: "/erga", label: "Έργα" },
       { path: "/etaireia", label: "Η Εταιρεία" },
       { path: "/epikoinonia", label: "Επικοινωνία και αίτημα προσφοράς" },
+      { path: "/politiki-aporritou", label: "Πολιτική Απορρήτου" },
     ],
   },
   { title: "Ανακαινίσεις", pages: landings.map((l) => ({ path: `/${l.slug}`, label: l.label })) },

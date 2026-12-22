@@ -56,7 +56,7 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
   return (
     <section className="bg-[#f4f3f0]/[0.95] pb-16 sm:pb-24" aria-label="Έργα">
       {/* Filter bar: sticks under the navbar, scrolls sideways on phones */}
-      <div className="sticky top-[4.25rem] z-20 border-b border-charcoal/10 bg-[#f4f3f0]/90 backdrop-blur-md sm:top-20">
+      <div className="sticky top-[4.25rem] z-20 border-b border-charcoal/10 bg-[#f4f3f0]/[0.97] lg:bg-[#f4f3f0]/90 lg:backdrop-blur-md sm:top-20">
         <div className="container-site">
           <div className="-mx-4 flex gap-2 overflow-x-auto px-4 py-3 scrollbar-none sm:mx-0 sm:px-0" role="group" aria-label="Κατηγορίες έργων">
             {filters.map((f) => (
@@ -134,6 +134,7 @@ function ProjectCard({
           src={p.coverImage}
           alt={p.coverAlt}
           fill
+          quality={60}
           loading={first ? "eager" : "lazy"}
           fetchPriority={first ? "high" : "auto"}
           sizes={wide ? "(min-width: 1024px) 800px, (min-width: 640px) 100vw, 100vw" : "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"}

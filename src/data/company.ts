@@ -7,8 +7,10 @@ export const company = {
 
   phone: process.env.NEXT_PUBLIC_COMPANY_PHONE ?? "698 704 2691",
   email: process.env.NEXT_PUBLIC_COMPANY_EMAIL ?? "gjoka.construction1@gmail.com",
-  address:
-    process.env.NEXT_PUBLIC_COMPANY_ADDRESS ?? "Αθήνα, Ελλάδα",
+  /** Registered name and address as given by the owner; the privacy policy shows the same. */
+  registeredName: "ΓΚΙΟΚΑ Ε. CONSTRUCTION Ε.Ε.",
+  address: "Πέτρου Ράλλη 452, Νίκαια 184 51",
+  postal: { street: "Πέτρου Ράλλη 452", city: "Νίκαια", zip: "184 51", region: "Αττική" },
   hours: [
     { days: "Δευτέρα-Παρασκευή", time: "09:00-18:00" },
     { days: "Σάββατο", time: "Κατόπιν ραντεβού" },

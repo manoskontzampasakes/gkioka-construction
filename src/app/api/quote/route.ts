@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { sql } from "@/lib/db";
+import { hasLastingStorage, sql } from "@/lib/db";
+import { company } from "@/data/company";
 import { sendQuoteNotification } from "@/lib/email";
 import { checkQuoteRateLimit } from "@/lib/rate-limit";
 import {
@@ -102,7 +103,7 @@ export async function POST(request: Request) {
     const data = parsed.data;
 
     // Saving is best effort: the email to the company is what must not be lost.
-    const saved = await sql(
+    const stored = await sql(
       `INSERT INTO quotation_requests (
         id, reference, customer_name, email, phone, service_category,
         project_location, description, budget, attachments, privacy_consent,
@@ -132,6 +133,9 @@ export async function POST(request: Request) {
       },
     );
 
+    // Without a real database the row lives in memory and disappears, so it does not count as saved.
+    const saved = stored && hasLastingStorage;
+
     const fileBuffers = await Promise.all(
       files.map(async (f) => ({ filename: f.name, content: Buffer.from(await f.arrayBuffer()) })),
     );
@@ -154,23 +158,15 @@ export async function POST(request: Request) {
       throw new Error(`quote not saved and email ${emailResult.status}`);
     }
 
-    if (!saved) {
-      // nothing to update
-    } else if (emailResult.status === "SENT") {
+    if (saved) {
+      const emailError = emailResult.status === "FAILED" ? emailResult.error.slice(0, 500) : null;
+      // Bookkeeping only: the request is already safe, so a failure here must not show the visitor an error.
       await sql(
-        `UPDATE quotation_requests SET email_status = 'SENT', updated_at = now() WHERE id = $1`,
-        [id],
-      );
-    } else if (emailResult.status === "NOT_CONFIGURED") {
-      await sql(
-        `UPDATE quotation_requests SET email_status = 'NOT_CONFIGURED', updated_at = now() WHERE id = $1`,
-        [id],
-      );
-    } else {
-      await sql(
-        `UPDATE quotation_requests SET email_status = 'FAILED', email_error = $2, updated_at = now() WHERE id = $1`,
-        [id, emailResult.error.slice(0, 500)],
-      );
+        `UPDATE quotation_requests SET email_status = $2, email_error = $3, updated_at = now() WHERE id = $1`,
+        [id, emailResult.status, emailError],
+      ).catch((error: unknown) => {
+        console.error("quote_status_error", error instanceof Error ? error.message : "unknown");
+      });
     }
 
     return NextResponse.json({
@@ -183,7 +179,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        error: "Δεν ήταν δυνατή η καταχώρηση. Δοκιμάστε ξανά αργότερα.",
+        error: `Το αίτημα δεν στάλθηκε. Δοκιμάστε ξανά ή καλέστε μας στο ${company.phone}.`,
       },
       { status: 500 },
     );

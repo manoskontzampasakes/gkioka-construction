@@ -40,7 +40,7 @@ export function Navbar({ services, renovations }: { services: NavItem[]; renovat
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-400 ease-premium",
           solid
-            ? "bg-charcoal/95 shadow-nav backdrop-blur-md"
+            ? "bg-charcoal/95 shadow-nav lg:backdrop-blur-md"
             : "bg-transparent",
         )}
       >

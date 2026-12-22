@@ -113,9 +113,20 @@ export function Footer() {
             © {new Date().getFullYear()} {company.name}. Με επιφύλαξη παντός
             δικαιώματος.
           </p>
-          <Link href="/chartis-istotopou" className="py-2 text-white/75 transition hover:text-white">
-            Χάρτης ιστότοπου
-          </Link>
+          <div className="flex flex-wrap gap-x-6">
+            <Link
+              href="/politiki-aporritou"
+              className="py-2 text-white/75 underline-offset-4 transition hover:text-white hover:underline"
+            >
+              Πολιτική Απορρήτου
+            </Link>
+            <Link
+              href="/chartis-istotopou"
+              className="py-2 text-white/75 underline-offset-4 transition hover:text-white hover:underline"
+            >
+              Χάρτης ιστότοπου
+            </Link>
+          </div>
           <MadeBy />
         </div>
       </div>

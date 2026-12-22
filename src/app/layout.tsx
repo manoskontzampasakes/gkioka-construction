@@ -14,6 +14,8 @@ const commissioner = Commissioner({
   variable: "--font-display",
   subsets: ["latin", "greek"],
   display: "swap",
+  // Only a few headings use it, so it must not compete with the main font and the first photo.
+  preload: false,
 });
 
 const manrope = Manrope({
@@ -54,6 +56,7 @@ export default function RootLayout({
     "@id": businessId,
     name: company.name,
     alternateName: "ΓΚΙΟΚΑ Ε. Construction",
+    legalName: company.registeredName,
     description: company.aboutShort,
     slogan: company.tagline,
     url: company.siteUrl,
@@ -63,8 +66,10 @@ export default function RootLayout({
     email: company.email,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Αθήνα",
-      addressRegion: "Αττική",
+      streetAddress: company.postal.street,
+      addressLocality: company.postal.city,
+      postalCode: company.postal.zip,
+      addressRegion: company.postal.region,
       addressCountry: "GR",
     },
     areaServed,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -240,8 +241,16 @@ export function QuoteRequestForm({
           className="mt-1 h-4 w-4 rounded border-charcoal/30 text-brand focus:ring-brand"
         />
         <span>
-          Συμφωνώ με την επεξεργασία των προσωπικών μου δεδομένων για την
-          εξυπηρέτηση του αιτήματος προσφοράς. *
+          Διάβασα την{" "}
+          <Link
+            href="/politiki-aporritou"
+            target="_blank"
+            className="font-medium text-brand underline underline-offset-2"
+          >
+            Πολιτική Απορρήτου
+          </Link>{" "}
+          και γνωρίζω ότι τα στοιχεία μου θα χρησιμοποιηθούν για την εξυπηρέτηση
+          του αιτήματος προσφοράς. *
         </span>
       </label>
       {fieldErrors.privacyConsent ? (

@@ -3,6 +3,8 @@ import { PGlite } from "@electric-sql/pglite";
 import pg from "pg";
 
 const databaseUrl = process.env.DATABASE_URL?.trim() ?? "";
+/** False when requests only reach the temporary in-memory database. */
+export const hasLastingStorage = databaseUrl !== "";
 let pool: pg.Pool | undefined;
 let local: Promise<PGlite> | undefined;
 
