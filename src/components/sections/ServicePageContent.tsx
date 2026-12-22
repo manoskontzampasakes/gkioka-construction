@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
+import { RelatedProjects } from "@/components/sections/RelatedProjects";
 import { FAQAccordion } from "@/components/shared/FAQAccordion";
 import { QuoteRequestForm } from "@/components/forms/QuoteRequestForm";
 import { CTASection } from "@/components/sections/CTASection";
@@ -18,6 +19,19 @@ function Kicker({ children, light = false }: { children: string; light?: boolean
       {children}
     </p>
   );
+}
+
+/** Gallery cell: a wide first photo, then a tidy row whatever the photo count (2 columns on phones, 6 on desktop). */
+function galleryCell(count: number, i: number) {
+  const full = { wrap: "col-span-2 lg:col-span-6", box: "aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]", sizes: "(min-width: 1280px) 1240px, 100vw" };
+  const half = "(min-width: 1024px) 600px, 100vw";
+  if (count === 1) return full;
+  if (count === 2) return { wrap: "col-span-2 sm:col-span-1 lg:col-span-3", box: "aspect-[4/3]", sizes: half };
+  if (count === 3) return { wrap: i === 0 ? "col-span-2" : "col-span-1 lg:col-span-2", box: i === 0 ? "aspect-[4/3] lg:aspect-[3/4]" : "aspect-[3/4]", sizes: "(min-width: 1024px) 400px, 100vw" };
+  if (count === 4) return { wrap: i === 0 || i === 3 ? "col-span-2 lg:col-span-3" : "col-span-1 lg:col-span-3", box: i === 0 || i === 3 ? "aspect-[4/3]" : "aspect-[3/4] lg:aspect-[4/3]", sizes: half };
+  return i < 2
+    ? { wrap: "col-span-1 lg:col-span-3", box: "aspect-[3/4] lg:aspect-[4/3]", sizes: half }
+    : { wrap: i === count - 1 && count % 2 ? "col-span-2" : "col-span-1 lg:col-span-2", box: i === count - 1 && count % 2 ? "aspect-[4/3]" : "aspect-square lg:aspect-[4/3]", sizes: "(min-width: 1024px) 400px, 100vw" };
 }
 
 /**
@@ -39,7 +53,6 @@ export function ServicePageContent({
 }) {
   const projects = (service.projectSlugs ?? []).map(getProjectBySlug).filter((p): p is Project => Boolean(p));
   const gallery = service.gallery ?? [];
-  const bigFirst = gallery.length > 3;
 
   return (
     <>
@@ -76,11 +89,10 @@ export function ServicePageContent({
             </div>
 
             {service.highlights?.length ? (
-              <ul data-g="stagger" className="mt-10 grid gap-4 sm:grid-cols-2">
-                {service.highlights.map((h, i) => (
-                  <li key={h.title} data-item className="rounded-card border border-charcoal/10 bg-[#f7f6f3] p-5 sm:p-6">
-                    <span className="text-sm font-semibold text-brand">0{i + 1}</span>
-                    <h3 className="mt-2 text-[1.05rem] font-semibold text-charcoal">{h.title}</h3>
+              <ul data-g="stagger" className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4">
+                {service.highlights.map((h) => (
+                  <li key={h.title} data-item className="rounded-card border border-charcoal/10 bg-[#f7f6f3] p-4 sm:p-6">
+                    <h3 className="text-[1.05rem] font-semibold text-charcoal">{h.title}</h3>
                     <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{h.text}</p>
                   </li>
                 ))}
@@ -165,26 +177,21 @@ export function ServicePageContent({
                 Όλα τα έργα <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <div className={`mt-10 grid gap-4 sm:gap-5 ${gallery.length > 2 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2"}`}>
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-6">
               {gallery.map((img, i) => {
-                const big = bigFirst && i === 0;
+                const cell = galleryCell(gallery.length, i);
                 return (
-                  <figure
-                    key={img.src}
-                    data-g="clip"
-                    data-from={i % 2 ? "right" : "left"}
-                    className={`group relative overflow-hidden rounded-card bg-white/5 ${big ? "aspect-[4/3] sm:col-span-2 lg:row-span-2 lg:aspect-auto" : "aspect-[4/3]"}`}
-                  >
-                    <Image
-                      src={img.src}
-                      alt={img.alt}
-                      fill
-                      sizes={big ? "(min-width: 1024px) 800px, 100vw" : "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"}
-                      className="object-cover transition duration-[1.2s] ease-out group-hover:scale-[1.05]"
-                    />
-                    <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-4 pt-10 text-[13px] text-white/85 transition duration-500 lg:opacity-0 lg:group-hover:opacity-100">
-                      {img.alt}
-                    </figcaption>
+                  <figure key={img.src} data-g="clip" data-from={i % 2 ? "right" : "left"} className={cell.wrap}>
+                    <div className={`group relative overflow-hidden rounded-card bg-white/5 ${cell.box}`}>
+                      <Image
+                        src={img.src}
+                        alt={img.alt}
+                        fill
+                        sizes={cell.sizes}
+                        className="object-cover transition duration-[1.2s] ease-out group-hover:scale-[1.05]"
+                      />
+                    </div>
+                    <figcaption className="mt-2.5 text-[13px] leading-relaxed text-white/70">{img.alt}</figcaption>
                   </figure>
                 );
               })}
@@ -203,30 +210,7 @@ export function ServicePageContent({
                 Η εργασία σε πραγματικά έργα.
               </h2>
             </div>
-            <ul data-g="stagger" className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {projects.map((p) => (
-                <li key={p.slug} data-item>
-                  <Link href={`/erga/${p.slug}`} className="group block">
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-surface">
-                      <Image
-                        src={p.coverImage}
-                        alt={p.coverAlt}
-                        fill
-                        sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
-                        className="object-cover transition duration-700 group-hover:scale-[1.05]"
-                      />
-                    </div>
-                    <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
-                      {p.categoryLabel} · {p.year}
-                    </p>
-                    <p className="mt-1 flex items-start justify-between gap-3 font-semibold text-charcoal transition group-hover:text-brand">
-                      {p.title}
-                      <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 transition group-hover:translate-x-1" />
-                    </p>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <RelatedProjects projects={projects} />
           </div>
         </section>
       ) : null}

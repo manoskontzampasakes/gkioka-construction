@@ -17,7 +17,7 @@ export function CTASection({
   overBackdrop?: boolean;
 }) {
   return (
-    <section className={`relative isolate overflow-hidden ${overBackdrop ? "bg-charcoal/40" : "bg-charcoal"}`}>
+    <section className={`relative isolate overflow-hidden ${overBackdrop ? "bg-charcoal/60" : "bg-charcoal"}`}>
       {overBackdrop ? null : (
         <Image
         data-g="bgzoom"
@@ -37,7 +37,7 @@ export function CTASection({
           <div className="max-w-2xl">
             <h2 data-g="letters" className="text-[1.5rem] font-semibold tracking-[-0.025em] text-white text-balance sm:text-[clamp(1.85rem,3vw,2.75rem)]">
               {title.split(" ").map((w, i) => (
-                <span key={i} className="mr-[0.25em] inline-block overflow-hidden pb-[0.1em] align-top">
+                <span key={i} className="mr-[0.25em] inline-block overflow-hidden pb-[0.2em] -mb-[0.08em] align-top">
                   <span data-letter className="inline-block">
                     {w}
                   </span>

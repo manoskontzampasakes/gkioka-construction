@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ProjectCard } from "@/components/sections/ProjectCard";
+import { RelatedProjects } from "@/components/sections/RelatedProjects";
 import { CTASection } from "@/components/sections/CTASection";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { SectionHeading } from "@/components/shared/SectionHeading";
@@ -40,7 +40,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
-  const related = getRelatedProjects(project.slug);
+  const related = getRelatedProjects(project.slug, 4);
   const gallery = project.gallery.length
     ? project.gallery
     : [{ src: project.coverImage, alt: project.coverAlt }];
@@ -56,7 +56,6 @@ export default async function ProjectDetailPage({ params }: Props) {
             name: project.title,
             description: project.description,
             about: getServiceBySlug(project.category)?.title ?? project.categoryLabel,
-            dateCreated: project.year,
             image: gallery.map((g) => `${company.siteUrl}${g.src}`),
             creator: { "@id": businessId },
             keywords: project.scope.join(", "),
@@ -80,7 +79,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8 space-y-4">
-              <div data-g="clip" data-from="left" className="relative aspect-[16/10] overflow-hidden rounded-btn">
+              <div data-g="clip" data-from="left" className="relative aspect-[4/3] overflow-hidden rounded-btn">
                 <Image
                   src={gallery[0]!.src}
                   alt={gallery[0]!.alt}
@@ -91,19 +90,19 @@ export default async function ProjectDetailPage({ params }: Props) {
                 />
               </div>
               {gallery.length > 1 ? (
-                <div data-g="stagger" className="grid grid-cols-3 sm:grid-cols-4 gap-3">
-                  {gallery.slice(1).map((image) => (
+                <div data-g="stagger" className="grid grid-cols-2 gap-3 sm:gap-4">
+                  {gallery.slice(1).map((image, i, rest) => (
                     <div
                       data-item
                       key={image.src}
-                      className="relative aspect-[4/3] overflow-hidden rounded-btn"
+                      className={`relative overflow-hidden rounded-btn ${i === rest.length - 1 && rest.length % 2 ? "col-span-2 aspect-[4/3]" : "aspect-[3/4]"}`}
                     >
                       <Image
                         src={image.src}
                         alt={image.alt}
                         fill
                         className="object-cover"
-                        sizes="20vw"
+                        sizes="(min-width: 1024px) 400px, 100vw"
                       />
                     </div>
                   ))}
@@ -161,12 +160,8 @@ export default async function ProjectDetailPage({ params }: Props) {
 
       <section className="bg-[#f4f3f0]/[0.95] section-pad">
         <div className="container-site">
-          <div data-g="heading"><SectionHeading title="Σχετικές παρουσιάσεις" className="mb-8" /></div>
-          <div data-g="stagger" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((item) => (
-              <div data-item key={item.slug}><ProjectCard project={item} /></div>
-            ))}
-          </div>
+          <div data-g="heading"><SectionHeading title="Σχετικά έργα" className="mb-0" /></div>
+          <RelatedProjects projects={related} />
         </div>
       </section>
 

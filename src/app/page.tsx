@@ -4,10 +4,10 @@ import { HomeServices } from "@/components/sections/HomeServices";
 import { ProjectShowcase } from "@/components/sections/ProjectShowcase";
 import { ApproachSteps } from "@/components/sections/ApproachSteps";
 import { CTASection } from "@/components/sections/CTASection";
-import { HomeBuildToDone, HomePhotoRibbon, HomeSectors } from "@/components/home/HomeExtras";
+import { HomeBuildToDone, HomeSectors } from "@/components/home/HomeExtras";
 import { company } from "@/data/company";
 import { services } from "@/data/services";
-import { projects } from "@/data/projects";
+import { getProjectBySlug, type Project } from "@/data/projects";
 import { createMetadata } from "@/lib/seo";
 import { HomeFAQ } from "@/components/home/HomeFAQ";
 
@@ -57,6 +57,17 @@ const interactiveServices = (() => {
     });
 })();
 
+/** Projects whose cover photo is not used elsewhere on the site, so nothing repeats. */
+const showcase = [
+  "grafeia-neo-ktirio",
+  "paradosiaki-katoikia",
+  "mpania-mikrotsimento",
+  "kouzina-kai-saloni",
+  "eisodos-marmaro",
+]
+  .map(getProjectBySlug)
+  .filter((p): p is Project => Boolean(p));
+
 export default function HomePage() {
   return (
     <>
@@ -64,10 +75,9 @@ export default function HomePage() {
       <HomeHero />
       <HomeServices services={interactiveServices} />
       <HomeSectors />
-      <ProjectShowcase projects={projects} />
+      <ProjectShowcase projects={showcase} />
       <HomeBuildToDone />
       <ApproachSteps />
-      <HomePhotoRibbon />
       <HomeFAQ />
       <CTASection overBackdrop />
     </>

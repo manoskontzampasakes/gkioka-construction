@@ -24,7 +24,7 @@ export function GET() {
     "",
     "## Έργα",
     "",
-    ...projects.map((p) => `- [${p.title}](${u}/erga/${p.slug}): ${p.categoryLabel}, ${p.year}`),
+    ...projects.map((p) => `- [${p.title}](${u}/erga/${p.slug}): ${p.categoryLabel}`),
     "",
     "## Συχνές ερωτήσεις",
     "",

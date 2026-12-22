@@ -126,7 +126,7 @@ function ProjectCard({
       <button
         type="button"
         onClick={() => onOpen(0)}
-        className="relative block h-60 w-full overflow-hidden rounded-card bg-charcoal/10 sm:h-72 lg:h-[19rem]"
+        className="relative block h-64 w-full overflow-hidden rounded-card bg-charcoal/10 transition-transform duration-300 active:scale-[0.99] sm:h-72 lg:h-[19rem]"
         aria-label={`Προβολή φωτογραφιών: ${p.title}`}
       >
         <Image
@@ -143,6 +143,11 @@ function ProjectCard({
         <span className="absolute bottom-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-charcoal opacity-0 shadow transition duration-500 group-hover:opacity-100 max-lg:opacity-100">
           <Expand className="h-4 w-4" />
         </span>
+        {photos.length > 1 ? (
+          <span className="absolute bottom-4 left-4 rounded-full bg-black/60 px-3 py-1.5 text-[12px] font-semibold text-white sm:hidden">
+            {photos.length} φωτογραφίες
+          </span>
+        ) : null}
         {thumbs.length ? (
           <span className="absolute bottom-4 left-4 hidden gap-1.5 sm:flex">
             {thumbs.map((t) => (
@@ -156,15 +161,14 @@ function ProjectCard({
 
       <div className="mt-4 flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">{p.year}</p>
-          <h2 className="mt-1.5 text-[1.15rem] font-semibold leading-snug tracking-[-0.01em] text-charcoal sm:text-[1.25rem]">
+          <h2 className="text-[1.15rem] font-semibold leading-snug tracking-[-0.01em] text-charcoal sm:text-[1.25rem]">
             {p.title}
           </h2>
           <p className="mt-1.5 line-clamp-2 text-[14px] leading-relaxed text-muted">{p.scope.join(" · ")}</p>
         </div>
         <Link
           href={`/erga/${p.slug}`}
-          className="mt-5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-charcoal/15 text-charcoal transition hover:border-brand hover:bg-brand hover:text-white"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-charcoal/15 text-charcoal transition hover:border-brand hover:bg-brand hover:text-white"
           aria-label={`Σελίδα έργου: ${p.title}`}
         >
           <ArrowRight className="h-4 w-4" />
@@ -297,7 +301,7 @@ function Gallery({
             </button>
           </div>
           <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">
-            {project.categoryLabel} · {project.year}
+            {project.categoryLabel}
           </p>
           <h2 className="mt-3 text-2xl font-semibold leading-tight">{project.title}</h2>
           <ul className="mt-6 space-y-2.5 border-l border-white/15 pl-4">

@@ -22,8 +22,6 @@ export default function ProjectsPage() {
         eyebrow="Έργα"
         title="Επιλεγμένα έργα"
         description="Κατοικίες, επαγγελματικοί χώροι και ξηρά δόμηση, κατά την κατασκευή και μετά την παράδοση."
-        image="/photos/showroom-mezzanine.jpg"
-        imageAlt="Πατάρι εκθεσιακού χώρου με γυάλινο κιγκλίδωμα"
         breadcrumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Έργα" },

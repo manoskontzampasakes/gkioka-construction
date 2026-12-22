@@ -20,8 +20,8 @@ export function HomeHero() {
     <section data-g="hero" className="relative isolate text-white">
       <div className="relative overflow-hidden lg:min-h-[calc(100svh-5.5rem)]">
         <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-charcoal/50 via-transparent to-charcoal/80" />
-          <div className="absolute inset-0 bg-gradient-to-r from-charcoal/75 via-charcoal/25 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-charcoal/45 via-charcoal/10 to-charcoal/90 lg:from-charcoal/50 lg:via-transparent lg:to-charcoal/80" />
+          <div className="absolute inset-0 hidden bg-gradient-to-r sm:block from-charcoal/75 via-charcoal/25 to-transparent" />
         </div>
 
         <div className="absolute bottom-28 left-6 hidden flex-col items-center gap-3 xl:left-10 xl:flex">
@@ -31,17 +31,17 @@ export function HomeHero() {
           <span className="h-1.5 w-1.5 rounded-full bg-brand" />
         </div>
 
-        <div data-hero-content className="relative z-10 mx-auto flex max-w-site flex-col justify-end px-5 pb-8 pt-[5.75rem] sm:px-6 sm:pb-10 sm:pt-28 lg:min-h-[calc(100svh-5.5rem)] lg:justify-center lg:px-8 lg:pb-24 lg:pt-24">
+        <div data-hero-content className="relative z-10 mx-auto flex min-h-[calc(100svh-9.5rem)] max-w-site flex-col justify-end px-5 pb-8 pt-[5.75rem] sm:px-6 sm:pb-10 sm:pt-28 lg:min-h-[calc(100svh-5.5rem)] lg:justify-center lg:px-8 lg:pb-24 lg:pt-24">
           <div className="max-w-xl lg:max-w-2xl xl:max-w-3xl">
             <div data-hero-item className="mb-3 flex items-center gap-3 sm:mb-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand sm:text-[11px] sm:tracking-[0.22em]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85 sm:text-[11px] sm:tracking-[0.22em]">
                 Gjoka Construction
               </p>
               <span className="hidden h-px w-12 bg-brand lg:block" aria-hidden />
             </div>
-            <h1 className="text-[1.9rem] font-semibold leading-[1.08] tracking-[-0.03em] text-balance sm:text-4xl lg:text-[3.25rem] xl:text-[3.6rem]">
+            <h1 className="text-[1.9rem] font-semibold leading-[1.08] tracking-[-0.03em] text-balance sm:text-4xl lg:text-[3.25rem] lg:leading-[1.14] xl:text-[3.6rem]">
               {"Ανακαινίσεις και κατασκευές με ακρίβεια.".split(" ").map((w, i) => (
-                <span key={i} className="mr-[0.25em] inline-block overflow-hidden pb-[0.08em] align-top last:mr-0">
+                <span key={i} className="mr-[0.25em] inline-block overflow-hidden pb-[0.2em] -mb-[0.08em] align-top last:mr-0">
                   <span data-word className="inline-block">
                     {w}
                   </span>
@@ -71,7 +71,7 @@ export function HomeHero() {
         </div>
       </div>
 
-      <div className="relative z-20 border-t border-white/10 bg-charcoal/80 backdrop-blur-md">
+      <div className="relative z-20 border-t border-white/10 bg-charcoal/90 sm:bg-charcoal/80 sm:backdrop-blur-md">
         <div data-hero-trust className="mx-auto grid max-w-site grid-cols-2 lg:grid-cols-4">
           {trustItems.map((item, i) => {
             const Icon = item.icon;

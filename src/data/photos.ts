@@ -4,7 +4,6 @@
  *
  * `stage` describes what the photo shows, not a claim about the project:
  * "build" = taken during works, "done" = finished space.
- * `year` is the year the photo was taken (from the camera file name).
  */
 export type Category = "residential" | "commercial" | "renovation" | "drywall" | "finishes";
 export type Stage = "build" | "done";
@@ -18,7 +17,6 @@ export type Photo = {
   title: string;
   category: Category;
   stage: Stage;
-  year: string;
 };
 
 export const CATEGORY_LABEL: Record<Category, string> = {
@@ -38,44 +36,44 @@ const L = { w: 2400, h: 1800 };
 const P = { w: 1800, h: 2400 };
 
 const raw: Array<Omit<Photo, "src"> > = [
-  { id: "house-sea-exterior", ...L, year: "2025", category: "residential", stage: "done", title: "Μονοκατοικία με θέα στη θάλασσα", alt: "Λευκή διώροφη μονοκατοικία με πέτρινο μαντρότοιχο και θέα στη θάλασσα" },
-  { id: "house-hillside", ...L, year: "2025", category: "residential", stage: "done", title: "Κατοικία σε επικλινές οικόπεδο", alt: "Νεόδμητη λευκή κατοικία με βεράντες σε πλαγιά, με πέτρινη αντιστήριξη" },
-  { id: "facade-scaffolding", ...P, year: "2025", category: "residential", stage: "build", title: "Εργασίες όψεων πολυκατοικίας", alt: "Πολυώροφη πολυκατοικία με σκαλωσιά και προστατευτικό δίχτυ σε όλη την πρόσοψη" },
-  { id: "terrace-built-in-bench", ...L, year: "2020", category: "residential", stage: "build", title: "Χτιστός καναπές ταράτσας", alt: "Ταράτσα με χτιστό καναπέ σε σχήμα Γ από τσιμεντοκονία, κατά τις εργασίες" },
+  { id: "house-sea-exterior", ...L, category: "residential", stage: "done", title: "Μονοκατοικία με θέα στη θάλασσα", alt: "Λευκή διώροφη μονοκατοικία με πέτρινο μαντρότοιχο και θέα στη θάλασσα" },
+  { id: "house-hillside", ...L, category: "residential", stage: "done", title: "Κατοικία σε επικλινές οικόπεδο", alt: "Νεόδμητη λευκή κατοικία με βεράντες σε πλαγιά, με πέτρινη αντιστήριξη" },
+  { id: "facade-scaffolding", ...P, category: "residential", stage: "build", title: "Εργασίες όψεων πολυκατοικίας", alt: "Πολυώροφη πολυκατοικία με σκαλωσιά και προστατευτικό δίχτυ σε όλη την πρόσοψη" },
+  { id: "terrace-built-in-bench", ...L, category: "residential", stage: "build", title: "Χτιστός καναπές εξωτερικού χώρου", alt: "Εξωτερικός χώρος με χτιστό γωνιακό καναπέ σε σκούρο γκρι, κατά τις εργασίες" },
 
-  { id: "office-reception", ...P, year: "2025", category: "commercial", stage: "done", title: "Υποδοχή γραφείων", alt: "Χώρος υποδοχής γραφείων με πάγκο από σκούρο ξύλο, φωτισμό ράγας και μεγάλα παράθυρα" },
-  { id: "showroom-mezzanine", ...P, year: "2025", category: "commercial", stage: "done", title: "Εκθεσιακός χώρος με πατάρι", alt: "Πατάρι εκθεσιακού χώρου με γυάλινο κιγκλίδωμα, γυαλιστερό δάπεδο και γραμμικό φωτισμό" },
-  { id: "lobby-marble-lounge", ...L, year: "2021", category: "commercial", stage: "done", title: "Είσοδος με μαρμάρινες επενδύσεις", alt: "Είσοδος με μαρμάρινες επενδύσεις τοίχων, σκούρο δάπεδο και κρυφό φωτισμό οροφής" },
-  { id: "glass-partition-corridor", ...P, year: "2025", category: "commercial", stage: "done", title: "Διάδρομος με γυάλινα χωρίσματα", alt: "Διάδρομος γραφείων με γυάλινα χωρίσματα σε μαύρο μεταλλικό πλαίσιο" },
-  { id: "stair-elevator-lobby", ...P, year: "2025", category: "commercial", stage: "done", title: "Κεφαλόσκαλο και ανελκυστήρας", alt: "Χώρος ορόφου με ανελκυστήρα, μεταλλικό κιγκλίδωμα κλιμακοστασίου και γραμμικά φωτιστικά" },
-  { id: "meeting-room", ...P, year: "2025", category: "commercial", stage: "done", title: "Αίθουσα συσκέψεων", alt: "Αίθουσα συσκέψεων λίγο πριν την παράδοση, με τα έπιπλα ακόμη στο προστατευτικό νάιλον" },
-  { id: "commercial-linear-lighting", ...P, year: "2025", category: "commercial", stage: "build", title: "Κατάστημα με γραμμικό φωτισμό", alt: "Επαγγελματικός χώρος με λευκή ψευδοροφή, γραμμικά φωτιστικά και κρεμαστά φωτιστικά" },
-  { id: "steel-glass-partition", ...L, year: "2025", category: "commercial", stage: "build", title: "Μεταλλικά κουφώματα και τεχνητός βράχος", alt: "Μαύρα μεταλλικά κουφώματα με γυαλί, ξύλινο δάπεδο και τοίχος με επένδυση τεχνητού βράχου" },
-  { id: "commercial-hall-progress", ...L, year: "2020", category: "commercial", stage: "build", title: "Αίθουσα σε φάση εργασιών", alt: "Μεγάλη επαγγελματική αίθουσα σε φάση εργασιών, με σκελετό ψευδοροφής και τυλιγμένες κολόνες" },
+  { id: "office-reception", ...P, category: "commercial", stage: "done", title: "Υποδοχή γραφείων", alt: "Χώρος υποδοχής γραφείων με πάγκο από σκούρο ξύλο, φωτισμό ράγας και μεγάλα παράθυρα" },
+  { id: "showroom-mezzanine", ...P, category: "commercial", stage: "done", title: "Εκθεσιακός χώρος με πατάρι", alt: "Πατάρι εκθεσιακού χώρου με γυάλινο κιγκλίδωμα, γυαλιστερό δάπεδο και γραμμικό φωτισμό" },
+  { id: "lobby-marble-lounge", ...L, category: "commercial", stage: "done", title: "Χώρος υποδοχής με μαρμάρινες επενδύσεις", alt: "Χώρος με καμπύλο καναπέ, επένδυση τοίχου με νερά μαρμάρου, σκούρο γυαλιστερό δάπεδο και κρυφό φωτισμό" },
+  { id: "glass-partition-corridor", ...P, category: "commercial", stage: "done", title: "Διάδρομος με γυάλινα χωρίσματα", alt: "Διάδρομος γραφείων με γυάλινα χωρίσματα σε μαύρο μεταλλικό πλαίσιο" },
+  { id: "stair-elevator-lobby", ...P, category: "commercial", stage: "done", title: "Κεφαλόσκαλο και ανελκυστήρας", alt: "Χώρος ορόφου με ανελκυστήρα, μεταλλικό κιγκλίδωμα κλιμακοστασίου και γραμμικά φωτιστικά" },
+  { id: "meeting-room", ...P, category: "commercial", stage: "done", title: "Αίθουσα συσκέψεων", alt: "Αίθουσα συσκέψεων λίγο πριν την παράδοση, με τα έπιπλα ακόμη στο προστατευτικό νάιλον" },
+  { id: "commercial-linear-lighting", ...P, category: "commercial", stage: "build", title: "Επαγγελματικός χώρος με γραμμικό φωτισμό", alt: "Επαγγελματικός χώρος σε τελικές εργασίες, με λευκή ψευδοροφή και μαύρες ράγες φωτισμού" },
+  { id: "steel-glass-partition", ...L, category: "commercial", stage: "build", title: "Μεταλλικά κουφώματα και τοίχος με όψη βράχου", alt: "Μαύρα μεταλλικά κουφώματα με γυαλί, ξύλινο δάπεδο και τοίχος με όψη βράχου" },
+  { id: "commercial-hall-progress", ...L, category: "commercial", stage: "build", title: "Αίθουσα σε φάση εργασιών", alt: "Μεγάλη επαγγελματική αίθουσα σε φάση εργασιών, με σκελετό ψευδοροφής και τυλιγμένες κολόνες" },
 
-  { id: "kitchen-stone-wall", ...P, year: "2020", category: "renovation", stage: "done", title: "Κουζίνα με πέτρινο τοίχο", alt: "Ανακαινισμένη κουζίνα με νησίδα, πέτρινο τοίχο και κρυφό φωτισμό στην ψευδοροφή" },
-  { id: "living-fireplace-marble", ...L, year: "2019", category: "renovation", stage: "done", title: "Σαλόνι με τζάκι", alt: "Σαλόνι με μαρμάρινο δάπεδο και τζάκι με επένδυση διακοσμητικού επιχρίσματος" },
-  { id: "living-room-ceiling-cove", ...L, year: "2020", category: "renovation", stage: "done", title: "Σαλόνι με ψευδοροφή", alt: "Σαλόνι με ψευδοροφή από γυψοσανίδα, κρυφό φωτισμό και τοίχους με διακοσμητικό επίχρισμα" },
-  { id: "traditional-living-microcement", ...P, year: "2025", category: "renovation", stage: "done", title: "Παραδοσιακό καθιστικό", alt: "Καθιστικό με χτιστό καναπέ, τοίχους και δάπεδο από μικροτσιμέντο και ξύλινα δοκάρια" },
-  { id: "stone-wall-living", ...P, year: "2025", category: "renovation", stage: "done", title: "Τοίχος με πέτρα", alt: "Τοίχος με επένδυση σκούρας πέτρας, ξύλινο ράφι και δάπεδο από μικροτσιμέντο" },
-  { id: "lounge-gypsum-ceiling", ...P, year: "2020", category: "renovation", stage: "done", title: "Καθιστικό με κρυφό φωτισμό", alt: "Μικρό καθιστικό με ψευδοροφή από γυψοσανίδα και κρυφό φωτισμό περιμετρικά" },
-  { id: "kitchen-install-progress", ...L, year: "2020", category: "renovation", stage: "build", title: "Τοποθέτηση κουζίνας", alt: "Κουζίνα σε φάση τοποθέτησης, με καμπύλη ψευδοροφή και μπλε ντουλάπια" },
-  { id: "living-room-progress", ...L, year: "2020", category: "renovation", stage: "build", title: "Σαλόνι πριν την παράδοση", alt: "Σαλόνι σε τελικές εργασίες, με κυκλική ψευδοροφή, τζάκι και βαμμένο τοίχο" },
-  { id: "bathroom-tub-microcement", ...L, year: "2020", category: "renovation", stage: "done", title: "Μπάνιο με χτιστή μπανιέρα", alt: "Μπάνιο με χτιστή μπανιέρα και τοίχους από μικροτσιμέντο με επίτοιχα φωτιστικά" },
-  { id: "bathroom-microcement-basin", ...P, year: "2020", category: "renovation", stage: "done", title: "Μπάνιο με χτιστό πάγκο", alt: "Μπάνιο με χτιστό πάγκο νιπτήρα από μικροτσιμέντο και κορμό ελιάς" },
-  { id: "shower-microcement-curve", ...P, year: "2020", category: "renovation", stage: "done", title: "Ντουζιέρα με καμπύλο τοίχο", alt: "Ντουζιέρα με καμπύλο χτιστό τοίχο και πάγκο από μικροτσιμέντο με πέτρινο νιπτήρα" },
-  { id: "bathroom-led-mirror", ...P, year: "2025", category: "renovation", stage: "done", title: "Μπάνιο με φωτιζόμενο καθρέφτη", alt: "Μπάνιο από μικροτσιμέντο με χτιστό νιπτήρα και φωτιζόμενο καθρέφτη" },
+  { id: "kitchen-stone-wall", ...P, category: "renovation", stage: "done", title: "Κουζίνα με πέτρινο τοίχο", alt: "Ανακαινισμένη κουζίνα με νησίδα, πέτρινο τοίχο και κρυφό φωτισμό στην ψευδοροφή" },
+  { id: "living-fireplace-marble", ...L, category: "renovation", stage: "done", title: "Σαλόνι με τζάκι", alt: "Σαλόνι με γυαλιστερό δάπεδο με νερά μαρμάρου και τζάκι με γκριζογάλανο διακοσμητικό επίχρισμα" },
+  { id: "living-room-ceiling-cove", ...L, category: "renovation", stage: "done", title: "Σαλόνι με ψευδοροφή", alt: "Σαλόνι με ψευδοροφή από γυψοσανίδα, κρυφό φωτισμό και τοίχους με διακοσμητικό επίχρισμα" },
+  { id: "traditional-living-microcement", ...P, category: "renovation", stage: "done", title: "Παραδοσιακό καθιστικό", alt: "Καθιστικό με χτιστό γωνιακό καναπέ, δάπεδο από μικροτσιμέντο και ξύλινο δοκάρι" },
+  { id: "stone-wall-living", ...P, category: "renovation", stage: "done", title: "Τοίχος με πέτρα", alt: "Τοίχος με σκούρα πέτρα, ξύλινο ράφι και γκρι δάπεδο από μικροτσιμέντο" },
+  { id: "lounge-gypsum-ceiling", ...P, category: "renovation", stage: "done", title: "Καθιστικό με κρυφό φωτισμό", alt: "Μικρό καθιστικό με ψευδοροφή από γυψοσανίδα και κρυφό φωτισμό περιμετρικά" },
+  { id: "kitchen-install-progress", ...L, category: "renovation", stage: "build", title: "Τοποθέτηση κουζίνας", alt: "Κουζίνα σε φάση τοποθέτησης, με καμπύλη ψευδοροφή και μπλε ντουλάπια" },
+  { id: "living-room-progress", ...L, category: "renovation", stage: "build", title: "Σαλόνι πριν την παράδοση", alt: "Σαλόνι σε τελικές εργασίες, με κυκλική ψευδοροφή, τζάκι και τοίχο σε βαθύ κόκκινο" },
+  { id: "bathroom-tub-microcement", ...L, category: "renovation", stage: "done", title: "Μπάνιο με χτιστή μπανιέρα", alt: "Μπάνιο με χτιστή μπανιέρα και τοίχους από μικροτσιμέντο με επίτοιχα φωτιστικά" },
+  { id: "bathroom-microcement-basin", ...P, category: "renovation", stage: "done", title: "Μπάνιο με χτιστό πάγκο", alt: "Μπάνιο με χτιστό πάγκο από μικροτσιμέντο, επικαθήμενο νιπτήρα και διακοσμητικό κορμό δέντρου" },
+  { id: "shower-microcement-curve", ...P, category: "renovation", stage: "done", title: "Ντουζιέρα με καμπύλο τοίχο", alt: "Ντουζιέρα με καμπύλο χτιστό τοίχο και πάγκο από μικροτσιμέντο με πέτρινο νιπτήρα" },
+  { id: "bathroom-led-mirror", ...P, category: "renovation", stage: "done", title: "Μπάνιο με φωτιζόμενο καθρέφτη", alt: "Μπάνιο από μικροτσιμέντο με χτιστό νιπτήρα και φωτιζόμενο καθρέφτη" },
 
-  { id: "team-drywall-site", ...L, year: "2025", category: "drywall", stage: "build", title: "Συνεργείο στο εργοτάξιο", alt: "Συνεργείο σε χώρο με νέους τοίχους και οροφή από γυψοσανίδα, κατά τις εργασίες" },
-  { id: "drywall-framing-worker", ...P, year: "2025", category: "drywall", stage: "build", title: "Σκελετός ξηράς δόμησης", alt: "Τεχνίτης δίπλα σε μεταλλικό σκελετό τοίχου και οροφής από γυψοσανίδα" },
-  { id: "ceiling-ducts-framing", w: 2400, h: 2368, year: "2025", category: "drywall", stage: "build", title: "Σκελετός ψευδοροφής και αεραγωγοί", alt: "Μεταλλικός σκελετός ψευδοροφής με αεραγωγούς κλιματισμού από πάνω" },
-  { id: "drywall-partitions", ...L, year: "2021", category: "drywall", stage: "build", title: "Χωρίσματα από γυψοσανίδα", alt: "Νέα χωρίσματα από γυψοσανίδα σε ανοιχτό χώρο, πριν το στοκάρισμα" },
-  { id: "black-ceiling-linear-led", ...L, year: "2025", category: "drywall", stage: "build", title: "Μαύρη οροφή με γραμμικό φωτισμό", alt: "Χώρος με μαύρη ψευδοροφή και ενσωματωμένες γραμμές φωτισμού LED" },
+  { id: "team-drywall-site", ...L, category: "drywall", stage: "build", title: "Συνεργείο στο εργοτάξιο", alt: "Συνεργείο σε χώρο με νέους τοίχους και οροφή από γυψοσανίδα, κατά τις εργασίες" },
+  { id: "drywall-framing-worker", ...P, category: "drywall", stage: "build", title: "Σκελετός ξηράς δόμησης", alt: "Τεχνίτης στο εργοτάξιο, μπροστά σε μεταλλικό σκελετό για τοίχους και οροφή ξηράς δόμησης" },
+  { id: "ceiling-ducts-framing", w: 2400, h: 2368, category: "drywall", stage: "build", title: "Σκελετός ψευδοροφής και αεραγωγοί", alt: "Μεταλλικός σκελετός ψευδοροφής με αεραγωγούς κλιματισμού από πάνω" },
+  { id: "drywall-partitions", ...L, category: "drywall", stage: "build", title: "Επένδυση τοίχου με γυψοσανίδα", alt: "Τοίχος επενδυμένος με γυψοσανίδες σε μεγάλο χώρο, πριν το στοκάρισμα" },
+  { id: "black-ceiling-linear-led", ...L, category: "drywall", stage: "build", title: "Μαύρη οροφή με φωτεινές γραμμές", alt: "Χώρος σε τελικές εργασίες, με μαύρη ψευδοροφή και ενσωματωμένες λευκές γραμμές φωτισμού" },
 
-  { id: "marble-cladding", ...P, year: "2020", category: "finishes", stage: "done", title: "Επένδυση μαρμάρου", alt: "Τοίχοι με λευκό μάρμαρο με νερά και δάπεδο από μαύρο μάρμαρο" },
-  { id: "venetian-plaster-dining", ...P, year: "2020", category: "finishes", stage: "done", title: "Διακοσμητικό επίχρισμα", alt: "Τοίχος τραπεζαρίας με γκρι διακοσμητικό επίχρισμα τύπου βενετσιάνικου σοβά" },
-  { id: "ceiling-lacquer-cove", ...L, year: "2020", category: "finishes", stage: "done", title: "Γυαλιστερή οροφή με κρυφό φωτισμό", alt: "Ψευδοροφή με γυαλιστερό τελείωμα και θερμό κρυφό φωτισμό περιμετρικά" },
-  { id: "ceiling-lacquer-detail", ...L, year: "2020", category: "finishes", stage: "done", title: "Λεπτομέρεια γυαλιστερής οροφής", alt: "Κοντινή λήψη γυαλιστερής οροφής με αντανακλάσεις και κρυφό φωτισμό" },
+  { id: "marble-cladding", ...P, category: "finishes", stage: "done", title: "Επένδυση με νερά μαρμάρου", alt: "Τοίχοι με λευκή επένδυση με γκρι νερά και δάπεδο με ασπρόμαυρα νερά μαρμάρου" },
+  { id: "venetian-plaster-dining", ...P, category: "finishes", stage: "done", title: "Διακοσμητικό επίχρισμα", alt: "Τοίχος τραπεζαρίας με γκρι διακοσμητικό επίχρισμα τύπου βενετσιάνικου σοβά" },
+  { id: "ceiling-lacquer-cove", ...L, category: "finishes", stage: "done", title: "Γυαλιστερή οροφή με κρυφό φωτισμό", alt: "Ψευδοροφή με γυαλιστερό τελείωμα και θερμό κρυφό φωτισμό περιμετρικά" },
+  { id: "ceiling-lacquer-detail", ...L, category: "finishes", stage: "done", title: "Λεπτομέρεια γυαλιστερής οροφής", alt: "Κοντινή λήψη γυαλιστερής οροφής με αντανακλάσεις και κρυφό φωτισμό" },
 ];
 
 export const PHOTOS: Photo[] = raw.map((p) => ({ ...p, src: `/photos/${p.id}.jpg` }));

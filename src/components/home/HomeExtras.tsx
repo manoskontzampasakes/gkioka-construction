@@ -1,34 +1,34 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { PHOTOS, photo } from "@/data/photos";
+import { photo } from "@/data/photos";
 
 function Kicker({ children, light = false }: { children: string; light?: boolean }) {
   return (
-    <p className={`flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] ${light ? "text-white/70" : "text-brand"}`}>
+    <p className={`kicker flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] ${light ? "text-white/70" : "text-brand"}`}>
       <span className="h-px w-8 bg-brand" aria-hidden="true" />
       {children}
     </p>
   );
 }
 
-/** Three kinds of space the company works on, each with a real photo and its photo count. */
+/** Three kinds of space the company works on, each with a real photo. */
 export function HomeSectors() {
   const sectors = [
     {
       title: "Κατοικίες",
-      text: "Νέες κατοικίες, εργασίες όψεων σε πολυκατοικίες και διαμορφώσεις εξωτερικών χώρων.",
-      ph: photo("house-hillside"),
+      text: "Διαμερίσματα και μονοκατοικίες, εργασίες όψεων και διαμορφώσεις εξωτερικών χώρων.",
+      ph: photo("living-room-ceiling-cove"),
     },
     {
       title: "Επαγγελματικοί χώροι",
       text: "Γραφεία, καταστήματα και εκθεσιακοί χώροι, από την ξηρά δόμηση έως τα τελειώματα.",
-      ph: photo("showroom-mezzanine"),
+      ph: photo("office-reception"),
     },
     {
       title: "Ανακαινίσεις εσωτερικών",
-      text: "Κουζίνες, καθιστικά και μπάνια με μικροτσιμέντο, φυσική πέτρα και κρυφό φωτισμό.",
-      ph: photo("bathroom-tub-microcement"),
+      text: "Σαλόνια, κουζίνες και μπάνια με νέα δάπεδα, επιχρίσματα και κρυφό φωτισμό.",
+      ph: photo("living-fireplace-marble"),
     },
   ];
 
@@ -53,7 +53,7 @@ export function HomeSectors() {
               key={s.title}
               data-item
               href="/erga"
-              className="group relative block aspect-[4/5] overflow-hidden rounded-card bg-charcoal md:aspect-[3/4]"
+              className="group relative block aspect-[5/4] overflow-hidden rounded-card bg-charcoal transition-transform duration-300 active:scale-[0.99] md:aspect-[3/4]"
             >
               <Image
                 src={s.ph.src}
@@ -82,8 +82,8 @@ export function HomeSectors() {
 
 /** The same kind of work during construction and finished: shows the workmanship behind the result. */
 export function HomeBuildToDone() {
-  const build = photo("drywall-framing-worker");
-  const done = photo("ceiling-lacquer-cove");
+  const build = photo("ceiling-ducts-framing");
+  const done = photo("lounge-gypsum-ceiling");
 
   return (
     <section className="on-dark bg-[#0d0e0f]/[0.88] py-12 text-white sm:py-16 lg:py-24" aria-labelledby="b2d-title">
@@ -96,7 +96,7 @@ export function HomeBuildToDone() {
           <p className="mt-4 text-[14px] leading-relaxed text-white/70 sm:text-[15px]">
             Η σωστή υποδομή είναι η βάση κάθε καλού αποτελέσματος. Δίνουμε την ίδια προσοχή στον σκελετό, στις εγκαταστάσεις και στις λεπτομέρειες του τελειώματος.
           </p>
-          <ol className="mt-8 space-y-4 border-t border-white/15 pt-6">
+          <ol className="mt-6 space-y-4 border-t border-white/15 pt-5 sm:mt-8 sm:pt-6">
             {[
               ["Υποδομή", "Σκελετοί, ψευδοροφές και δίκτυα, πριν κλείσουν οι επιφάνειες."],
               ["Εγκαταστάσεις", "Ύδρευση, αποχέτευση και προβλέψεις φωτισμού."],
@@ -116,12 +116,12 @@ export function HomeBuildToDone() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:col-span-8">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:col-span-8">
           {[
-            { ph: build, label: "Κατά την κατασκευή", from: "left" },
-            { ph: done, label: "Μετά την παράδοση", from: "right" },
+            { ph: build, label: "Υποδομή", from: "left" },
+            { ph: done, label: "Τελείωμα", from: "right" },
           ].map(({ ph, label, from }, i) => (
-            <figure key={ph.id} className={i === 1 ? "mt-12 sm:mt-20" : ""} data-speed={i === 1 ? "0.1" : "-0.05"}>
+            <figure key={ph.id} className={i === 1 ? "mt-8 sm:mt-12 lg:mt-20" : ""} data-speed={i === 1 ? "0.1" : "-0.05"}>
               <div data-g="clip" data-from={from} className="relative aspect-[3/4] overflow-hidden rounded-card bg-white/5">
                 <Image src={ph.src} alt={ph.alt} fill sizes="(min-width: 1024px) 400px, 50vw" className="object-cover" />
                 <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] backdrop-blur">
@@ -132,40 +132,6 @@ export function HomeBuildToDone() {
             </figure>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-/** A slow, endless ribbon of all 34 photos. */
-export function HomePhotoRibbon() {
-  const half = Math.ceil(PHOTOS.length / 2);
-  const rows = [PHOTOS.slice(0, half), PHOTOS.slice(half)];
-  return (
-    <section className="overflow-hidden bg-white/[0.94] py-12 sm:py-16" aria-labelledby="ribbon-title">
-      <div className="container-site mb-8 flex flex-wrap items-end justify-between gap-4" data-g="heading">
-        <div>
-          <Kicker>Πορτφόλιο</Kicker>
-          <h2 id="ribbon-title" className="mt-3 text-[1.55rem] font-semibold leading-[1.12] tracking-[-0.025em] text-charcoal sm:text-[clamp(1.85rem,2.8vw,2.65rem)]">
-            Στιγμιότυπα από τα έργα μας.
-          </h2>
-        </div>
-        <Link href="/erga" className="inline-flex items-center gap-2 text-sm font-semibold text-brand transition hover:gap-3">
-          Όλα τα έργα <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
-      <div className="space-y-4" aria-hidden="true">
-        {rows.map((row, r) => (
-          <div key={r} className="flex w-max">
-            <div className={`ribbon-track flex gap-4 pr-4 ${r ? "ribbon-reverse" : ""}`}>
-              {[...row, ...row].map((p, i) => (
-                <div key={`${p.id}-${i}`} className="relative h-40 w-56 shrink-0 overflow-hidden rounded-btn sm:h-52 sm:w-72">
-                  <Image src={p.src} alt="" fill sizes="288px" className="object-cover" />
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
       </div>
     </section>
   );

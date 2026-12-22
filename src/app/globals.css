@@ -15,8 +15,11 @@
   --foreground: #171b21;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Smooth scroll only on large screens — on phones it fights touch inertia. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -225,44 +228,17 @@ body {
   }
 }
 
-/* Services: the photo slides in each time a different service is picked. */
-.svc-swap {
-  animation: svc-swap 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Fixed background settles into place on first load */
+.backdrop-in {
+  animation: backdrop-in 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-@keyframes svc-swap {
+@keyframes backdrop-in {
   from {
-    opacity: 0;
-    transform: scale(1.08) translateX(3%);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+    transform: scale(1.08);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .svc-swap {
-    animation: none;
-  }
-}
-
-/* Homepage photo ribbon */
-.ribbon-track {
-  animation: ribbon 70s linear infinite;
-}
-.ribbon-reverse {
-  animation-direction: reverse;
-  animation-duration: 80s;
-}
-.ribbon-track:hover {
-  animation-play-state: paused;
-}
-@keyframes ribbon {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ribbon-track {
+  .backdrop-in {
     animation: none;
   }
 }

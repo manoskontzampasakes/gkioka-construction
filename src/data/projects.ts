@@ -12,8 +12,6 @@ export type Project = {
   category: ServiceSlug;
   categoryLabel: string;
   segment: ProjectSegment;
-  /** Year(s) the photos were taken. */
-  year: string;
   isDemo?: false;
   location?: string;
   coverImage: string;
@@ -35,7 +33,6 @@ export type Project = {
 function build(p: {
   slug: string;
   title: string;
-  year: string;
   category: ServiceSlug;
   categoryLabel: string;
   segment: ProjectSegment;
@@ -46,13 +43,12 @@ function build(p: {
   return {
     slug: p.slug,
     title: p.title,
-    year: p.year,
     category: p.category,
     categoryLabel: p.categoryLabel,
     segment: p.segment,
     scope: p.scope,
-    summary: `${cover.title}. Φωτογραφίες από το έργο, ${p.year}.`,
-    description: `Φωτογραφίες από δικό μας έργο (${p.year}). Τα στοιχεία του πελάτη και η τοποθεσία δεν δημοσιεύονται.`,
+    summary: `${p.title}: ${p.scope.join(", ")}.`,
+    description: "Φωτογραφίες από δικό μας έργο. Τα στοιχεία του πελάτη και η τοποθεσία δεν δημοσιεύονται.",
     coverImage: cover.src,
     coverAlt: cover.alt,
     gallery: [cover, ...rest].map((x) => ({ src: x.src, alt: x.alt })),
@@ -64,7 +60,6 @@ export const projects: Project[] = [
   build({
     slug: "grafeia-neo-ktirio",
     title: "Γραφεία σε νέο κτίριο",
-    year: "2025",
     category: "gypsosanides",
     categoryLabel: "Ψευδοροφές & χωρίσματα",
     segment: "epaggelmatikoi",
@@ -74,7 +69,6 @@ export const projects: Project[] = [
   build({
     slug: "ektheseakos-xoros-grafeia",
     title: "Εκθεσιακός χώρος και υποδοχή γραφείων",
-    year: "2025",
     category: "dapeda-ependiseis",
     categoryLabel: "Δάπεδα & επενδύσεις",
     segment: "epaggelmatikoi",
@@ -83,28 +77,25 @@ export const projects: Project[] = [
   }),
   build({
     slug: "katastima-grammikos-fotismos",
-    title: "Κατάστημα με γραμμικό φωτισμό",
-    year: "2025",
+    title: "Επαγγελματικός χώρος με γραμμικό φωτισμό",
     category: "gypsosanides",
     categoryLabel: "Ψευδοροφές & χωρίσματα",
     segment: "epaggelmatikoi",
     photos: ["commercial-linear-lighting", "steel-glass-partition"],
-    scope: ["Λευκή ψευδοροφή με γραμμικά φωτιστικά", "Μεταλλικά κουφώματα με γυαλί", "Επένδυση τεχνητού βράχου"],
+    scope: ["Λευκή ψευδοροφή με γραμμικό φωτισμό", "Μεταλλικά κουφώματα με γυαλί", "Τοίχος με όψη βράχου"],
   }),
   build({
     slug: "xira-domisi-se-exelixi",
     title: "Ξηρά δόμηση σε εξέλιξη",
-    year: "2025",
     category: "gypsosanides",
     categoryLabel: "Γυψοσανίδες",
     segment: "eidikes",
-    photos: ["team-drywall-site", "drywall-framing-worker", "ceiling-ducts-framing", "black-ceiling-linear-led"],
+    photos: ["team-drywall-site", "drywall-framing-worker", "ceiling-ducts-framing", "drywall-partitions", "black-ceiling-linear-led"],
     scope: ["Μεταλλικοί σκελετοί τοίχων και οροφών", "Συντονισμός με αεραγωγούς", "Ψευδοροφή με ενσωματωμένο φωτισμό"],
   }),
   build({
     slug: "opsi-polykatoikias",
     title: "Εργασίες όψης πολυκατοικίας",
-    year: "2025",
     category: "ikriomata",
     categoryLabel: "Ικριώματα",
     segment: "katoikies",
@@ -114,7 +105,6 @@ export const projects: Project[] = [
   build({
     slug: "nees-katoikies",
     title: "Νέες κατοικίες",
-    year: "2025",
     category: "eidikes-ypiresies",
     categoryLabel: "Κατασκευές",
     segment: "katoikies",
@@ -124,7 +114,6 @@ export const projects: Project[] = [
   build({
     slug: "paradosiaki-katoikia",
     title: "Κατοικία με μικροτσιμέντο και πέτρα",
-    year: "2025",
     category: "dapeda-ependiseis",
     categoryLabel: "Δάπεδα & επενδύσεις",
     segment: "katoikies",
@@ -134,7 +123,6 @@ export const projects: Project[] = [
   build({
     slug: "mpania-mikrotsimento",
     title: "Μπάνια από μικροτσιμέντο",
-    year: "2020 – 2025",
     category: "ydravlikes-egkatastaseis",
     categoryLabel: "Υδραυλικά & μπάνια",
     segment: "katoikies",
@@ -144,7 +132,6 @@ export const projects: Project[] = [
   build({
     slug: "marmaro-kai-orofes",
     title: "Μάρμαρο και γυαλιστερές οροφές",
-    year: "2020",
     category: "dapeda-ependiseis",
     categoryLabel: "Δάπεδα & επενδύσεις",
     segment: "katoikies",
@@ -154,7 +141,6 @@ export const projects: Project[] = [
   build({
     slug: "salonia-epixrismata",
     title: "Σαλόνια με επιχρίσματα και ψευδοροφές",
-    year: "2019 – 2020",
     category: "chromatismoi",
     categoryLabel: "Χρωματισμοί",
     segment: "katoikies",
@@ -164,7 +150,6 @@ export const projects: Project[] = [
   build({
     slug: "kouzina-kai-saloni",
     title: "Κουζίνα και σαλόνι",
-    year: "2020",
     category: "gypsosanides",
     categoryLabel: "Γυψοσανίδες",
     segment: "katoikies",
@@ -173,18 +158,16 @@ export const projects: Project[] = [
   }),
   build({
     slug: "eisodos-marmaro",
-    title: "Είσοδος με μαρμάρινες επενδύσεις",
-    year: "2021",
+    title: "Χώρος υποδοχής με μαρμάρινες επενδύσεις",
     category: "dapeda-ependiseis",
     categoryLabel: "Δάπεδα & επενδύσεις",
     segment: "epaggelmatikoi",
-    photos: ["lobby-marble-lounge", "drywall-partitions"],
-    scope: ["Μαρμάρινες επενδύσεις τοίχων", "Κρυφός φωτισμός οροφής", "Χωρίσματα από γυψοσανίδα"],
+    photos: ["lobby-marble-lounge"],
+    scope: ["Μαρμάρινες επενδύσεις τοίχων", "Κρυφός φωτισμός οροφής"],
   }),
   build({
     slug: "aithousa-se-ergasies",
     title: "Επαγγελματική αίθουσα σε εργασίες",
-    year: "2020",
     category: "gypsosanides",
     categoryLabel: "Ψευδοροφές & χωρίσματα",
     segment: "epaggelmatikoi",
@@ -193,13 +176,12 @@ export const projects: Project[] = [
   }),
   build({
     slug: "taratsa-xtistos-kanapes",
-    title: "Ταράτσα με χτιστό καναπέ",
-    year: "2020",
+    title: "Εξωτερικός χώρος με χτιστό καναπέ",
     category: "eidikes-kataskeves",
     categoryLabel: "Ειδικές κατασκευές",
     segment: "katoikies",
     photos: ["terrace-built-in-bench"],
-    scope: ["Χτιστός καναπές σε σχήμα Γ", "Τσιμεντοκονία"],
+    scope: ["Χτιστός γωνιακός καναπές", "Σκούρο γκρι τελείωμα"],
   }),
 ];
 

@@ -18,7 +18,8 @@ export const metadata = createMetadata({
 const onPage = new Set(["eidikes-kataskeves", "eidikes-ypiresies"]);
 
 export default function ServicesPage() {
-  const detailed = services.filter((s) => onPage.has(s.slug));
+  // The card above already shows each service's cover, so the detailed block uses its other photo.
+  const detailed = services.filter((s) => onPage.has(s.slug)).map((s) => ({ ...s, detail: s.gallery?.[1] ?? { src: s.image, alt: s.imageAlt } }));
 
   return (
     <>
@@ -27,8 +28,6 @@ export default function ServicesPage() {
         eyebrow="Υπηρεσίες"
         title="Οι υπηρεσίες μας"
         description="Όλες οι εργασίες μιας ανακαίνισης ή μιας κατασκευαστικής παρέμβασης, από την υποδομή έως τα τελειώματα, με έναν συντονισμό."
-        image="/photos/commercial-linear-lighting.jpg"
-        imageAlt="Επαγγελματικός χώρος με ψευδοροφή και γραμμικό φωτισμό"
         breadcrumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Υπηρεσίες" },
@@ -38,26 +37,26 @@ export default function ServicesPage() {
 
       <section className="bg-[#f4f3f0]/[0.95] py-14 sm:py-20" aria-label="Όλες οι υπηρεσίες">
         <div className="container-site">
-          <ul data-g="stagger" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul data-g="stagger" className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {services.map((s, i) => (
               <li key={s.slug} data-item>
-                <Link href={s.href} className="group flex h-full flex-col overflow-hidden rounded-card bg-white shadow-[0_1px_0_rgba(0,0,0,0.04)] transition duration-500 hover:shadow-card">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-surface">
+                <Link href={s.href} className="group flex h-full overflow-hidden rounded-card bg-white active:scale-[0.99] sm:flex-col shadow-[0_1px_0_rgba(0,0,0,0.04)] transition duration-500 hover:shadow-card">
+                  <div className="relative w-[34%] shrink-0 overflow-hidden bg-surface sm:aspect-[16/10] sm:w-auto">
                     <Image
                       src={s.image}
                       alt={s.imageAlt}
                       fill
-                      sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                      sizes="(min-width: 1024px) 400px, 50vw"
                       className="object-cover transition duration-[1.2s] ease-out group-hover:scale-[1.06]"
                     />
-                    <span className="absolute left-4 top-4 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-charcoal">
+                    <span className="absolute left-4 top-4 hidden rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-charcoal sm:block">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
-                  <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <h2 className="text-lg font-semibold leading-snug text-charcoal transition group-hover:text-brand">{s.title}</h2>
-                    <p className="mt-2 flex-1 text-[14px] leading-relaxed text-muted">{s.summary}</p>
-                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand transition-all group-hover:gap-3">
+                  <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-6">
+                    <h2 className="text-base font-semibold leading-snug text-charcoal transition group-hover:text-brand sm:text-lg">{s.title}</h2>
+                    <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-muted sm:mt-2 sm:text-[14px]">{s.summary}</p>
+                    <span className="mt-3 inline-flex items-center gap-2 text-[13px] font-semibold text-brand transition-all sm:mt-5 sm:text-sm group-hover:gap-3">
                       Περισσότερα <ArrowRight className="h-4 w-4" />
                     </span>
                   </div>
@@ -78,17 +77,8 @@ export default function ServicesPage() {
           <div className="container-site grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
             <div className={`lg:col-span-6 ${i % 2 ? "lg:order-2" : ""}`}>
               <div data-g="clip" data-from={i % 2 ? "right" : "left"} className="relative aspect-[4/3] overflow-hidden rounded-card bg-surface">
-                <Image src={s.image} alt={s.imageAlt} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
+                <Image src={s.detail.src} alt={s.detail.alt} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
               </div>
-              {s.gallery && s.gallery.length > 1 ? (
-                <div className="mt-4 grid grid-cols-3 gap-3">
-                  {s.gallery.filter((g) => g.src !== s.image).slice(0, 3).map((g) => (
-                    <div key={g.src} className="relative aspect-square overflow-hidden rounded-btn bg-surface">
-                      <Image src={g.src} alt={g.alt} fill sizes="200px" className="object-cover" />
-                    </div>
-                  ))}
-                </div>
-              ) : null}
             </div>
             <div data-g="heading" className="lg:col-span-6">
               <p className="kicker flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">

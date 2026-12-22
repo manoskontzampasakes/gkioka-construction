@@ -7,19 +7,20 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 const useIso = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /**
- * All homepage scroll choreography in one place (GSAP + ScrollTrigger).
- * Markup stays fully visible without JS; with `prefers-reduced-motion` nothing moves.
+ * Homepage (and shared page) scroll choreography.
+ * Mobile stays stable: no scrubbed hero fade, no parallax, no scroll-hijack.
+ * Desktop keeps restrained entrance + optional gentle effects.
  *
- * Hooks used in the markup:
- *   data-g="hero"                hero: [data-word] headline, [data-hero-item] supporting items
- *   data-g="heading"             section heading: .kicker, h2, .rule, p
- *   data-g="clip"                image wipes open; its <img> settles from a zoom
- *   data-g="stagger"             children [data-item] rise in turn
- *   data-speed="0.2"             parallax drift (fraction of own height)
- *   data-g="htrack"              horizontal scroll gallery (desktop), inside [data-g="hpin"]
- *   data-g="steps"               process: [data-line] draws, [data-step] light up
- *   data-g="letters"             [data-letter] fly in with scroll
- *   data-g="panel"               slides in from the side
+ * Markup hooks:
+ *   data-g="hero"     [data-word], [data-hero-item], [data-hero-trust]
+ *   data-g="heading"  .kicker, h2, .rule, p
+ *   data-g="clip"     image wipe + settle from a slight zoom
+ *   data-g="stagger"  children [data-item]
+ *   data-speed="0.2"  desktop parallax only
+ *   data-g="htrack"   desktop horizontal gallery inside [data-g="hpin"]
+ *   data-g="backdrop" the fixed background, slow drift on desktop
+ *   data-g="steps" / data-g="vsteps"
+ *   data-g="letters" / data-g="panel" / data-g="bgzoom"
  */
 export function HomeMotion() {
   useIso(() => {
@@ -32,127 +33,200 @@ export function HomeMotion() {
         desktop: "(min-width: 1024px)",
       },
       (ctx) => {
-        const { motion, desktop } = ctx.conditions as { motion: boolean; desktop: boolean };
+        const { motion, desktop } = ctx.conditions as {
+          motion: boolean;
+          desktop: boolean;
+        };
         if (!motion) return;
-        const q = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) =>
-          Array.from(root.querySelectorAll<T>(s));
+
+        const q = <T extends Element = HTMLElement>(
+          s: string,
+          root: ParentNode = document,
+        ) => Array.from(root.querySelectorAll<T>(s));
         const ease = "power3.out";
 
-        /* Scroll progress bar */
+        /* Scroll progress bar — cheap, helpful orientation */
         const bar = document.querySelector("[data-g='progress']");
         if (bar) {
-          gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
+          gsap.fromTo(
+            bar,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              ease: "none",
+              scrollTrigger: { start: 0, end: "max", scrub: 0.3 },
+            },
+          );
         }
 
-        /* Hero: words rise out of their masks, then the block lifts away on scroll */
+        /* Hero: short entrance. Never scrub the copy away on mobile. */
         q("[data-g='hero']").forEach((hero) => {
-          const tl = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.15 });
-          tl.from(q("[data-word]", hero), { yPercent: 115, rotate: 4, duration: 1.3, stagger: 0.08 })
-            .from(q("[data-hero-item]", hero), { y: 28, opacity: 0, duration: 1, stagger: 0.1 }, "-=0.9")
-            .from(q("[data-hero-line]", hero), { scaleX: 0, transformOrigin: "left", duration: 1.2 }, "-=1")
-            .from(q("[data-hero-trust] > *", hero), { y: 30, opacity: 0, duration: 0.9, stagger: 0.08 }, "-=0.8");
+          const tl = gsap.timeline({
+            defaults: { ease: "expo.out" },
+            delay: desktop ? 0.12 : 0.05,
+          });
+          tl.from(q("[data-word]", hero), {
+            yPercent: desktop ? 110 : 70,
+            rotate: desktop ? 3 : 0,
+            duration: desktop ? 1.2 : 0.7,
+            stagger: desktop ? 0.07 : 0.04,
+          })
+            .from(
+              q("[data-hero-item]", hero),
+              {
+                y: desktop ? 24 : 14,
+                opacity: 0,
+                duration: desktop ? 0.9 : 0.55,
+                stagger: 0.08,
+              },
+              desktop ? "-=0.85" : "-=0.45",
+            )
+            .from(
+              q("[data-hero-trust] > *", hero),
+              {
+                y: desktop ? 22 : 12,
+                opacity: 0,
+                duration: desktop ? 0.8 : 0.5,
+                stagger: 0.06,
+              },
+              "-=0.55",
+            );
 
-          const content = hero.querySelector("[data-hero-content]");
-          if (content) {
-            gsap.to(content, {
-              yPercent: -28,
-              opacity: 0,
-              ease: "none",
-              scrollTrigger: { trigger: hero, start: "top top", end: "bottom 30%", scrub: true },
-            });
+          // Desktop only, and keep copy readable — no opacity wipe.
+          if (desktop) {
+            const content = hero.querySelector("[data-hero-content]");
+            if (content) {
+              gsap.to(content, {
+                yPercent: -8,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: hero,
+                  start: "top top",
+                  end: "bottom top",
+                  scrub: true,
+                },
+              });
+            }
           }
-          const cue = hero.querySelector("[data-hero-cue]");
-          if (cue) gsap.to(cue, { y: 10, repeat: -1, yoyo: true, duration: 1.1, ease: "sine.inOut" });
         });
 
-        /* Headlines whose words rise out of masks when they enter */
         q("[data-g='words']").forEach((h) => {
           gsap.from(q("[data-word]", h), {
-            yPercent: 115,
-            rotate: 3,
-            duration: 1.1,
+            yPercent: desktop ? 110 : 60,
+            rotate: desktop ? 2 : 0,
+            duration: desktop ? 1 : 0.65,
             ease: "expo.out",
-            stagger: 0.07,
-            scrollTrigger: { trigger: h, start: "top 88%" },
+            stagger: 0.05,
+            scrollTrigger: { trigger: h, start: "top 90%" },
           });
         });
 
-        /* Section headings */
+        /* Headings: the rule draws, the title rises out of a mask, the text follows. */
         q("[data-g='heading']").forEach((h) => {
-          const tl = gsap.timeline({ scrollTrigger: { trigger: h, start: "top 82%" }, defaults: { ease } });
+          const tl = gsap.timeline({
+            scrollTrigger: { trigger: h, start: "top 88%", once: true },
+            defaults: { ease: "expo.out" },
+          });
           const kicker = h.querySelector(".kicker");
           const title = h.querySelector("h2");
-          const rule = h.querySelector(".rule");
-          const p = h.querySelector("p");
-          if (kicker) tl.from(kicker, { x: -30, opacity: 0, duration: 0.8 });
-          if (title) tl.from(title, { yPercent: 60, opacity: 0, clipPath: "inset(0 0 100% 0)", duration: 1.1 }, "-=0.55");
-          if (rule) tl.from(rule, { scaleX: 0, transformOrigin: "left", duration: 1.2 }, "-=0.8");
-          if (p) tl.from(p, { y: 24, opacity: 0, duration: 0.9 }, "-=0.9");
+          const rule = h.querySelector(".kicker > span, .rule");
+          const text = q("p:not(.kicker)", h).slice(0, 4);
+          if (kicker) tl.from(kicker, { opacity: 0, duration: 0.5 }, 0);
+          if (rule) tl.from(rule, { scaleX: 0, transformOrigin: "left", duration: 0.9 }, 0);
+          if (title)
+            tl.fromTo(
+              title,
+              { y: desktop ? 44 : 26, clipPath: "inset(0% 0% 100% 0%)" },
+              { y: 0, clipPath: "inset(0% 0% -20% 0%)", duration: desktop ? 1.1 : 0.85, clearProps: "clipPath,transform" },
+              0.08,
+            );
+          if (text.length) tl.from(text, { y: 16, opacity: 0, duration: 0.8, stagger: 0.08, clearProps: "transform,opacity" }, 0.3);
         });
 
-        /* Image wipes */
+        /* Photos: wipe open once while the picture settles from a slight zoom. */
         q("[data-g='clip']").forEach((el) => {
           const from = el.dataset.from ?? "bottom";
           const start =
-            from === "left" ? "inset(0 100% 0 0)" : from === "right" ? "inset(0 0 0 100%)" : "inset(100% 0 0 0)";
-          gsap.fromTo(
-            el,
-            { clipPath: start },
-            { clipPath: "inset(0% 0% 0% 0%)", duration: 1.5, ease: "expo.inOut", scrollTrigger: { trigger: el, start: "top 85%" } },
-          );
+            from === "left"
+              ? "inset(0% 100% 0% 0%)"
+              : from === "right"
+                ? "inset(0% 0% 0% 100%)"
+                : "inset(100% 0% 0% 0%)";
+          const duration = desktop ? 1.3 : 0.95;
+          const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+          tl.fromTo(el, { clipPath: start }, { clipPath: "inset(0% 0% 0% 0%)", duration, ease: "expo.inOut", clearProps: "clipPath" }, 0);
           const img = el.querySelector("img");
-          if (img) {
-            gsap.fromTo(
-              img,
-              { scale: 1.3 },
-              { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } },
-            );
-          }
+          if (img) tl.from(img, { scale: desktop ? 1.18 : 1.12, duration: duration + 0.5, ease: "power3.out", clearProps: "transform" }, 0.1);
         });
 
-        /* Staggered groups */
+        /* Lists: every item rises when it reaches the screen itself, so long lists never finish out of view. */
         q("[data-g='stagger']").forEach((g) => {
-          gsap.from(q("[data-item]", g), {
-            y: 60,
-            opacity: 0,
-            duration: 1.1,
-            ease,
-            stagger: 0.12,
-            scrollTrigger: { trigger: g, start: "top 80%" },
+          const items = q("[data-item]", g);
+          gsap.set(items, { y: desktop ? 36 : 22, opacity: 0 });
+          ScrollTrigger.batch(items, {
+            start: "top 94%",
+            once: true,
+            onEnter: (batch) =>
+              gsap.to(batch, {
+                y: 0,
+                opacity: 1,
+                duration: desktop ? 0.9 : 0.65,
+                ease,
+                stagger: desktop ? 0.09 : 0.06,
+                overwrite: true,
+                clearProps: "transform,opacity",
+              }),
           });
         });
 
-        /* Side panels */
+        /* The fixed background drifts slowly through the page (large screens). */
+        const backdrop = document.querySelector("[data-g='backdrop']");
+        if (backdrop && desktop) {
+          gsap.fromTo(
+            backdrop,
+            { scale: 1 },
+            { scale: 1.1, transformOrigin: "50% 60%", ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.8 } },
+          );
+        }
+
         q("[data-g='panel']").forEach((p) => {
           gsap.from(p, {
-            x: p.dataset.from === "left" ? -80 : 80,
+            x: desktop ? (p.dataset.from === "left" ? -48 : 48) : 0,
+            y: desktop ? 0 : 16,
             opacity: 0,
-            duration: 1.3,
+            duration: desktop ? 1.1 : 0.55,
             ease,
-            scrollTrigger: { trigger: p, start: "top 80%" },
+            scrollTrigger: { trigger: p, start: "top 88%" },
           });
         });
 
-        /* Parallax drift */
-        q("[data-speed]").forEach((el) => {
-          const s = parseFloat(el.dataset.speed || "0");
-          gsap.fromTo(
-            el,
-            { yPercent: s * 50 },
-            {
-              yPercent: -s * 50,
-              ease: "none",
-              scrollTrigger: { trigger: el.parentElement ?? el, start: "top bottom", end: "bottom top", scrub: true },
-            },
-          );
-        });
+        /* Parallax: desktop only — fights touch scroll on phones. */
+        if (desktop) {
+          q("[data-speed]").forEach((el) => {
+            const s = parseFloat(el.dataset.speed || "0");
+            gsap.fromTo(
+              el,
+              { yPercent: s * 40 },
+              {
+                yPercent: -s * 40,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: el.parentElement ?? el,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: true,
+                },
+              },
+            );
+          });
+        }
 
-        /* Horizontal gallery (desktop only) */
         if (desktop) {
           q("[data-g='hpin']").forEach((pin) => {
             const track = pin.querySelector<HTMLElement>("[data-g='htrack']");
             if (!track) return;
-            const distance = () => Math.max(0, track.scrollWidth - pin.clientWidth);
+            const distance = () =>
+              Math.max(0, track.scrollWidth - pin.clientWidth);
             gsap.to(track, {
               x: () => -distance(),
               ease: "none",
@@ -166,94 +240,172 @@ export function HomeMotion() {
                 anticipatePin: 1,
               },
             });
-            q("[data-hcard] img", track).forEach((img) => {
-              gsap.fromTo(img, { scale: 1.18 }, { scale: 1, ease: "none", scrollTrigger: { trigger: pin, start: "top top", end: () => `+=${distance()}`, scrub: true } });
-            });
           });
         }
 
-        /* Process line + steps */
+        /* Process: scrub on desktop, one-shot on mobile */
         q("[data-g='steps']").forEach((s) => {
           const line = s.querySelector("[data-line]");
-          const st = { trigger: s, start: "top 70%", end: "bottom 60%", scrub: true };
-          if (line) gsap.fromTo(line, { scaleX: 0 }, { scaleX: 1, ease: "none", transformOrigin: "left", scrollTrigger: st });
-          q("[data-step]", s).forEach((step, i, all) => {
+          if (desktop) {
+            const st = {
+              trigger: s,
+              start: "top 70%",
+              end: "bottom 60%",
+              scrub: true,
+            };
+            if (line)
+              gsap.fromTo(
+                line,
+                { scaleX: 0 },
+                {
+                  scaleX: 1,
+                  ease: "none",
+                  transformOrigin: "left",
+                  scrollTrigger: st,
+                },
+              );
+            q("[data-step]", s).forEach((step, i, all) => {
+              gsap.fromTo(
+                step,
+                { opacity: 0.35, y: 24 },
+                {
+                  opacity: 1,
+                  y: 0,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: s,
+                    start: () =>
+                      `top+=${(i / all.length) * s.offsetHeight * 0.55} 75%`,
+                    end: () =>
+                      `top+=${((i + 1) / all.length) * s.offsetHeight * 0.55} 60%`,
+                    scrub: true,
+                  },
+                },
+              );
+            });
+          } else {
+            if (line) {
+              gsap.from(line, {
+                scaleX: 0,
+                transformOrigin: "left",
+                duration: 0.7,
+                ease,
+                scrollTrigger: { trigger: s, start: "top 85%" },
+              });
+            }
+            gsap.from(q("[data-step]", s), {
+              y: 16,
+              opacity: 0,
+              duration: 0.55,
+              stagger: 0.08,
+              ease,
+              scrollTrigger: { trigger: s, start: "top 88%" },
+            });
+          }
+        });
+
+        q("[data-g='vsteps']").forEach((s) => {
+          const line = s.querySelector("[data-line]");
+          if (desktop) {
+            if (line) {
+              gsap.fromTo(
+                line,
+                { scaleY: 0 },
+                {
+                  scaleY: 1,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: s,
+                    start: "top 75%",
+                    end: "bottom 55%",
+                    scrub: true,
+                  },
+                },
+              );
+            }
+            q("[data-icon]", s).forEach((icon) => {
+              gsap.from(icon, {
+                scale: 0.7,
+                opacity: 0,
+                duration: 0.6,
+                ease: "back.out(1.6)",
+                scrollTrigger: { trigger: icon, start: "top 88%" },
+              });
+            });
+            q("[data-step]", s).forEach((step) => {
+              gsap.from(step, {
+                opacity: 0,
+                x: 16,
+                duration: 0.55,
+                ease,
+                scrollTrigger: { trigger: step, start: "top 88%" },
+              });
+            });
+          } else {
+            if (line) {
+              gsap.from(line, {
+                scaleY: 0,
+                duration: 0.7,
+                ease,
+                scrollTrigger: { trigger: s, start: "top 85%" },
+              });
+            }
+            gsap.from(q("[data-step]", s), {
+              y: 14,
+              opacity: 0,
+              duration: 0.5,
+              stagger: 0.07,
+              ease,
+              scrollTrigger: { trigger: s, start: "top 88%" },
+            });
+          }
+        });
+
+        q("[data-g='letters']").forEach((w) => {
+          if (desktop) {
+            gsap.from(q("[data-letter]", w), {
+              yPercent: 80,
+              opacity: 0,
+              ease: "none",
+              stagger: 0.05,
+              scrollTrigger: {
+                trigger: w,
+                start: "top 95%",
+                end: "top 70%",
+                scrub: 0.5,
+              },
+            });
+          } else {
+            gsap.from(q("[data-letter]", w), {
+              y: 12,
+              opacity: 0,
+              duration: 0.45,
+              stagger: 0.03,
+              ease,
+              scrollTrigger: { trigger: w, start: "top 92%" },
+            });
+          }
+        });
+
+        if (desktop) {
+          q("[data-g='bgzoom']").forEach((el) => {
             gsap.fromTo(
-              step,
-              { opacity: 0.25, y: 40 },
+              el,
+              { scale: 1.12 },
               {
-                opacity: 1,
-                y: 0,
+                scale: 1,
                 ease: "none",
                 scrollTrigger: {
-                  trigger: s,
-                  start: () => `top+=${(i / all.length) * s.offsetHeight * 0.6} 75%`,
-                  end: () => `top+=${((i + 1) / all.length) * s.offsetHeight * 0.6} 60%`,
+                  trigger: el.parentElement ?? el,
+                  start: "top bottom",
+                  end: "bottom top",
                   scrub: true,
                 },
               },
             );
           });
-        });
+        }
 
-        /* Process (original layout): a vertical red line draws, steps light up in turn */
-        q("[data-g='vsteps']").forEach((s) => {
-          const line = s.querySelector("[data-line]");
-          if (line) {
-            gsap.fromTo(line, { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: s, start: "top 75%", end: "bottom 55%", scrub: true } });
-          }
-          q("[data-icon]", s).forEach((icon) => {
-            gsap.fromTo(
-              icon,
-              { scale: 0.4, rotate: -25 },
-              { scale: 1, rotate: 0, ease: "back.out(2)", scrollTrigger: { trigger: icon, start: "top 85%", end: "top 60%", scrub: true } },
-            );
-          });
-          q("[data-step]", s).forEach((step) => {
-            gsap.fromTo(
-              step,
-              { opacity: 0.3, x: 24 },
-              { opacity: 1, x: 0, ease: "none", scrollTrigger: { trigger: step, start: "top 85%", end: "top 55%", scrub: true } },
-            );
-          });
-        });
-
-        /* Project carousel glides sideways while the section passes through the screen */
-        q<HTMLElement>("[data-hscroll]").forEach((sc) => {
-          const max = () => Math.max(0, sc.scrollWidth - sc.clientWidth);
-          const proxy = { x: 0 };
-          gsap.to(proxy, {
-            x: 1,
-            ease: "none",
-            scrollTrigger: { trigger: sc, start: "top 85%", end: "bottom 15%", scrub: 0.8, invalidateOnRefresh: true },
-            onUpdate: () => {
-              sc.scrollLeft = proxy.x * max();
-            },
-          });
-        });
-
-        /* Letters */
-        q("[data-g='letters']").forEach((w) => {
-          gsap.from(q("[data-letter]", w), {
-            yPercent: 120,
-            rotate: 8,
-            opacity: 0,
-            ease: "none",
-            stagger: 0.06,
-            scrollTrigger: { trigger: w, start: "top 100%", end: "top 65%", scrub: 0.6 },
-          });
-        });
-
-        /* Generic zoom-out for section background photos */
-        q("[data-g='bgzoom']").forEach((el) => {
-          gsap.fromTo(
-            el,
-            { scale: 1.25 },
-            { scale: 1, ease: "none", scrollTrigger: { trigger: el.parentElement ?? el, start: "top bottom", end: "bottom top", scrub: true } },
-          );
-        });
-
-        // Images arriving late change heights: recompute once everything is loaded.
         const refresh = () => ScrollTrigger.refresh();
         window.addEventListener("load", refresh);
         return () => window.removeEventListener("load", refresh);
@@ -267,7 +419,7 @@ export function HomeMotion() {
     <div
       data-g="progress"
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] origin-left scale-x-0 bg-brand motion-reduce:hidden"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left scale-x-0 bg-brand motion-reduce:hidden"
     />
   );
 }

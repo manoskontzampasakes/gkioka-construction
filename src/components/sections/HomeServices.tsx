@@ -1,10 +1,7 @@
-"use client";
-
-import { useState, useTransition } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  Construction,
   Droplets,
   Hammer,
   Home,
@@ -12,13 +9,10 @@ import {
   Paintbrush,
   SquareStack,
   Thermometer,
-  Construction,
   Wrench,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Service } from "@/data/services";
-import { Reveal } from "@/components/shared/Reveal";
-import { cn } from "@/lib/utils";
 
 const iconBySlug: Record<string, LucideIcon> = {
   thermomonoseis: Thermometer,
@@ -32,199 +26,53 @@ const iconBySlug: Record<string, LucideIcon> = {
   "eidikes-ypiresies": Wrench,
 };
 
+/** All services as direct links: compact rows on phones, a 3×3 grid on larger screens. */
 export function HomeServices({ services }: { services: Service[] }) {
-  const [active, setActive] = useState(0);
-  const [, startTransition] = useTransition();
-  const current = services[active] ?? services[0];
-  if (!current) return null;
-
   return (
-    <section className="bg-white/[0.94] py-12 sm:py-16 lg:py-24">
+    <section className="bg-white/[0.95] py-12 sm:py-16 lg:py-24" aria-labelledby="services-title">
       <div className="container-site">
-        {/* ——— Mobile ——— */}
-        <div className="lg:hidden">
-          <Reveal direction="up">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
+        <div data-g="heading" className="grid gap-3 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <div className="lg:col-span-7">
+            <span className="kicker flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
+              <span className="h-px w-8 bg-brand" aria-hidden="true" />
               Υπηρεσίες
-            </p>
-            <h2 className="mt-2 text-[1.55rem] font-semibold leading-[1.15] tracking-[-0.025em] text-charcoal">
+            </span>
+            <h2 id="services-title" className="mt-3 text-[1.55rem] font-semibold leading-[1.15] tracking-[-0.025em] text-charcoal sm:text-[clamp(1.85rem,2.8vw,2.65rem)]">
               Ολοκληρωμένες κατασκευαστικές υπηρεσίες.
             </h2>
-            <p className="mt-3 text-[14px] leading-relaxed text-muted">
-              Θερμομονώσεις, ξηρά δόμηση, δάπεδα, χρωματισμοί, σκυροδέματα, ικριώματα και υδραυλικά, με συντονισμό όλων των εργασιών.
-            </p>
-          </Reveal>
-
-          <div data-g="clip" className="relative mt-7 aspect-[16/10] overflow-hidden rounded-card bg-surface">
-            <Image
-              key={current.slug}
-              src={current.image}
-              alt={current.imageAlt}
-              fill
-              sizes="100vw"
-              className="svc-swap object-cover"
-            />
           </div>
-
-          <ul className="mt-5 divide-y divide-charcoal/10 border-y border-charcoal/10">
-            {services.map((service, i) => {
-              const Icon = iconBySlug[service.slug] ?? Home;
-              const selected = i === active;
-              return (
-                <li key={service.slug}>
-                  <button
-                    type="button"
-                    onClick={() => startTransition(() => setActive(i))}
-                    className={cn(
-                      "flex w-full items-center gap-3 py-3.5 text-left transition",
-                      selected ? "text-charcoal" : "text-charcoal/70",
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        "flex h-9 w-9 shrink-0 items-center justify-center rounded-btn",
-                        selected
-                          ? "bg-brand text-white"
-                          : "bg-surface text-brand",
-                      )}
-                    >
-                      <Icon className="h-4 w-4" strokeWidth={1.75} />
-                    </span>
-                    <span className="min-w-0 flex-1 text-[14px] font-semibold">
-                      {service.shortTitle}
-                    </span>
-                    {selected ? (
-                      <span className="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                    ) : null}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-
-          <div className="mt-5 rounded-card bg-surface p-4">
-            <h3 className="text-base font-semibold text-charcoal">
-              {current.title}
-            </h3>
-            <p className="mt-2 text-[13px] leading-relaxed text-muted">
-              {current.summary}
-            </p>
-            <Link
-              href={current.href}
-              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand"
-            >
-              Μάθετε περισσότερα
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <Link
-            href="/ypiresies"
-            className="mt-5 flex w-full items-center justify-center gap-2 rounded-btn border border-brand px-5 py-3 text-sm font-semibold text-brand"
-          >
-            Όλες οι Υπηρεσίες
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          <p className="text-[15px] leading-relaxed text-muted lg:col-span-5">
+            Συντονίζουμε όλες τις εργασίες, ώστε κάθε στάδιο να ακολουθεί ομαλά το προηγούμενο.
+          </p>
         </div>
 
-        {/* ——— Laptop / desktop: mockup two-column ——— */}
-        <div className="hidden lg:block">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
-            <Reveal className="lg:col-span-5" direction="up">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
-                Υπηρεσίες
-              </p>
-              <h2 className="mt-3 text-[clamp(1.85rem,2.8vw,2.65rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-charcoal">
-                Ολοκληρωμένες κατασκευαστικές υπηρεσίες.
-              </h2>
-              <p className="mt-4 text-[15px] leading-relaxed text-muted xl:text-base">
-                Θερμομονώσεις, ξηρά δόμηση, δάπεδα και επενδύσεις, χρωματισμοί, σκυροδέματα, ικριώματα και υδραυλικά. Συντονίζουμε όλες τις εργασίες, ώστε κάθε στάδιο να ακολουθεί ομαλά το προηγούμενο.
-              </p>
-              <Link
-                href="/ypiresies"
-                className="mt-8 inline-flex items-center gap-2 rounded-btn border border-brand px-5 py-3 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white"
-              >
-                Όλες οι Υπηρεσίες
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Reveal>
-
-            <Reveal className="lg:col-span-7" delay={80} direction="up">
-              <div data-g="clip" data-from="right" className="relative aspect-[16/11] overflow-hidden rounded-card bg-surface shadow-soft xl:aspect-[16/10]">
-                <div className="absolute inset-0 [clip-path:polygon(9%_0,100%_0,100%_100%,0_100%)]">
-                  <Image
-                    key={current.slug}
-                    src={current.image}
-                    alt={current.imageAlt}
-                    fill
-                    sizes="(max-width: 1280px) 55vw, 640px"
-                    className="svc-swap object-cover"
-                    priority={false}
-                  />
-                </div>
-                <div
-                  className="pointer-events-none absolute inset-y-0 left-0 w-[9%]"
-                  aria-hidden
+        <ul
+          data-g="stagger"
+          className="mt-7 border-t border-charcoal/10 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-4 sm:border-0 lg:grid-cols-3 lg:gap-5"
+        >
+          {services.map((s) => {
+            const Icon = iconBySlug[s.slug] ?? Home;
+            return (
+              <li key={s.slug} data-item className="border-b border-charcoal/10 sm:border-0">
+                <Link
+                  href={s.href}
+                  className="group flex h-full items-center gap-4 py-4 transition active:bg-surface sm:items-start sm:rounded-card sm:border sm:border-charcoal/10 sm:bg-white sm:p-6 sm:duration-500 sm:hover:-translate-y-1 sm:hover:border-brand/40 sm:hover:shadow-card"
                 >
-                  <div className="absolute inset-y-[-10%] left-[calc(9%-3px)] w-[3px] origin-center -skew-x-[12deg] bg-brand" />
-                </div>
-              </div>
-            </Reveal>
-          </div>
-
-          <div
-            className="mt-12 grid grid-cols-9 overflow-hidden rounded-card border border-charcoal/10"
-            role="tablist"
-            data-g="clip"
-            data-from="left"
-          >
-            {services.map((service, i) => {
-              const Icon = iconBySlug[service.slug] ?? Home;
-              const selected = i === active;
-              return (
-                <button
-                  key={service.slug}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => startTransition(() => setActive(i))}
-                  onMouseEnter={() => startTransition(() => setActive(i))}
-                  className={cn(
-                    "flex flex-col items-center gap-2.5 border-r border-charcoal/10 px-2 py-5 text-center transition last:border-r-0 xl:px-3 xl:py-6",
-                    selected
-                      ? "bg-brand-soft text-charcoal shadow-[inset_0_-3px_0_0_#C92332]"
-                      : "bg-white text-muted hover:bg-surface hover:text-charcoal",
-                  )}
-                >
-                  <Icon
-                    className={cn(
-                      "h-5 w-5 xl:h-6 xl:w-6",
-                      selected ? "text-brand" : "text-charcoal/50",
-                    )}
-                    strokeWidth={1.6}
-                  />
-                  <span className="text-[11px] font-semibold leading-snug xl:text-xs">
-                    {service.shortTitle}
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-btn bg-brand-soft text-brand transition duration-500 group-hover:bg-brand group-hover:text-white">
+                    <Icon className="h-5 w-5" strokeWidth={1.7} />
                   </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-6 flex items-center justify-between gap-6 border-b border-charcoal/8 pb-2">
-            <p className="max-w-2xl text-[15px] leading-relaxed text-muted">
-              <span className="font-semibold text-charcoal">{current.title}.</span>{" "}
-              {current.summary}
-            </p>
-            <Link
-              href={current.href}
-              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-brand transition hover:gap-3"
-            >
-              Μάθετε περισσότερα
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15px] font-semibold leading-snug text-charcoal sm:text-[1.05rem]">{s.shortTitle}</span>
+                    <span className="mt-1 block text-[13px] leading-relaxed text-muted sm:mt-2 sm:text-[14px]">
+                      {s.summary}
+                    </span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-charcoal/35 transition group-hover:translate-x-1 group-hover:text-brand sm:mt-1" />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

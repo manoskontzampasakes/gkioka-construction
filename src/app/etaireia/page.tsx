@@ -6,7 +6,6 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { ApproachSteps } from "@/components/sections/ApproachSteps";
 import { CTASection } from "@/components/sections/CTASection";
 import { HomeMotion } from "@/components/home/HomeMotion";
-import { HomeBuildToDone, HomeSectors } from "@/components/home/HomeExtras";
 import { company } from "@/data/company";
 import { photo } from "@/data/photos";
 import { services } from "@/data/services";
@@ -54,8 +53,7 @@ const h2 = "text-[1.6rem] font-semibold leading-[1.12] tracking-[-0.025em] text-
 
 export default function AboutPage() {
   const main = photo("team-drywall-site");
-  const detail = photo("drywall-framing-worker");
-  const finish = photo("kitchen-stone-wall");
+  const detail = photo("commercial-hall-progress");
 
   return (
     <>
@@ -64,8 +62,6 @@ export default function AboutPage() {
         eyebrow="Η Εταιρεία"
         title={`Η ${company.name}`}
         description="Ανακαινίσεις κατοικιών και επαγγελματικών χώρων, μαζί με όλες τις κατασκευαστικές εργασίες που τις συνοδεύουν."
-        image="/photos/stair-elevator-lobby.jpg"
-        imageAlt="Κεφαλόσκαλο με ανελκυστήρα και μεταλλικό κιγκλίδωμα σε κτίριο γραφείων"
         breadcrumbs={[
           { label: "Αρχική", href: "/" },
           { label: "Η Εταιρεία" },
@@ -119,13 +115,8 @@ export default function AboutPage() {
             <div data-g="clip" data-from="right" className="relative aspect-[4/3] overflow-hidden rounded-card bg-surface">
               <Image src={main.src} alt={main.alt} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-4 sm:mt-5 sm:gap-5 lg:absolute lg:-bottom-16 lg:-left-12 lg:mt-0 lg:grid-cols-1 lg:gap-0">
-              <div data-speed="-0.12" className="relative aspect-[3/4] overflow-hidden rounded-card bg-surface ring-8 ring-white lg:w-44 xl:w-52">
-                <Image src={detail.src} alt={detail.alt} fill sizes="220px" className="object-cover" />
-              </div>
-              <div className="relative aspect-[3/4] overflow-hidden rounded-card bg-surface lg:hidden">
-                <Image src={finish.src} alt={finish.alt} fill sizes="50vw" className="object-cover" />
-              </div>
+            <div data-speed="-0.12" className="relative mt-3 aspect-[16/9] overflow-hidden rounded-card bg-surface sm:mt-5 lg:absolute lg:-bottom-16 lg:-left-12 lg:mt-0 lg:aspect-[4/3] lg:w-64 lg:ring-8 lg:ring-white xl:w-72">
+              <Image src={detail.src} alt={detail.alt} fill sizes="(min-width: 1024px) 300px, 100vw" className="object-cover" />
             </div>
           </div>
         </div>
@@ -140,21 +131,23 @@ export default function AboutPage() {
               Τέσσερις αρχές σε κάθε έργο.
             </h2>
           </div>
-          <ul data-g="stagger" className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          <ul data-g="stagger" className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5">
             {values.map(({ icon: Icon, title, text }, i) => (
               <li
                 key={title}
                 data-item
-                className="group relative flex flex-col rounded-card border border-charcoal/8 bg-white p-6 transition-shadow duration-500 hover:shadow-card sm:p-7"
+                className="group relative flex gap-4 rounded-card border border-charcoal/8 bg-white p-5 transition-shadow duration-500 hover:shadow-card sm:flex-col sm:gap-0 sm:p-7"
               >
-                <div className="flex items-center justify-between">
+                <div className="flex shrink-0 items-start justify-between sm:items-center">
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft text-brand transition group-hover:bg-brand group-hover:text-white">
                     <Icon className="h-5 w-5" strokeWidth={1.7} />
                   </span>
-                  <span className="text-sm font-semibold text-charcoal/25">0{i + 1}</span>
+                  <span className="hidden text-sm font-semibold text-charcoal/25 sm:block">0{i + 1}</span>
                 </div>
-                <h3 className="mt-6 text-lg font-semibold text-charcoal">{title}</h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-muted">{text}</p>
+                <div>
+                  <h3 className="text-base font-semibold text-charcoal sm:mt-6 sm:text-lg">{title}</h3>
+                  <p className="mt-1 text-[14px] leading-relaxed text-muted sm:mt-2">{text}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -203,10 +196,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <HomeSectors />
-      <div>
-        <HomeBuildToDone />
-      </div>
       <ApproachSteps />
       <CTASection />
     </>
