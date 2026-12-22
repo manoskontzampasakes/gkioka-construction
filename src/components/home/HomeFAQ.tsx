@@ -1,3 +1,4 @@
+import { DepthArt } from "@/components/shared/DepthArt";
 import Link from "next/link";
 import { FAQAccordion } from "@/components/shared/FAQAccordion";
 import { company } from "@/data/company";
@@ -38,10 +39,11 @@ export const homeFaqs = [
 
 export function HomeFAQ() {
   return (
-    <section className="depth depth-b bg-[#f4f3f0]/[0.95] py-16 sm:py-24" aria-labelledby="home-faq-title">
+    <section className="depth bg-[#f4f3f0]/[0.95] py-16 sm:py-24" aria-labelledby="home-faq-title">
+      <DepthArt kind="b" strong />
       <JsonLd data={faqSchema(homeFaqs)} />
-      <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <div data-g="heading" className="lg:col-span-4">
+      <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div data-g="heading" className="lg:col-span-4 xl:col-span-4">
           <p className="kicker flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
             <span className="h-px w-8 bg-brand" aria-hidden="true" />
             Συχνές ερωτήσεις
@@ -60,7 +62,7 @@ export function HomeFAQ() {
             .
           </p>
         </div>
-        <div className="lg:col-span-8">
+        <div className="lg:col-span-5">
           <FAQAccordion items={homeFaqs} />
         </div>
       </div>

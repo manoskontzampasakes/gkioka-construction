@@ -1,3 +1,4 @@
+import { DepthArt } from "@/components/shared/DepthArt";
 import Link from "next/link";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { siteIndex } from "@/data/site-index";
@@ -19,7 +20,8 @@ export default function SiteMapPage() {
         description="Όλες οι σελίδες του site, συγκεντρωμένες."
         breadcrumbs={[{ label: "Αρχική", href: "/" }, { label: "Χάρτης ιστότοπου" }]}
       />
-      <section className="depth depth-c bg-white/[0.96] py-14 sm:py-20">
+      <section className="depth bg-white/[0.96] py-14 sm:py-20">
+        <DepthArt kind="c" />
         <div className="container-site grid gap-x-12 gap-y-12 sm:grid-cols-2">
           {siteIndex.map((group) => (
             <div key={group.title}>

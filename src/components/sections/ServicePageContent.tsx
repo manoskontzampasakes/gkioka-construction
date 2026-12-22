@@ -1,3 +1,4 @@
+import { DepthArt } from "@/components/shared/DepthArt";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
@@ -71,7 +72,8 @@ export function ServicePageContent({
       ) : null}
 
       {/* Overview + quote form */}
-      <section className="depth depth-a bg-white/[0.94] py-14 sm:py-20 lg:py-24" aria-labelledby={`${service.slug}-overview`}>
+      <section className="depth bg-white/[0.94] py-14 sm:py-20 lg:py-24" aria-labelledby={`${service.slug}-overview`}>
+        <DepthArt kind="a" />
         <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className={form ? "lg:col-span-7" : "lg:col-span-12 lg:max-w-4xl"}>
             <div data-g="heading">
@@ -139,7 +141,8 @@ export function ServicePageContent({
 
       {/* Steps */}
       {service.process?.length ? (
-        <section className="depth depth-b bg-[#f4f3f0]/[0.95] py-14 sm:py-20" aria-labelledby={`${service.slug}-steps`}>
+        <section className="depth bg-[#f4f3f0]/[0.95] py-14 sm:py-20" aria-labelledby={`${service.slug}-steps`}>
+          <DepthArt kind="b" />
           <div className="container-site">
             <div data-g="heading" className="max-w-2xl">
               <Kicker>Βήματα εργασιών</Kicker>
@@ -202,7 +205,8 @@ export function ServicePageContent({
 
       {/* Related projects */}
       {projects.length ? (
-        <section className="depth depth-c bg-white/[0.94] py-14 sm:py-20" aria-labelledby={`${service.slug}-projects`}>
+        <section className="depth bg-white/[0.94] py-14 sm:py-20" aria-labelledby={`${service.slug}-projects`}>
+          <DepthArt kind="c" />
           <div className="container-site">
             <div data-g="heading" className="max-w-2xl">
               <Kicker>Σχετικά έργα</Kicker>
@@ -217,7 +221,8 @@ export function ServicePageContent({
 
       {/* FAQ */}
       {service.faqs?.length ? (
-        <section className="depth depth-a bg-[#f4f3f0]/[0.95] py-14 sm:py-20" aria-labelledby={`${service.slug}-faq`}>
+        <section className="depth bg-[#f4f3f0]/[0.95] py-14 sm:py-20" aria-labelledby={`${service.slug}-faq`}>
+          <DepthArt kind="a" />
           <div className="container-site grid gap-8 lg:grid-cols-12 lg:gap-16">
             <div data-g="heading" className="lg:col-span-4">
               <Kicker>Συχνές ερωτήσεις</Kicker>

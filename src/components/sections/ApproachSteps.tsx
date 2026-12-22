@@ -1,3 +1,4 @@
+import { DepthArt } from "@/components/shared/DepthArt";
 import {
   CheckCircle2,
   ClipboardList,
@@ -16,7 +17,8 @@ const icons: LucideIcon[] = [
 
 export function ApproachSteps() {
   return (
-    <section className="depth depth-a bg-white/[0.94] py-12 sm:py-16 lg:py-24">
+    <section className="depth bg-white/[0.94] py-12 sm:py-16 lg:py-24">
+      <DepthArt kind="a" />
       <div className="container-site">
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-20">
           <div data-g="heading" className="lg:col-span-5 lg:sticky lg:top-28">

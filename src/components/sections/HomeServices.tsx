@@ -1,3 +1,4 @@
+import { DepthArt } from "@/components/shared/DepthArt";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -30,7 +31,8 @@ const iconBySlug: Record<string, LucideIcon> = {
 /** Every service in one low row. All of them are in the page; a few are on screen at a time. */
 export function HomeServices({ services }: { services: Service[] }) {
   return (
-    <section className="depth depth-b bg-white/[0.95] py-12 sm:py-14 lg:py-16" aria-labelledby="services-title">
+    <section className="depth bg-white/[0.95] py-12 sm:py-14 lg:py-16" aria-labelledby="services-title">
+      <DepthArt kind="a" strong />
       <ServiceRow
         heading={
           <div data-g="heading" className="max-w-xl">

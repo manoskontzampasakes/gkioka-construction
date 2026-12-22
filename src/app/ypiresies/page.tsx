@@ -1,3 +1,4 @@
+import { DepthArt } from "@/components/shared/DepthArt";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
@@ -35,7 +36,8 @@ export default function ServicesPage() {
       />
       <HomeMotion />
 
-      <section className="depth depth-c bg-[#f4f3f0]/[0.95] py-14 sm:py-20" aria-label="Όλες οι υπηρεσίες">
+      <section className="depth bg-[#f4f3f0]/[0.95] py-14 sm:py-20" aria-label="Όλες οι υπηρεσίες">
+        <DepthArt kind="c" />
         <div className="container-site">
           <ul data-g="stagger" className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {services.map((s, i) => (

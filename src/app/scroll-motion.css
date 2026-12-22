@@ -110,11 +110,11 @@
       animation-range: entry 20% exit 0%;
     }
 
-    /* 3D drawings behind the white sections turn slightly as they pass. */
+    /* 3D renders behind the white sections drift slowly as they pass. */
     .depth {
       view-timeline: --depth block;
     }
-    .depth::before {
+    .depth-art img {
       animation: sm-depth linear both;
       animation-timeline: --depth;
     }
@@ -272,51 +272,61 @@
 }
 @keyframes sm-depth {
   from {
-    transform: perspective(1200px) translateY(90px) rotateY(-26deg) rotateX(10deg);
+    transform: translateY(5%) scale(1.1);
   }
   to {
-    transform: perspective(1200px) translateY(-90px) rotateY(18deg) rotateX(-8deg);
+    transform: translateY(-5%) scale(1.02);
   }
 }
 
-/* Light 3D construction drawings behind the plain white sections. Three small SVG files, no script. */
+/* Realistic 3D renders behind the plain white sections; "multiply" melts their white paper into the page. */
 .depth {
   position: relative;
   isolation: isolate;
   overflow: clip;
 }
-.depth::before {
-  content: "";
+.depth-art {
   position: absolute;
   z-index: -1;
-  top: 24px;
-  right: -4%;
-  width: min(48vw, 620px);
-  aspect-ratio: 1;
+  top: 0;
+  right: 0;
+  width: min(48vw, 860px);
+  max-height: 100%;
+  overflow: clip;
   pointer-events: none;
-  background: url("/depth/frame.svg") center / contain no-repeat;
-  opacity: 0.62;
+  mix-blend-mode: multiply;
+  opacity: 0.34;
+  mask-image: linear-gradient(to left, #000 35%, transparent 92%), linear-gradient(#000 70%, transparent);
+  mask-composite: intersect;
 }
-.depth-b::before {
-  background-image: url("/depth/room.svg");
+.depth-art img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-.depth-c::before {
+.depth-art-c {
   top: auto;
-  right: auto;
   bottom: 0;
-  left: -8%;
-  opacity: 0.5;
-  background-image: url("/depth/stairs.svg");
+  mask-image: linear-gradient(to left, #000 35%, transparent 92%), linear-gradient(to top, #000 70%, transparent);
+}
+.depth-art-strong {
+  width: min(58vw, 1080px);
+  opacity: 1;
+}
+.depth-art-b.depth-art-strong {
+  width: min(40vw, 860px);
+}
+.depth-art-a.depth-art-strong {
+  width: min(66vw, 1240px);
 }
 @media (max-width: 1023px) {
-  .depth::before {
-    width: 88vw;
-    right: -34vw;
-    opacity: 0.5;
+  .depth-art {
+    width: 100%;
+    opacity: 0.22;
   }
-  .depth-c::before {
-    right: auto;
-    left: -34vw;
+  .depth-art.depth-art-strong {
+    width: 100%;
+    opacity: 0.3;
   }
 }
 

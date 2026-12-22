@@ -1,3 +1,4 @@
+import { DepthArt } from "@/components/shared/DepthArt";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -33,16 +34,15 @@ export function HomeSectors() {
   ];
 
   return (
-    <section className="depth depth-a bg-[#f4f3f0]/[0.96] py-12 sm:py-16 lg:py-24" aria-labelledby="sectors-title">
+    <section className="depth bg-[#f4f3f0]/[0.96] py-12 sm:py-16 lg:py-24" aria-labelledby="sectors-title">
+      <DepthArt kind="d" strong />
       <div className="container-site">
-        <div data-g="heading" className="grid gap-4 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
+        <div data-g="heading" className="max-w-xl">
             <Kicker>Τομείς</Kicker>
             <h2 id="sectors-title" className="mt-3 text-[1.55rem] font-semibold leading-[1.12] tracking-[-0.025em] text-charcoal sm:text-[clamp(1.85rem,2.8vw,2.65rem)]">
               Κατοικίες και επαγγελματικοί χώροι.
             </h2>
-          </div>
-          <p className="text-[14px] leading-relaxed text-muted sm:text-[15px] lg:col-span-5">
+          <p className="mt-4 text-[14px] leading-relaxed text-charcoal/80 sm:text-[15px]">
             Αναλαμβάνουμε έργα σε ιδιωτικές κατοικίες, πολυκατοικίες και επαγγελματικούς χώρους, προσαρμόζοντας την οργάνωση των εργασιών στις απαιτήσεις κάθε χώρου.
           </p>
         </div>

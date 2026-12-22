@@ -7,10 +7,36 @@ import { ArrowRight, Check } from "lucide-react";
 import type { RoomWork } from "@/data/room";
 import "./room.css";
 
+/** Layers from back to front. Each shows once all the works it needs are chosen. */
+const layers: { file: string; needs: string[] }[] = [
+  { file: "shell", needs: ["thermomonoseis"] },
+  { file: "base", needs: [] },
+  { file: "walls", needs: ["chromatismoi"] },
+  { file: "pipes-raw", needs: ["ydravlikes-egkatastaseis"] },
+  { file: "pipes-paint", needs: ["ydravlikes-egkatastaseis", "chromatismoi"] },
+  { file: "floor", needs: ["dapeda-ependiseis"] },
+  { file: "strip-raw", needs: ["gypsosanides"] },
+  { file: "strip-paint", needs: ["gypsosanides", "chromatismoi"] },
+  { file: "light", needs: ["gypsosanides"] },
+  { file: "ceiling", needs: ["gypsosanides"] },
+  { file: "basin", needs: ["ydravlikes-egkatastaseis"] },
+  { file: "bench", needs: ["eidikes-kataskeves"] },
+];
+
+/** Tappable areas on the picture, later ones on top. */
+const spots: { slug: string; areas: string[]; dot: [number, number] }[] = [
+  { slug: "thermomonoseis", areas: ["30,142 92,124 92,664 92,712 30,674", "764,136 810,157 810,648 764,674"], dot: [74, 400] },
+  { slug: "chromatismoi", areas: ["94,150 446,232 446,571 94,664", "446,232 764,155 764,642 446,571"], dot: [330, 390] },
+  { slug: "dapeda-ependiseis", areas: ["92,664 446,571 764,642 460,804"], dot: [480, 690] },
+  { slug: "ydravlikes-egkatastaseis", areas: ["596,420 674,420 674,196 741,190 741,630 674,614 596,545"], dot: [708, 330] },
+  { slug: "eidikes-kataskeves", areas: ["94,570 398,508 447,520 447,589 154,677 94,664"], dot: [270, 590] },
+  { slug: "gypsosanides", areas: ["94,140 464,36 764,152 446,233"], dot: [440, 150] },
+];
+
 type Item = RoomWork & { src: string; alt: string };
 
 /**
- * A room in 3D (plain CSS, no library) that folds open with the scroll. Tapping a surface finishes it,
+ * A cutaway room that is built up with the scroll. Tapping a surface finishes it,
  * shows a real photo of that work and places it in the usual order of works.
  */
 export function HomeRoom({ works }: { works: Item[] }) {
@@ -48,13 +74,6 @@ export function HomeRoom({ works }: { works: Item[] }) {
     setActive(slug);
     setChosen((c) => (c.includes(slug) ? c.filter((x) => x !== slug) : [...c, slug]));
   };
-  const surface = (slug: string, cls: string) => ({
-    className: `room-face ${cls}`,
-    "data-on": chosen.includes(slug) || undefined,
-    "data-active": active === slug || undefined,
-    onClick: () => toggle(slug),
-  });
-
   const current = works.find((w) => w.slug === active)!;
   const plan = works.filter((w) => chosen.includes(w.slug)).sort((a, b) => (a.order ?? 9) - (b.order ?? 9));
   const request = `/epikoinonia?service=${plan.length === 1 ? plan[0]!.slug : "eidikes-ypiresies"}&works=${plan.map((w) => w.slug).join(",")}#aitima`;
@@ -87,26 +106,35 @@ export function HomeRoom({ works }: { works: Item[] }) {
                 e.currentTarget.style.setProperty("--my", "0");
               }}
             >
-              {/* The drawing repeats the buttons below, so it stays out of the keyboard and screen reader order. */}
+              {/* The picture repeats the buttons below, so it stays out of the keyboard and screen reader order. */}
               <div className="room" aria-hidden="true">
-                <div {...surface("dapeda-ependiseis", "room-floor")} />
-                <div {...surface("chromatismoi", "room-back")}>
-                  <i className="room-window" />
-                </div>
-                <div {...surface("chromatismoi", "room-left")} />
-                <div {...surface("ydravlikes-egkatastaseis", "room-pipes")}>
-                  <svg viewBox="0 0 120 150" fill="none" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
-                    <path className="room-pipe" pathLength="1" d="M14 146V70h44V30" />
-                    <path className="room-pipe" pathLength="1" d="M34 146V92h52V30" />
-                    <path className="room-basin" d="M34 30h78v12a14 14 0 0 1-14 14H48a14 14 0 0 1-14-14z" />
+                <div className="room-build">
+                  {layers.map((l) => (
+                    // eslint-disable-next-line @next/next/no-img-element -- small transparent layers that must stay pixel aligned
+                    <img
+                      key={l.file}
+                      src={`/room3d/${l.file}.webp`}
+                      alt=""
+                      width={836}
+                      height={864}
+                      loading="lazy"
+                      decoding="async"
+                      draggable={false}
+                      data-on={l.needs.every((n) => chosen.includes(n)) || undefined}
+                      className={`room-layer room-${l.file}`}
+                    />
+                  ))}
+                  <svg viewBox="0 0 836 864" className="room-map">
+                    {spots.map((s) => (
+                      <g key={s.slug} data-active={active === s.slug || undefined} data-on={chosen.includes(s.slug) || undefined} onClick={() => toggle(s.slug)}>
+                        {s.areas.map((points) => (
+                          <polygon key={points} points={points} />
+                        ))}
+                        <circle className="room-dot" cx={s.dot[0]} cy={s.dot[1]} r="9" />
+                      </g>
+                    ))}
                   </svg>
                 </div>
-                <div {...surface("thermomonoseis", "room-shell room-shell-back")} />
-                <div {...surface("thermomonoseis", "room-shell room-shell-left")} />
-                <div {...surface("eidikes-kataskeves", "room-bench room-bench-top")} />
-                <div {...surface("eidikes-kataskeves", "room-bench room-bench-front")} />
-                <div {...surface("eidikes-kataskeves", "room-bench room-bench-side")} />
-                <div {...surface("gypsosanides", "room-ceiling")} />
               </div>
             </div>
 

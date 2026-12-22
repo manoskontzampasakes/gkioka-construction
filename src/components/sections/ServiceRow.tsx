@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const arrow =
-  "inline-flex h-12 w-12 items-center justify-center rounded-full border border-charcoal/20 text-charcoal transition hover:border-brand hover:bg-brand hover:text-white active:scale-95";
+  "inline-flex h-12 w-12 items-center justify-center rounded-full border border-charcoal/20 bg-white text-charcoal transition hover:border-brand hover:bg-brand hover:text-white active:scale-95";
 
 /**
  * One low row that shows a few cards at a time. With a mouse, moving across the row brings the rest;
