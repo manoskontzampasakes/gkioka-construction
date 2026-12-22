@@ -98,6 +98,12 @@ export function Footer() {
             © {new Date().getFullYear()} {company.name}. Με επιφύλαξη παντός
             δικαιώματος.
           </p>
+          <Link
+            href="/politiki-aporritou"
+            className="w-fit py-1 text-white/70 underline-offset-4 transition hover:text-white hover:underline"
+          >
+            Πολιτική Απορρήτου
+          </Link>
           <p className="hidden sm:block">{company.tagline}</p>
         </div>
       </div>
