@@ -5,14 +5,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Phone, X } from "lucide-react";
 import { company, navLinks } from "@/data/company";
-import { homeServices } from "@/data/services";
 import { Button } from "@/components/ui/button";
+import type { NavItem } from "./Navbar";
 import { formatPhoneHref, cn } from "@/lib/utils";
 
 export function MobileNavigation({
   open,
   onClose,
+  services,
+  renovations,
 }: {
+  services: NavItem[];
+  renovations: NavItem[];
   open: boolean;
   onClose: () => void;
 }) {
@@ -22,10 +26,13 @@ export function MobileNavigation({
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
     return () => {
+      window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
     };
-  }, [open]);
+  }, [open, onClose]);
 
   return (
     <div
@@ -35,7 +42,10 @@ export function MobileNavigation({
           ? "pointer-events-auto opacity-100"
           : "pointer-events-none opacity-0",
       )}
-      aria-hidden={!open}
+      inert={!open}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Μενού"
     >
       <button
         type="button"
@@ -50,7 +60,7 @@ export function MobileNavigation({
         )}
       >
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-light">
             Μενού
           </p>
           <button
@@ -74,7 +84,7 @@ export function MobileNavigation({
                     "block rounded-btn px-3 py-3.5 text-base font-medium transition",
                     pathname === link.href ||
                       (link.href !== "/" && pathname.startsWith(link.href))
-                      ? "bg-white/10 text-brand"
+                      ? "bg-white/10 text-brand-light"
                       : "text-white hover:bg-white/5",
                   )}
                 >
@@ -85,18 +95,35 @@ export function MobileNavigation({
           </ul>
 
           <div className="mt-8">
-            <p className="px-3 text-xs font-bold uppercase tracking-[0.18em] text-brand">
+            <p className="px-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-light">Ανακαινίσεις</p>
+            <ul className="mt-3 space-y-1">
+              {renovations.map((r) => (
+                <li key={r.href}>
+                  <Link
+                    href={r.href}
+                    onClick={onClose}
+                    className="block rounded-btn px-3 py-2.5 text-sm text-white/85 transition hover:bg-white/5 hover:text-white"
+                  >
+                    {r.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-8">
+            <p className="px-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-light">
               Υπηρεσίες
             </p>
             <ul className="mt-3 space-y-1">
-              {homeServices.slice(0, 8).map((service) => (
-                <li key={service.slug}>
+              {services.map((service) => (
+                <li key={service.href}>
                   <Link
                     href={service.href}
                     onClick={onClose}
                     className="block rounded-btn px-3 py-2.5 text-sm text-white/85 transition hover:bg-white/5 hover:text-white"
                   >
-                    {service.shortTitle}
+                    {service.label}
                   </Link>
                 </li>
               ))}

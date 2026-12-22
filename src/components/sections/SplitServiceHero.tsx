@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs, type Crumb } from "@/components/shared/Breadcrumbs";
-import { Reveal } from "@/components/shared/Reveal";
+import { HeroReveal } from "@/components/sections/HeroReveal";
 
 export function SplitServiceHero({
   breadcrumbs,
@@ -26,7 +26,7 @@ export function SplitServiceHero({
       <div className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/55 to-charcoal/10" />
       <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-charcoal/40" />
       <div className="relative mx-auto flex min-h-[52vh] max-w-site flex-col justify-end px-4 pb-10 pt-16 sm:min-h-[60vh] sm:px-6 sm:pb-14 sm:pt-20 lg:px-8">
-        <Reveal direction="up">
+        <HeroReveal>
           <div className="mb-4 [&_a]:text-white/70 [&_span]:text-white/90">
             <Breadcrumbs items={breadcrumbs} light />
           </div>
@@ -42,7 +42,7 @@ export function SplitServiceHero({
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
-        </Reveal>
+        </HeroReveal>
       </div>
     </section>
   );

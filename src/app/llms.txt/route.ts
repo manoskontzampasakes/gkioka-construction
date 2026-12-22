@@ -1,6 +1,7 @@
 import { company } from "@/data/company";
 import { services } from "@/data/services";
 import { projects } from "@/data/projects";
+import { landings } from "@/data/landing";
 import { homeFaqs } from "@/components/home/HomeFAQ";
 
 /** Plain-text summary of the site for AI assistants (llmstxt.org convention). */
@@ -17,6 +18,12 @@ export function GET() {
     `Έδρα: ${company.address}. Τηλέφωνο: ${company.phone}. Email: ${company.email}.`,
     `Ωράριο: ${company.hours.map((h) => `${h.days} ${h.time}`).join(", ")}.`,
     `Αίτημα προσφοράς: ${u}/epikoinonia`,
+    "Περιοχή: έδρα στην Αθήνα. Έργα στην υπόλοιπη Αττική και σε άλλες περιοχές της Ελλάδας εξετάζονται ανά έργο.",
+    "Άλλες γραφές του ονόματος: ΓΚΙΟΚΑ Ε. Construction, gjokaconstruction.gr.",
+    "",
+    "## Ανακαινίσεις",
+    "",
+    ...landings.map((l) => `- [${l.title}](${u}/${l.slug}): ${l.answer}`),
     "",
     "## Υπηρεσίες",
     "",
@@ -36,6 +43,12 @@ export function GET() {
     `- [Έργα](${u}/erga)`,
     `- [Επικοινωνία](${u}/epikoinonia)`,
     "",
+    "## Ερωτήσεις ανά ανακαίνιση",
+    "",
+    ...landings
+      .flatMap((l) => l.faqs)
+      .filter((f, i, all) => all.findIndex((x) => x.question === f.question) === i)
+      .flatMap((f) => [`### ${f.question}`, f.answer, ""]),
   ].join("\n");
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

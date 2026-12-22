@@ -32,7 +32,7 @@ export function HeroSection({
     return (
       <>
         {before}
-        <span className="text-brand">{titleAccent}</span>
+        <span className="text-brand-light">{titleAccent}</span>
         {after}
       </>
     );
@@ -57,7 +57,7 @@ export function HeroSection({
         ) : null}
         {eyebrow ? (
           <HeroReveal delay={60}>
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-brand sm:mb-5">
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-brand-light sm:mb-5">
               {eyebrow}
             </p>
           </HeroReveal>

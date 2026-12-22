@@ -58,13 +58,12 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
       {/* Filter bar: sticks under the navbar, scrolls sideways on phones */}
       <div className="sticky top-[4.25rem] z-20 border-b border-charcoal/10 bg-[#f4f3f0]/90 backdrop-blur-md sm:top-20">
         <div className="container-site">
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 py-3 scrollbar-none sm:mx-0 sm:px-0" role="tablist" aria-label="Κατηγορίες έργων">
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 py-3 scrollbar-none sm:mx-0 sm:px-0" role="group" aria-label="Κατηγορίες έργων">
             {filters.map((f) => (
               <button
                 key={f.value}
                 type="button"
-                role="tab"
-                aria-selected={filter === f.value}
+                aria-pressed={filter === f.value}
                 onClick={() => setFilter(f.value)}
                 className={cn(
                   "shrink-0 rounded-full border px-4 py-2 text-[13px] font-semibold transition sm:text-sm",
@@ -86,6 +85,7 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
             <ProjectCard
               key={p.slug}
               project={p}
+              first={i === 0}
               wide={i === 0 && list.length > 2}
               delay={(i % 3) * 90}
               onOpen={(index) => setOpen({ slug: p.slug, index })}
@@ -109,11 +109,13 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
 
 function ProjectCard({
   project: p,
+  first,
   wide,
   delay,
   onOpen,
 }: {
   project: Project;
+  first: boolean;
   wide: boolean;
   delay: number;
   onOpen: (index: number) => void;
@@ -127,16 +129,18 @@ function ProjectCard({
         type="button"
         onClick={() => onOpen(0)}
         className="relative block h-64 w-full overflow-hidden rounded-card bg-charcoal/10 transition-transform duration-300 active:scale-[0.99] sm:h-72 lg:h-[19rem]"
-        aria-label={`Προβολή φωτογραφιών: ${p.title}`}
       >
         <Image
           src={p.coverImage}
           alt={p.coverAlt}
           fill
+          loading={first ? "eager" : "lazy"}
+          fetchPriority={first ? "high" : "auto"}
           sizes={wide ? "(min-width: 1024px) 800px, (min-width: 640px) 100vw, 100vw" : "(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"}
           className="object-cover transition duration-[1.4s] ease-out group-hover:scale-[1.05]"
         />
         <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/0 to-black/0" />
+        <span className="sr-only">Προβολή φωτογραφιών: {p.title}</span>
         <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-charcoal">
           {p.categoryLabel}
         </span>
@@ -300,7 +304,7 @@ function Gallery({
               <X className="h-5 w-5" />
             </button>
           </div>
-          <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">
+          <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-light">
             {project.categoryLabel}
           </p>
           <h2 className="mt-3 text-2xl font-semibold leading-tight">{project.title}</h2>

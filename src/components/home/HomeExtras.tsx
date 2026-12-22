@@ -103,7 +103,7 @@ export function HomeBuildToDone() {
               ["Τελειώματα", "Επενδύσεις, χρωματισμοί και φωτισμός."],
             ].map(([t, d], i) => (
               <li key={t} className="flex gap-4">
-                <span className="text-sm font-semibold text-brand">0{i + 1}</span>
+                <span className="text-sm font-semibold text-brand-light">0{i + 1}</span>
                 <span>
                   <span className="block text-[15px] font-semibold">{t}</span>
                   <span className="mt-0.5 block text-[14px] leading-relaxed text-white/65">{d}</span>
@@ -111,7 +111,7 @@ export function HomeBuildToDone() {
               </li>
             ))}
           </ol>
-          <Link href="/erga" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold transition hover:gap-3 hover:text-brand">
+          <Link href="/erga" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold transition hover:gap-3 hover:text-brand-light">
             Δείτε τα έργα <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -128,7 +128,7 @@ export function HomeBuildToDone() {
                   {label}
                 </span>
               </div>
-              <figcaption className="mt-2.5 text-[13px] text-white/55">{ph.title}</figcaption>
+              <figcaption className="mt-2.5 text-[13px] text-white/70">{ph.title}</figcaption>
             </figure>
           ))}
         </div>

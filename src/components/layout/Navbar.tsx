@@ -1,17 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Phone } from "lucide-react";
 import { company, navLinks } from "@/data/company";
-import { homeServices } from "@/data/services";
 import { Logo } from "@/components/shared/Logo";
 import { Button } from "@/components/ui/button";
 import { MobileNavigation } from "./MobileNavigation";
 import { cn, formatPhoneHref } from "@/lib/utils";
 
-export function Navbar() {
+export type NavItem = { href: string; label: string };
+
+export function Navbar({ services, renovations }: { services: NavItem[]; renovations: NavItem[] }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
@@ -30,6 +31,7 @@ export function Navbar() {
     setServicesOpen(false);
   }, [pathname]);
 
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
   const solid = !isHome || scrolled;
 
   return (
@@ -59,13 +61,15 @@ export function Navbar() {
                     className="relative"
                     onMouseEnter={() => setServicesOpen(true)}
                     onMouseLeave={() => setServicesOpen(false)}
+                    onFocus={() => setServicesOpen(true)}
+                    onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setServicesOpen(false)}
                   >
                     <Link
                       href={link.href}
                       className={cn(
                         "inline-flex items-center gap-1 rounded-btn px-3.5 py-2 text-[13px] font-medium tracking-wide transition-colors",
                         active
-                          ? "text-brand"
+                          ? "text-brand-light"
                           : "text-white/90 hover:text-white",
                       )}
                       aria-expanded={servicesOpen}
@@ -81,27 +85,43 @@ export function Navbar() {
                     <div
                       className={cn(
                         "absolute left-0 top-full pt-3 transition-all duration-300",
+                        !servicesOpen && "invisible",
                         servicesOpen
                           ? "pointer-events-auto translate-y-0 opacity-100"
                           : "pointer-events-none -translate-y-1 opacity-0",
                       )}
                     >
-                      <div className="w-[300px] rounded-card border border-white/10 bg-charcoal p-2 shadow-card">
-                        {homeServices.slice(0, 8).map((service) => (
+                      <div className="grid w-[540px] grid-cols-2 gap-x-2 rounded-card border border-white/10 bg-charcoal p-3 shadow-card">
+                        <div>
+                        <p className="px-3 pb-1 pt-2 text-[11px] font-semibold text-white/60">Εργασίες</p>
+                        {services.map((service) => (
                           <Link
-                            key={service.slug}
+                            key={service.href}
                             href={service.href}
                             className="block rounded-btn px-3 py-2.5 text-sm text-white/90 transition-colors hover:bg-white/5 hover:text-white"
                           >
-                            {service.shortTitle}
+                            {service.label}
                           </Link>
                         ))}
                         <Link
                           href="/ypiresies"
-                          className="mt-1 block rounded-btn px-3 py-2.5 text-sm font-semibold text-brand hover:bg-brand/10"
+                          className="mt-1 block rounded-btn px-3 py-2.5 text-sm font-semibold text-brand-light hover:bg-brand/10"
                         >
-                          Όλες οι υπηρεσίες →
+                          Όλες οι υπηρεσίες
                         </Link>
+                        </div>
+                        <div>
+                          <p className="px-3 pb-1 pt-2 text-[11px] font-semibold text-white/60">Ανακαινίσεις</p>
+                          {renovations.map((r) => (
+                            <Link
+                              key={r.href}
+                              href={r.href}
+                              className="block rounded-btn px-3 py-2.5 text-sm text-white/90 transition-colors hover:bg-white/5 hover:text-white"
+                            >
+                              {r.label}
+                            </Link>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -115,7 +135,7 @@ export function Navbar() {
                   href={link.href}
                   className={cn(
                     "relative rounded-btn px-3.5 py-2 text-[13px] font-medium tracking-wide transition-colors",
-                    active ? "text-brand" : "text-white/90 hover:text-white",
+                    active ? "text-brand-light" : "text-white/90 hover:text-white",
                   )}
                 >
                   {link.label}
@@ -143,16 +163,17 @@ export function Navbar() {
             </a>
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-btn border border-white/25 text-white transition hover:border-brand hover:text-brand lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-btn border border-white/25 text-white transition hover:border-brand hover:text-brand-light lg:hidden"
               onClick={() => setMobileOpen(true)}
               aria-label="Άνοιγμα μενού"
+              aria-expanded={mobileOpen}
             >
               <Menu className="h-5 w-5" />
             </button>
           </div>
         </div>
       </header>
-      <MobileNavigation open={mobileOpen} onClose={() => setMobileOpen(false)} />
+      <MobileNavigation services={services} renovations={renovations} open={mobileOpen} onClose={closeMobile} />
     </>
   );
 }

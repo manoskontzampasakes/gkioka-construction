@@ -8,9 +8,9 @@ import { createMetadata } from "@/lib/seo";
 import { HomeMotion } from "@/components/home/HomeMotion";
 
 export const metadata = createMetadata({
-  title: "Έργα",
+  title: "Έργα Ανακαίνισης: Κατοικίες & Γραφεία",
   description:
-    "Φωτογραφίες από τα έργα μας: κατοικίες, επαγγελματικοί χώροι, ξηρά δόμηση, επενδύσεις και μπάνια.",
+    "Δείτε φωτογραφίες από έργα της Gjoka Construction: ανακαινίσεις κατοικιών, μπάνια με μικροτσιμέντο, γραφεία, ψευδοροφές και μαρμάρινες επενδύσεις.",
   path: "/erga",
 });
 

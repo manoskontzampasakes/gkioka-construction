@@ -12,8 +12,8 @@ import { services } from "@/data/services";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Η Εταιρεία",
-  description: `Η ${company.name} αναλαμβάνει ανακαινίσεις κατοικιών και επαγγελματικών χώρων και το σύνολο των κατασκευαστικών εργασιών που τις συνοδεύουν.`,
+  title: "Εταιρεία Ανακαινίσεων στην Αθήνα",
+  description: `Η ${company.name} είναι εταιρεία ανακαινίσεων με έδρα την Αθήνα. Κατοικίες και επαγγελματικοί χώροι, με μία ομάδα για όλες τις κατασκευαστικές εργασίες.`,
   path: "/etaireia",
 });
 

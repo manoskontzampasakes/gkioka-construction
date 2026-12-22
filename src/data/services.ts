@@ -247,7 +247,7 @@ export const services: Service[] = [
     imageAlt: "Τοίχοι με λευκή επένδυση με γκρι νερά και δάπεδο με ασπρόμαυρα νερά μαρμάρου",
     gallery: [g("marble-cladding"), g("stone-wall-living"), g("showroom-mezzanine")],
     projectSlugs: ["eisodos-marmaro", "paradosiaki-katoikia", "marmaro-kai-orofes", "ektheseakos-xoros-grafeia"],
-    seoTitle: "Μάρμαρο, Μικροτσιμέντο & Επενδύσεις Δαπέδων στην Αθήνα",
+    seoTitle: "Μάρμαρο & Επενδύσεις Δαπέδων στην Αθήνα",
     seoDescription:
       "Δάπεδα και επενδύσεις τοίχων με μάρμαρο, μικροτσιμέντο και πέτρα για κατοικίες, μπάνια και επαγγελματικούς χώρους στην Αθήνα.",
     showOnHome: true,
@@ -470,7 +470,7 @@ export const services: Service[] = [
     imageAlt: "Ντουζιέρα με καμπύλο χτιστό τοίχο και πάγκο από μικροτσιμέντο με πέτρινο νιπτήρα",
     gallery: [g("shower-microcement-curve"), g("bathroom-led-mirror"), g("kitchen-install-progress")],
     projectSlugs: ["mpania-mikrotsimento", "kouzina-kai-saloni"],
-    seoTitle: "Υδραυλικά & Ανακαίνιση Μπάνιου στην Αθήνα",
+    seoTitle: "Υδραυλικές Εγκαταστάσεις στην Αθήνα",
     seoDescription:
       "Δίκτυα ύδρευσης και αποχέτευσης και υδραυλικά για ανακαίνιση μπάνιου και κουζίνας στην Αθήνα, οργανωμένα μαζί με τις υπόλοιπες εργασίες.",
     showOnHome: true,

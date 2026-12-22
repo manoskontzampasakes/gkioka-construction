@@ -6,7 +6,7 @@ import { FAQAccordion } from "@/components/shared/FAQAccordion";
 import { QuoteRequestForm } from "@/components/forms/QuoteRequestForm";
 import { CTASection } from "@/components/sections/CTASection";
 import { HomeMotion } from "@/components/home/HomeMotion";
-import { services, type Service } from "@/data/services";
+import { serviceSelectOptions, services, type Service } from "@/data/services";
 import { getProjectBySlug, type Project } from "@/data/projects";
 import { JsonLd, breadcrumbSchema, serviceSchema } from "@/lib/schema";
 
@@ -130,7 +130,7 @@ export function ServicePageContent({
           {form ? (
             <div className="lg:col-span-5">
               <div className="lg:sticky lg:top-28">
-                <QuoteRequestForm defaultService={service.slug} />
+                <QuoteRequestForm options={serviceSelectOptions} defaultService={service.slug} />
               </div>
             </div>
           ) : null}
@@ -173,7 +173,7 @@ export function ServicePageContent({
                   Από τα έργα μας.
                 </h2>
               </div>
-              <Link href="/erga" className="inline-flex items-center gap-2 text-sm font-semibold transition hover:gap-3 hover:text-brand">
+              <Link href="/erga" className="inline-flex items-center gap-2 text-sm font-semibold transition hover:gap-3 hover:text-brand-light">
                 Όλα τα έργα <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

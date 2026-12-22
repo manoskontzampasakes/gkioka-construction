@@ -2,20 +2,24 @@
 
 import { useState } from "react";
 import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
-import { serviceSelectOptions } from "@/data/services";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
+export type ServiceOption = { value: string; label: string };
+
 type FormState = "idle" | "loading" | "success" | "error";
 
 export function QuoteRequestForm({
+  options,
   defaultService,
   className,
   compact = false,
 }: {
+  /** Passed in, so the full service texts stay out of the browser bundle. */
+  options: ServiceOption[];
   defaultService?: string;
   className?: string;
   compact?: boolean;
@@ -174,7 +178,7 @@ export function QuoteRequestForm({
             <option value="" disabled>
               Επιλέξτε υπηρεσία
             </option>
-            {serviceSelectOptions.map((opt) => (
+            {options.map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
               </option>

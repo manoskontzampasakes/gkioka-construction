@@ -7,6 +7,17 @@ const nextConfig = {
     "/api/quote": ["./migrations/**"],
   },
   agentRules: false,
+  // One official address: the old Vercel address forwards to the domain (previews have other hosts and are not affected).
+  async redirects() {
+    return [
+      {
+        source: "/:path((?!api/).*)",
+        has: [{ type: "host", value: "gkiokaconstructiongr.vercel.app" }],
+        destination: "https://www.gjokaconstruction.gr/:path",
+        permanent: true,
+      },
+    ];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [390, 640, 750, 828, 1080, 1200, 1920],

@@ -9,14 +9,19 @@ import { company } from "@/data/company";
 import { services } from "@/data/services";
 import { getProjectBySlug, type Project } from "@/data/projects";
 import { createMetadata } from "@/lib/seo";
+import { RenovationLinks } from "@/components/sections/RenovationLinks";
 import { HomeFAQ } from "@/components/home/HomeFAQ";
 
-export const metadata = createMetadata({
-  title: "Ανακαινίσεις & Κατασκευαστικές Εργασίες στην Αθήνα",
+export const metadata = {
+  ...createMetadata({
+  title: "Ανακαινίσεις Σπιτιών & Γραφείων στην Αθήνα",
   description:
-    "Ανακαινίσεις κατοικιών και επαγγελματικών χώρων στην Αθήνα: θερμομόνωση, γυψοσανίδες, μάρμαρο και μικροτσιμέντο, χρωματισμοί, υδραυλικά και ειδικές κατασκευές, με έναν συντονισμό.",
+    "Ανακαίνιση σπιτιού, μπάνιου, κουζίνας, γραφείου και καταστήματος στην Αθήνα, με μία ομάδα για όλες τις εργασίες. Δείτε έργα και ζητήστε προσφορά.",
   path: "/",
-});
+}),
+  // The layout's title template does not apply to its own page, so the name is added here.
+  title: `Ανακαινίσεις Σπιτιών & Γραφείων στην Αθήνα | ${company.name}`,
+};
 
 const interactiveServices = (() => {
   const bySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
@@ -73,6 +78,7 @@ export default function HomePage() {
     <>
       <HomeMotion />
       <HomeHero />
+      <RenovationLinks />
       <HomeServices services={interactiveServices} />
       <HomeSectors />
       <ProjectShowcase projects={showcase} />

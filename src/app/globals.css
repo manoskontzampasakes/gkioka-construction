@@ -10,7 +10,7 @@
   --brand-dark: #a01c28;
   --surface: #f3f4f5;
   --white: #ffffff;
-  --muted: #77808c;
+  --muted: #5c6570;
   --background: #ffffff;
   --foreground: #171b21;
 }
@@ -31,6 +31,7 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
@@ -194,7 +195,7 @@ body {
 /* Hero entrance */
 .js .hero-in {
   animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(120ms + var(--i, 0) * 110ms);
+  animation-delay: calc(40ms + var(--i, 0) * 80ms);
 }
 .js .hero-img {
   animation: hero-img 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -228,16 +229,116 @@ body {
   }
 }
 
+/* Home hero: words rise out of their mask, the rest follows. */
+.js [data-g="hero"] [data-word] {
+  animation: word-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(40ms + var(--i, 0) * 45ms);
+}
+.js [data-g="hero"] [data-hero-item],
+.js [data-g="hero"] [data-hero-trust] > * {
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 160ms;
+}
+.js [data-g="hero"] [data-hero-item] ~ [data-hero-item] {
+  animation-delay: 240ms;
+}
+.js [data-g="hero"] [data-hero-trust] > * {
+  animation-delay: 380ms;
+}
+@keyframes word-in {
+  from {
+    transform: translateY(75%);
+  }
+}
+
+/* Reading progress line, driven by the scroll position itself. */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 60;
+      height: 2px;
+      pointer-events: none;
+      background: var(--brand);
+      transform-origin: left;
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Footer credit: a colour sweep runs through the name, and the letters hop on hover or tap. */
+.made-by {
+  cursor: default;
+  outline: none;
+}
+a.made-by {
+  cursor: pointer;
+}
+.made-by-name {
+  display: inline-flex;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.made-by-name > span {
+  color: #35e0c8;
+  animation: made-by-sweep 4s ease-in-out calc(var(--i) * 0.14s) infinite;
+}
+.made-by:hover .made-by-name > span,
+.made-by:focus .made-by-name > span,
+.made-by:active .made-by-name > span {
+  animation:
+    made-by-sweep 1.2s ease-in-out calc(var(--i) * 0.08s) infinite,
+    made-by-hop 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.05s);
+}
+@keyframes made-by-sweep {
+  0%,
+  55%,
+  100% {
+    color: #35e0c8;
+  }
+  25% {
+    color: #ffd34e;
+  }
+}
+@keyframes made-by-hop {
+  40% {
+    transform: translateY(-7px) rotate(-5deg);
+  }
+}
+
+/* Questions */
+.faq > summary::-webkit-details-marker {
+  display: none;
+}
+.faq[open] > p {
+  animation: fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Fixed background settles into place on first load */
-.backdrop-in {
-  animation: backdrop-in 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+@media (min-width: 1024px) {
+  .backdrop-in {
+    animation: backdrop-in 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }
 @keyframes backdrop-in {
   from {
     transform: scale(1.08);
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
   .backdrop-in {
     animation: none;
   }

@@ -17,9 +17,8 @@ export const company = {
   mapEmbedUrl:
     "https://www.openstreetmap.org/export/embed.html?bbox=23.70%2C37.96%2C23.76%2C38.00&layer=mapnik",
   mapLink: "https://www.openstreetmap.org/#map=14/37.9838/23.7275",
-  siteUrl:
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://gkiokaconstructiongr.vercel.app",
+  /** The one official address. Canonicals, sitemap, structured data and emails all read it from here. */
+  siteUrl: "https://www.gjokaconstruction.gr",
   social: {},
   aboutShort:
     "Η Gjoka Construction ασχολείται κυρίως με ανακαινίσεις κατοικιών και επαγγελματικών χώρων, καλύπτοντας ένα ευρύ φάσμα συναφών κατασκευαστικών εργασιών, από εσωτερικές διαμορφώσεις έως εργασίες όψης και εγκαταστάσεις.",

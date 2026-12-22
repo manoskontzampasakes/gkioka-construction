@@ -1,9 +1,45 @@
 import { company } from "@/data/company";
+import type { Landing } from "@/data/landing";
 import type { Service } from "@/data/services";
 
 /** Structured data (schema.org) so search engines and AI assistants can read the business and its services. */
 
 export const businessId = `${company.siteUrl}/#business`;
+export const websiteId = `${company.siteUrl}/#website`;
+
+/** Based in Athens; work elsewhere in Greece is taken on per project (see /perioches). */
+export const areaServed = [
+  { "@type": "City", name: "Αθήνα" },
+  { "@type": "AdministrativeArea", name: "Αττική" },
+  { "@type": "Country", name: "Ελλάδα" },
+];
+
+export function landingSchema(page: Landing) {
+  const url = `${company.siteUrl}/${page.slug}`;
+  return [
+    {
+      "@type": "WebPage",
+      "@id": `${url}#page`,
+      url,
+      name: page.title,
+      description: page.seoDescription,
+      inLanguage: "el",
+      isPartOf: { "@id": websiteId },
+      about: { "@id": `${url}#service` },
+    },
+    {
+      "@type": "Service",
+      "@id": `${url}#service`,
+      name: page.title,
+      serviceType: page.serviceType,
+      description: page.answer,
+      url,
+      provider: { "@id": businessId },
+      areaServed,
+    },
+    { ...faqSchema(page.faqs), "@id": `${url}#faq` },
+  ];
+}
 
 export function serviceSchema(service: Service, path = service.href.split("#")[0]) {
   const url = `${company.siteUrl}${path}`;
@@ -17,7 +53,7 @@ export function serviceSchema(service: Service, path = service.href.split("#")[0
       url,
       image: `${company.siteUrl}${service.image}`,
       provider: { "@id": businessId },
-      areaServed: { "@type": "City", name: "Αθήνα" },
+      areaServed,
     },
   ];
   if (service.faqs?.length) {

@@ -35,7 +35,7 @@ const PANEL = "#F7F6F3";
 const FONT = "'Segoe UI',-apple-system,Roboto,Helvetica,Arial,sans-serif";
 
 function siteUrl() {
-  return (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://gkiokaconstructiongr.vercel.app").replace(/\/$/, "");
+  return company.siteUrl;
 }
 
 function serviceOf(slug: string) {

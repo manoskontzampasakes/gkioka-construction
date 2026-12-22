@@ -1,15 +1,16 @@
 import { JsonLd, businessId } from "@/lib/schema";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { company } from "@/data/company";
+import { serviceSelectOptions } from "@/data/services";
 import { createMetadata } from "@/lib/seo";
 import { formatPhoneHref } from "@/lib/utils";
 import { ContactFormWithQuery } from "./ContactFormWithQuery";
 import { HomeMotion } from "@/components/home/HomeMotion";
 
 export const metadata = createMetadata({
-  title: "Επικοινωνία & Αίτημα Προσφοράς",
+  title: "Προσφορά για Ανακαίνιση & Επικοινωνία",
   description:
-    "Επικοινωνήστε με τη Gjoka Construction ή υποβάλετε αίτημα προσφοράς για την ανακαίνισή σας.",
+    `Ζητήστε προσφορά για ανακαίνιση στην Αθήνα. Καλέστε τη Gjoka Construction στο ${company.phone} ή συμπληρώστε τη φόρμα με την περιοχή και τις εργασίες.`,
   path: "/epikoinonia",
 });
 
@@ -21,8 +22,8 @@ export default function ContactPage() {
       <div className="grid min-h-[calc(100svh-4rem)] lg:grid-cols-2">
         <div className="relative flex flex-col justify-center overflow-hidden bg-charcoal/55 px-5 py-14 text-white sm:px-10 lg:px-14 lg:py-20">
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 to-transparent" aria-hidden />
-          <div data-g="heading" className="relative z-10 max-w-md">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand">
+          <div className="hero-in relative z-10 max-w-md">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand-light">
               Επικοινωνία
             </p>
             <h1 className="mt-3 font-display text-[clamp(2rem,5vw,3.75rem)] font-extrabold uppercase leading-[1]">
@@ -33,7 +34,7 @@ export default function ContactPage() {
               επόμενα βήματα της ανακαίνισής σας.
             </p>
 
-            <ul data-g="stagger" className="mt-10 space-y-5">
+            <ul className="mt-10 space-y-5">
               <li data-item>
                 <a
                   href={formatPhoneHref(company.phone)}
@@ -43,10 +44,10 @@ export default function ContactPage() {
                     <Phone className="h-5 w-5" />
                   </span>
                   <span>
-                    <span className="block text-xs uppercase tracking-wider text-white/55">
+                    <span className="block text-xs uppercase tracking-wider text-white/70">
                       Τηλέφωνο
                     </span>
-                    <span className="text-lg font-semibold transition group-hover:text-brand">
+                    <span className="text-lg font-semibold transition group-hover:text-brand-light">
                       {company.phone}
                     </span>
                   </span>
@@ -61,10 +62,10 @@ export default function ContactPage() {
                     <Mail className="h-5 w-5" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-xs uppercase tracking-wider text-white/55">
+                    <span className="block text-xs uppercase tracking-wider text-white/70">
                       Email
                     </span>
-                    <span className="break-all text-lg font-semibold transition group-hover:text-brand">
+                    <span className="break-all text-lg font-semibold transition group-hover:text-brand-light">
                       {company.email}
                     </span>
                   </span>
@@ -75,7 +76,7 @@ export default function ContactPage() {
                   <MapPin className="h-5 w-5" />
                 </span>
                 <span>
-                  <span className="block text-xs uppercase tracking-wider text-white/55">
+                  <span className="block text-xs uppercase tracking-wider text-white/70">
                     Διεύθυνση
                   </span>
                   <span className="text-lg font-semibold">{company.address}</span>
@@ -85,7 +86,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div data-g="panel" className="flex items-center bg-white/[0.96] px-4 py-12 sm:px-8 lg:px-12 lg:py-16">
+        <div className="flex items-center bg-white/[0.96] px-4 py-12 sm:px-8 lg:px-12 lg:py-16">
           <div className="mx-auto w-full max-w-lg">
             <h2 className="text-2xl font-semibold tracking-[-0.02em] text-charcoal">
               Ζήτηση Προσφοράς
@@ -94,7 +95,7 @@ export default function ContactPage() {
               Συμπληρώστε τα στοιχεία σας και θα επικοινωνήσουμε μαζί σας.
             </p>
             <div className="mt-8">
-              <ContactFormWithQuery />
+              <ContactFormWithQuery options={serviceSelectOptions} />
             </div>
           </div>
         </div>

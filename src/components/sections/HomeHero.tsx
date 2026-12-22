@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -39,17 +40,17 @@ export function HomeHero() {
               </p>
               <span className="hidden h-px w-12 bg-brand lg:block" aria-hidden />
             </div>
-            <h1 className="text-[1.9rem] font-semibold leading-[1.08] tracking-[-0.03em] text-balance sm:text-4xl lg:text-[3.25rem] lg:leading-[1.14] xl:text-[3.6rem]">
-              {"Ανακαινίσεις και κατασκευές με ακρίβεια.".split(" ").map((w, i) => (
+            <h1 className="text-[1.8rem] font-semibold leading-[1.08] tracking-[-0.03em] text-balance sm:text-4xl lg:text-[3.25rem] lg:leading-[1.14] xl:text-[3.6rem]">
+              {"Ανακαινίσεις σπιτιών και επαγγελματικών χώρων στην Αθήνα.".split(" ").map((w, i) => (
                 <span key={i} className="mr-[0.25em] inline-block overflow-hidden pb-[0.2em] -mb-[0.08em] align-top last:mr-0">
-                  <span data-word className="inline-block">
+                  <span data-word className="inline-block" style={{ "--i": i } as CSSProperties}>
                     {w}
                   </span>
                 </span>
               ))}
             </h1>
             <p data-hero-item className="mt-3 max-w-md text-[14px] leading-relaxed text-white/90 sm:mt-5 sm:max-w-lg sm:text-base lg:text-lg">
-              Αναλαμβάνουμε ανακαινίσεις κατοικιών και επαγγελματικών χώρων, από τη θερμομόνωση και την ξηρά δόμηση έως τις εγκαταστάσεις και τα τελειώματα.
+              Μία ομάδα για όλο το έργο: θερμομόνωση, γυψοσανίδες, δάπεδα, υδραυλικά, χρωματισμοί και τελειώματα, με σαφή σειρά εργασιών και τακτική ενημέρωση.
             </p>
             <div data-hero-item className="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:gap-3 lg:mt-10">
               <Button asChild size="lg" className="w-full sm:w-auto">
@@ -84,7 +85,7 @@ export function HomeHero() {
                   i < 3 ? "lg:border-r lg:border-white/10" : ""
                 }`}
               >
-                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-btn bg-brand/20 text-brand sm:mt-0 sm:h-9 sm:w-9">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-btn bg-brand/20 text-brand-light sm:mt-0 sm:h-9 sm:w-9">
                   <Icon
                     className="h-[18px] w-[18px]"
                     strokeWidth={1.85}

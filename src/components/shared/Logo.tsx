@@ -33,7 +33,7 @@ export function Logo({
         height={height}
         className="h-auto w-auto max-w-full object-contain object-left"
         style={{ height, width: "auto", maxWidth: maxWidths[size] }}
-        priority
+        loading={light && size !== "default" ? "eager" : "lazy"}
       />
     </Link>
   );

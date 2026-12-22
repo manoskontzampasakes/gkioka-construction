@@ -2,19 +2,18 @@
 
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
-import { QuoteRequestForm } from "@/components/forms/QuoteRequestForm";
-import { LoadingState } from "@/components/shared/LoadingState";
+import { QuoteRequestForm, type ServiceOption } from "@/components/forms/QuoteRequestForm";
 
-function FormInner() {
-  const searchParams = useSearchParams();
-  const service = searchParams.get("service") ?? undefined;
-  return <QuoteRequestForm defaultService={service} compact />;
+function FormInner({ options }: { options: ServiceOption[] }) {
+  const service = useSearchParams().get("service") ?? undefined;
+  return <QuoteRequestForm options={options} defaultService={service} compact />;
 }
 
-export function ContactFormWithQuery() {
+/** The plain form is in the page's HTML; the preselected service is filled in once the address is known. */
+export function ContactFormWithQuery({ options }: { options: ServiceOption[] }) {
   return (
-    <Suspense fallback={<LoadingState label="Φόρτωση φόρμας..." />}>
-      <FormInner />
+    <Suspense fallback={<QuoteRequestForm options={options} compact />}>
+      <FormInner options={options} />
     </Suspense>
   );
 }

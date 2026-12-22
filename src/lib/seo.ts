@@ -15,7 +15,7 @@ export function createMetadata({
   const url = `${company.siteUrl}${path}`;
   const ogImage =
     image ??
-    `${company.siteUrl}/photos/house-sea-exterior.jpg`;
+    `${company.siteUrl}/og.jpg`;
 
   return {
     title,
@@ -28,7 +28,7 @@ export function createMetadata({
       siteName: company.name,
       locale: "el_GR",
       type: "website",
-      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+      images: [{ url: ogImage, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
