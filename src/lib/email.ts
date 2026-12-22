@@ -274,9 +274,9 @@ export async function sendQuoteNotification(payload: QuoteEmailPayload): Promise
     const recipients = to.split(",").map((s) => s.trim()).filter(Boolean);
     const service = serviceLabel(payload.serviceCategory);
 
-    const send = (toList: string[]) =>
+    const send = (toList: string[], sender = from) =>
       resend.emails.send({
-        from,
+        from: sender,
         to: toList,
         replyTo: payload.email,
         subject: `Νέο αίτημα προσφοράς: ${service}, ${payload.projectLocation} (${payload.customerName})`,
@@ -292,7 +292,8 @@ export async function sendQuoteNotification(payload: QuoteEmailPayload): Promise
     const fallback = process.env.EMAIL_FALLBACK_TO?.split(",").map((s) => s.trim()).filter(Boolean) ?? [];
     if (business.error && fallback.length) {
       console.warn("quote_email_primary_failed", business.error.message);
-      business = await send(fallback);
+      // Resend's own sender works even when the problem is our sending domain.
+      business = await send(fallback, `${company.name} <onboarding@resend.dev>`);
     }
 
     if (business.error) {
