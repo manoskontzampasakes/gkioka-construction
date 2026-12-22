@@ -42,8 +42,8 @@ export const metadata: Metadata = {
     siteName: company.name,
   },
   icons: {
-    icon: [{ url: "/icon.png", type: "image/png" }],
-    apple: [{ url: "/apple-touch-icon.png" }],
+    icon: [{ url: "/icon.png?v=2", type: "image/png", sizes: "192x192" }],
+    apple: [{ url: "/apple-touch-icon.png?v=2" }],
   },
 };
 
