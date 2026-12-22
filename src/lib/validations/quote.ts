@@ -51,7 +51,7 @@ export const quoteSchema = z.object({
     .optional()
     .or(z.literal("")),
   privacyConsent: z.literal(true, {
-    message: "Απαιτείται συγκατάθεση για την επεξεργασία των δεδομένων",
+    message: "Επιβεβαιώστε ότι διαβάσατε την Πολιτική Απορρήτου",
   }),
   website: z.string().max(0).optional().or(z.literal("")),
 });
