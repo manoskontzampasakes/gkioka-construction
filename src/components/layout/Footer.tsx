@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { company, navLinks } from "@/data/company";
 import { homeServices } from "@/data/services";

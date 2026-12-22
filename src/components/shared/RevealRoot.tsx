@@ -31,5 +31,17 @@ export function RevealRoot() {
     return () => io.disconnect();
   }, [pathname]);
 
+  // The footer credit changes colour all the time, so it only runs while someone can see it.
+  useEffect(() => {
+    const credit = document.querySelector(".made-by");
+    if (!credit || !("IntersectionObserver" in window)) {
+      credit?.classList.add("is-live");
+      return;
+    }
+    const io = new IntersectionObserver(([e]) => credit.classList.toggle("is-live", e.isIntersecting), { rootMargin: "80px" });
+    io.observe(credit);
+    return () => io.disconnect();
+  }, []);
+
   return null;
 }

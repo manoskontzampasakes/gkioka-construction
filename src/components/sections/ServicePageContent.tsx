@@ -1,6 +1,6 @@
 import { DepthArt } from "@/components/shared/DepthArt";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { ArrowRight, Check } from "lucide-react";
 import { RelatedProjects } from "@/components/sections/RelatedProjects";
 import { FAQAccordion } from "@/components/shared/FAQAccordion";

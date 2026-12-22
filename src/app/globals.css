@@ -296,6 +296,9 @@ a.made-by {
   color: #35e0c8;
   animation: made-by-sweep 4s ease-in-out calc(var(--i) * 0.14s) infinite;
 }
+.made-by:not(.is-live) .made-by-name > span {
+  animation: none;
+}
 .made-by:hover .made-by-name > span,
 .made-by:focus .made-by-name > span,
 .made-by:active .made-by-name > span {

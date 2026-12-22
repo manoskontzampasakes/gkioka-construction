@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { ArrowRight, Check } from "lucide-react";
 import type { RoomWork } from "@/data/room";
 import "./room.css";

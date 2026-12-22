@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { usePathname } from "next/navigation";
 import { Phone, X } from "lucide-react";
 import { company, navLinks } from "@/data/company";

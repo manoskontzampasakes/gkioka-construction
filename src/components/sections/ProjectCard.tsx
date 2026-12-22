@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 

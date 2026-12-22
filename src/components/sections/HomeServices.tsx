@@ -1,5 +1,5 @@
 import { DepthArt } from "@/components/shared/DepthArt";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import {
   ArrowRight,
   Construction,

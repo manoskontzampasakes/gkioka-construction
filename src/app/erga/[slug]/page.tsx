@@ -1,6 +1,6 @@
 import { DepthArt } from "@/components/shared/DepthArt";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { notFound } from "next/navigation";
 import { RelatedProjects } from "@/components/sections/RelatedProjects";
 import { CTASection } from "@/components/sections/CTASection";

@@ -19,6 +19,15 @@ const nextConfig = {
       { source: "/erga/mpania-mikrotsimento", destination: "/erga/mpania-xtistes-kataskeves", permanent: true },
     ];
   },
+  // Pictures rarely change, so a returning visitor does not download them again within the day.
+  async headers() {
+    return [
+      {
+        source: "/:folder(backdrop|depth|room3d|photos|images)/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
+    ];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [60, 75],

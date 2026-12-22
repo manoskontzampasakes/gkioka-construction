@@ -3,7 +3,7 @@
 import { DepthArt } from "@/components/shared/DepthArt";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { ArrowLeft, ArrowRight, Expand, X } from "lucide-react";
 import type { Project, ProjectSegment } from "@/data/projects";
 import { photo, type Photo } from "@/data/photos";

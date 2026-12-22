@@ -1,5 +1,5 @@
 import { DepthArt } from "@/components/shared/DepthArt";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
 import { QuoteRequestForm } from "@/components/forms/QuoteRequestForm";
