@@ -16,7 +16,10 @@ import { createMetadata } from "@/lib/seo";
 import { HomeMotion } from "@/components/home/HomeMotion";
 import { JsonLd, breadcrumbSchema, businessId } from "@/lib/schema";
 import { company } from "@/data/company";
+import { landings } from "@/data/landing";
 import { getServiceBySlug } from "@/data/services";
+
+const textLink = "underline decoration-charcoal/25 underline-offset-4 transition hover:text-brand hover:decoration-brand";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -29,8 +32,8 @@ export async function generateMetadata({ params }: Props) {
   const project = getProjectBySlug(slug);
   if (!project) return {};
   return createMetadata({
-    title: `${project.title}: ${project.categoryLabel}`,
-    description: project.summary,
+    title: project.seoTitle,
+    description: project.seoDescription,
     path: `/erga/${project.slug}`,
     image: project.coverImage,
   });
@@ -42,6 +45,8 @@ export default async function ProjectDetailPage({ params }: Props) {
   if (!project) notFound();
 
   const related = getRelatedProjects(project.slug, 4);
+  const service = getServiceBySlug(project.category);
+  const guides = landings.filter((l) => l.projectSlugs.includes(project.slug));
   const gallery = project.gallery.length
     ? project.gallery
     : [{ src: project.coverImage, alt: project.coverAlt }];
@@ -56,7 +61,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             "@id": `${company.siteUrl}/erga/${project.slug}#project`,
             name: project.title,
             description: project.description,
-            about: getServiceBySlug(project.category)?.title ?? project.categoryLabel,
+            about: service?.title ?? project.categoryLabel,
             image: gallery.map((g) => `${company.siteUrl}${g.src}`),
             creator: { "@id": businessId },
             keywords: project.scope.join(", "),
@@ -125,7 +130,11 @@ export default async function ProjectDetailPage({ params }: Props) {
                   <div>
                     <dt className="text-muted">Κατηγορία</dt>
                     <dd className="mt-1 font-semibold text-charcoal">
-                      {project.categoryLabel}
+                      {service ? (
+                        <Link href={service.href} className={textLink}>{project.categoryLabel}</Link>
+                      ) : (
+                        project.categoryLabel
+                      )}
                     </dd>
                   </div>
                   <div>
@@ -145,8 +154,19 @@ export default async function ProjectDetailPage({ params }: Props) {
                     <dt className="text-muted">Περιγραφή</dt>
                     <dd className="mt-1 text-charcoal leading-relaxed">
                       {project.description}
+                      <span className="mt-3 block text-muted">Τα στοιχεία του πελάτη και η τοποθεσία δεν δημοσιεύονται.</span>
                     </dd>
                   </div>
+                  {guides.length ? (
+                    <div>
+                      <dt className="text-muted">Δείτε επίσης</dt>
+                      {guides.map((g) => (
+                        <dd key={g.slug} className="mt-1 font-semibold text-charcoal">
+                          <Link href={`/${g.slug}`} className={textLink}>{g.label}</Link>
+                        </dd>
+                      ))}
+                    </div>
+                  ) : null}
                 </dl>
 
                 <Button asChild className="mt-8 w-full">

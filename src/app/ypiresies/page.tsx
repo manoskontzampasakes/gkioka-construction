@@ -6,12 +6,14 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { HomeMotion } from "@/components/home/HomeMotion";
 import { services } from "@/data/services";
+import { company } from "@/data/company";
+import { JsonLd, breadcrumbSchema, businessId } from "@/lib/schema";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Υπηρεσίες Ανακαίνισης & Κατασκευής στην Αθήνα",
+  title: "Υπηρεσίες Ανακαίνισης στην Αθήνα",
   description:
-    "Θερμομονώσεις, γυψοσανίδες, δάπεδα και επενδύσεις, χρωματισμοί, σκυροδέματα, ικριώματα, υδραυλικά και ειδικές κατασκευές για κατοικίες και επαγγελματικούς χώρους.",
+    "Θερμομόνωση, γυψοσανίδες, δάπεδα, βάψιμο, υδραυλικά, σκυροδέματα και σκαλωσιές στην Αθήνα, για κατοικίες και επαγγελματικούς χώρους. Ζητήστε προσφορά.",
   path: "/ypiresies",
 });
 
@@ -27,7 +29,7 @@ export default function ServicesPage() {
       <HeroSection
         compact
         eyebrow="Υπηρεσίες"
-        title="Οι υπηρεσίες μας"
+        title="Υπηρεσίες ανακαίνισης και κατασκευής"
         description="Όλες οι εργασίες μιας ανακαίνισης ή μιας κατασκευαστικής παρέμβασης, από την υποδομή έως τα τελειώματα, με έναν συντονισμό."
         breadcrumbs={[
           { label: "Αρχική", href: "/" },
@@ -35,6 +37,22 @@ export default function ServicesPage() {
         ]}
       />
       <HomeMotion />
+      <JsonLd
+        data={[
+          {
+            "@type": "CollectionPage",
+            name: "Υπηρεσίες ανακαίνισης και κατασκευής",
+            url: `${company.siteUrl}/ypiresies`,
+            inLanguage: "el",
+            about: { "@id": businessId },
+            mainEntity: {
+              "@type": "ItemList",
+              itemListElement: services.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: `${company.siteUrl}${s.href}`, name: s.title })),
+            },
+          },
+          breadcrumbSchema([{ name: "Αρχική", path: "/" }, { name: "Υπηρεσίες", path: "/ypiresies" }]),
+        ]}
+      />
 
       <section className="depth bg-[#f4f3f0]/[0.95] py-14 sm:py-20" aria-label="Όλες οι υπηρεσίες">
         <DepthArt kind="c" />

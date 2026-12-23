@@ -26,7 +26,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const page = getLanding((await params).landing);
   if (!page) return {};
-  return createMetadata({ title: page.seoTitle, description: page.seoDescription, path: `/${page.slug}` });
+  return createMetadata({ title: page.seoTitle, description: page.seoDescription, path: `/${page.slug}`, image: getProjectBySlug(page.projectSlugs[0] ?? "")?.coverImage });
 }
 
 const h2 = "text-[1.6rem] font-semibold leading-[1.12] tracking-[-0.025em] text-charcoal sm:text-[clamp(1.85rem,2.8vw,2.6rem)]";

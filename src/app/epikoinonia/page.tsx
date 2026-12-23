@@ -1,5 +1,5 @@
 import { DepthArt } from "@/components/shared/DepthArt";
-import { JsonLd, businessId } from "@/lib/schema";
+import { JsonLd, breadcrumbSchema, businessId } from "@/lib/schema";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { company } from "@/data/company";
 import { serviceSelectOptions } from "@/data/services";
@@ -20,6 +20,7 @@ export default function ContactPage() {
     <section className="min-h-[calc(100svh-4rem)] pt-16 sm:pt-[72px]">
       <HomeMotion />
       <JsonLd data={{ "@type": "ContactPage", name: "Επικοινωνία & Αίτημα Προσφοράς", url: `${company.siteUrl}/epikoinonia`, about: { "@id": businessId }, inLanguage: "el" }} />
+      <JsonLd data={breadcrumbSchema([{ name: "Αρχική", path: "/" }, { name: "Επικοινωνία", path: "/epikoinonia" }])} />
       <div className="grid min-h-[calc(100svh-4rem)] lg:grid-cols-2">
         <div className="relative flex flex-col justify-center overflow-hidden bg-charcoal/55 px-5 py-14 text-white sm:px-10 lg:px-14 lg:py-20">
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 to-transparent" aria-hidden />

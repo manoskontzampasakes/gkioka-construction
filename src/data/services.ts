@@ -211,7 +211,7 @@ export const services: Service[] = [
     imageAlt: photo("drywall-framing-worker").alt,
     gallery: [g("drywall-framing-worker"), g("glass-partition-corridor"), g("drywall-partitions"), g("black-ceiling-linear-led"), g("meeting-room")],
     projectSlugs: ["grafeia-neo-ktirio", "katastima-grammikos-fotismos", "xira-domisi-se-exelixi", "salonia-epixrismata"],
-    seoTitle: "Γυψοσανίδες, Ψευδοροφές & Χωρίσματα στην Αθήνα",
+    seoTitle: "Γυψοσανίδες & Ψευδοροφές στην Αθήνα",
     seoDescription:
       "Χωρίσματα, ψευδοροφές με κρυφό ή γραμμικό φωτισμό και επενδύσεις τοίχων με γυψοσανίδα, για κατοικίες, γραφεία και καταστήματα στην Αθήνα.",
     showOnHome: true,
@@ -361,9 +361,9 @@ export const services: Service[] = [
     imageAlt: photo("venetian-plaster-dining").alt,
     gallery: [g("venetian-plaster-dining"), g("living-room-progress"), g("ceiling-lacquer-cove"), g("ceiling-lacquer-detail")],
     projectSlugs: ["salonia-epixrismata", "marmaro-kai-orofes"],
-    seoTitle: "Ελαιοχρωματισμοί & Βενετσιάνικος Σοβάς στην Αθήνα",
+    seoTitle: "Βάψιμο Σπιτιού & Ελαιοχρωματισμοί Αθήνα",
     seoDescription:
-      "Εσωτερικοί και εξωτερικοί χρωματισμοί και διακοσμητικά επιχρίσματα με σωστή προετοιμασία επιφανειών, για κατοικίες και επαγγελματικούς χώρους στην Αθήνα.",
+      "Βάψιμο σπιτιού και επαγγελματικών χώρων στην Αθήνα, μέσα και έξω, με σωστή προετοιμασία επιφανειών και διακοσμητικά επιχρίσματα. Ζητήστε προσφορά.",
     showOnHome: true,
   },
   {

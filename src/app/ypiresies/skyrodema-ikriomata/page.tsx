@@ -8,9 +8,9 @@ const concrete = getServiceBySlug("skyrodemata")!;
 const scaffolding = getServiceBySlug("ikriomata")!;
 
 export const metadata = createMetadata({
-  title: "Σκυροδέματα & Ικριώματα στην Αθήνα",
+  title: "Σκαλωσιές & Σκυροδέματα στην Αθήνα",
   description:
-    "Εργασίες σκυροδέματος για συμπληρωματικές κατασκευές και επισκευές, και τοποθέτηση ικριωμάτων για εργασίες όψεων. Ζητήστε προσφορά.",
+    "Εργασίες σκυροδέματος για συμπληρωματικές κατασκευές και επισκευές, και σκαλωσιές (ικριώματα) για εργασίες όψεων στην Αθήνα. Ζητήστε προσφορά.",
   path: "/ypiresies/skyrodema-ikriomata",
   image: scaffolding.image,
 });

@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
 import { ArrowRight } from "lucide-react";
@@ -37,11 +38,14 @@ export function CTASection({
           <div className="max-w-2xl">
             <h2 data-g="letters" className="text-[1.5rem] font-semibold tracking-[-0.025em] text-white text-balance sm:text-[clamp(1.85rem,3vw,2.75rem)]">
               {title.split(" ").map((w, i) => (
-                <span key={i} className="mr-[0.25em] inline-block overflow-hidden pb-[0.2em] -mb-[0.08em] align-top">
-                  <span data-letter className="inline-block">
-                    {w}
+                <Fragment key={i}>
+                  {i ? " " : null}
+                  <span className="inline-block overflow-hidden pb-[0.2em] -mb-[0.08em] align-top">
+                    <span data-letter className="inline-block">
+                      {w}
+                    </span>
                   </span>
-                </span>
+                </Fragment>
               ))}
             </h2>
             <p className="mt-2.5 text-[14px] leading-relaxed text-white/70 sm:mt-3 sm:text-[15px]">

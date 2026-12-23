@@ -1,4 +1,4 @@
-import { JsonLd, businessId } from "@/lib/schema";
+import { JsonLd, breadcrumbSchema, businessId } from "@/lib/schema";
 import { company } from "@/data/company";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ProjectsExplorer } from "@/components/projects/ProjectsExplorer";
@@ -20,7 +20,7 @@ export default function ProjectsPage() {
       <HeroSection
         compact
         eyebrow="Έργα"
-        title="Επιλεγμένα έργα"
+        title="Έργα ανακαίνισης και κατασκευής"
         description="Κατοικίες, επαγγελματικοί χώροι και ξηρά δόμηση, κατά τις εργασίες και μετά την ολοκλήρωσή τους."
         breadcrumbs={[
           { label: "Αρχική", href: "/" },
@@ -32,7 +32,7 @@ export default function ProjectsPage() {
       <JsonLd
         data={{
           "@type": "CollectionPage",
-          name: "Επιλεγμένα έργα",
+          name: "Έργα ανακαίνισης και κατασκευής",
           url: `${company.siteUrl}/erga`,
           about: { "@id": businessId },
           mainEntity: {
@@ -41,6 +41,7 @@ export default function ProjectsPage() {
           },
         }}
       />
+      <JsonLd data={breadcrumbSchema([{ name: "Αρχική", path: "/" }, { name: "Έργα", path: "/erga" }])} />
       <ProjectsExplorer projects={projects} />
 
       <CTASection />

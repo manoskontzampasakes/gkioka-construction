@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import Link from "@/components/shared/SiteLink";
 import {
   ArrowRight,
@@ -42,11 +42,15 @@ export function HomeHero() {
             </div>
             <h1 className="text-[1.8rem] font-semibold leading-[1.08] tracking-[-0.03em] text-balance sm:text-4xl lg:text-[3.25rem] lg:leading-[1.14] xl:text-[3.6rem]">
               {"Ανακαινίσεις σπιτιών και επαγγελματικών χώρων στην Αθήνα.".split(" ").map((w, i) => (
-                <span key={i} className="mr-[0.25em] inline-block overflow-hidden pb-[0.2em] -mb-[0.08em] align-top last:mr-0">
-                  <span data-word className="inline-block" style={{ "--i": i } as CSSProperties}>
-                    {w}
+                <Fragment key={i}>
+                  {/* A real space, so search engines and screen readers get separate words. */}
+                  {i ? " " : null}
+                  <span className="inline-block overflow-hidden pb-[0.2em] -mb-[0.08em] align-top">
+                    <span data-word className="inline-block" style={{ "--i": i } as CSSProperties}>
+                      {w}
+                    </span>
                   </span>
-                </span>
+                </Fragment>
               ))}
             </h1>
             <p data-hero-item className="mt-3 max-w-md text-[14px] leading-relaxed text-white/90 sm:mt-5 sm:max-w-lg sm:text-base lg:text-lg">

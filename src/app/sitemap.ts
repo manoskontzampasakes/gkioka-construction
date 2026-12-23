@@ -5,7 +5,7 @@ import { services } from "@/data/services";
 import { siteIndex } from "@/data/site-index";
 
 /** Change this when page content really changes; search engines ignore dates that move on every build. */
-const LAST_CONTENT_CHANGE = "2026-12-22";
+const LAST_CONTENT_CHANGE = "2026-12-23";
 
 const abs = (path: string) => `${company.siteUrl}${path === "/" ? "/" : path}`;
 

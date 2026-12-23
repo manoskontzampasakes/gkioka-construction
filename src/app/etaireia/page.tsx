@@ -1,5 +1,5 @@
 import { DepthArt } from "@/components/shared/DepthArt";
-import { JsonLd, businessId } from "@/lib/schema";
+import { JsonLd, breadcrumbSchema, businessId } from "@/lib/schema";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
 import { ArrowRight, ClipboardCheck, HardHat, Layers, MessagesSquare } from "lucide-react";
@@ -14,7 +14,7 @@ import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   title: "Εταιρεία Ανακαινίσεων στην Αθήνα",
-  description: `Η ${company.name} είναι εταιρεία ανακαινίσεων στην Αθήνα, με έδρα τη Νίκαια Αττικής. Κατοικίες και επαγγελματικοί χώροι, με μία ομάδα για όλες τις κατασκευαστικές εργασίες.`,
+  description: `Η ${company.name} είναι εταιρεία ανακαινίσεων στην Αθήνα, με έδρα τη Νίκαια. Μία ομάδα για όλες τις εργασίες, σε κατοικίες και επαγγελματικούς χώρους.`,
   path: "/etaireia",
 });
 
@@ -70,6 +70,7 @@ export default function AboutPage() {
       />
       <HomeMotion />
       <JsonLd data={{ "@type": "AboutPage", name: `Η ${company.name}`, url: `${company.siteUrl}/etaireia`, about: { "@id": businessId }, inLanguage: "el" }} />
+      <JsonLd data={breadcrumbSchema([{ name: "Αρχική", path: "/" }, { name: "Η Εταιρεία", path: "/etaireia" }])} />
 
       {/* Who we are */}
       <section className="depth bg-white/[0.94] py-14 sm:py-20 lg:py-28" aria-labelledby="who-title">
