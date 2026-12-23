@@ -63,7 +63,7 @@ export default function RootLayout({
     url: company.siteUrl,
     logo: `${company.siteUrl}${company.logoSrc}`,
     image: `${company.siteUrl}/photos/house-sea-exterior.jpg`,
-    telephone: `+30${company.phone.replace(/\s+/g, "")}`,
+    telephone: [company.phone, company.landline].map((p) => `+30${p.replace(/\s+/g, "")}`),
     email: company.email,
     address: {
       "@type": "PostalAddress",

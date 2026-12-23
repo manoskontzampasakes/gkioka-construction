@@ -6,6 +6,8 @@ export const company = {
   logoLightSrc: "/images/logo-light.png",
 
   phone: process.env.NEXT_PUBLIC_COMPANY_PHONE ?? "698 704 2691",
+  /** Fixed line, shown under the mobile as the alternative. */
+  landline: "211 417 7206",
   email: process.env.NEXT_PUBLIC_COMPANY_EMAIL ?? "gjoka.construction1@gmail.com",
   /** Registered name and address as given by the owner; the privacy policy shows the same. */
   registeredName: "ΓΚΙΟΚΑ Ε. CONSTRUCTION Ε.Ε.",

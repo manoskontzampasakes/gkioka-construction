@@ -15,7 +15,7 @@ export function GET() {
     "",
     `> ${company.aboutShort}`,
     "",
-    `Έδρα: ${company.address}. Τηλέφωνο: ${company.phone}. Email: ${company.email}.`,
+    `Έδρα: ${company.address}. Τηλέφωνο: ${company.phone}. Σταθερό: ${company.landline}. Email: ${company.email}.`,
     `Ωράριο: ${company.hours.map((h) => `${h.days} ${h.time}`).join(", ")}.`,
     `Αίτημα προσφοράς: ${u}/epikoinonia`,
     "Περιοχή: Αθήνα, με έδρα τη Νίκαια Αττικής. Έργα στην υπόλοιπη Αττική και σε άλλες περιοχές της Ελλάδας εξετάζονται ανά έργο.",

@@ -36,23 +36,27 @@ export default function ContactPage() {
             </p>
 
             <ul className="mt-10 space-y-5">
-              <li data-item>
-                <a
-                  href={formatPhoneHref(company.phone)}
-                  className="group flex items-center gap-4"
-                >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white">
-                    <Phone className="h-5 w-5" />
+              <li data-item className="flex items-center gap-4">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-white">
+                  <Phone className="h-5 w-5" />
+                </span>
+                <span>
+                  <span className="block text-xs uppercase tracking-wider text-white/70">
+                    Τηλέφωνο
                   </span>
-                  <span>
-                    <span className="block text-xs uppercase tracking-wider text-white/70">
-                      Τηλέφωνο
-                    </span>
-                    <span className="text-lg font-semibold transition group-hover:text-brand-light">
-                      {company.phone}
-                    </span>
-                  </span>
-                </a>
+                  <a
+                    href={formatPhoneHref(company.phone)}
+                    className="block text-lg font-semibold transition hover:text-brand-light"
+                  >
+                    {company.phone}
+                  </a>
+                  <a
+                    href={formatPhoneHref(company.landline)}
+                    className="mt-0.5 inline-block py-1 text-[15px] text-white/80 transition hover:text-brand-light"
+                  >
+                    Σταθερό: <span className="font-semibold">{company.landline}</span>
+                  </a>
+                </span>
               </li>
               <li data-item>
                 <a

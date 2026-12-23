@@ -79,6 +79,16 @@ export function Footer() {
               </li>
               <li>
                 <a
+                  href={formatPhoneHref(company.landline)}
+                  aria-label={`Κλήση στο σταθερό ${company.landline}`}
+                  className="inline-flex items-center gap-2 transition hover:text-white"
+                >
+                  <Phone className="h-3.5 w-3.5 text-brand-light" />
+                  {company.landline}
+                </a>
+              </li>
+              <li>
+                <a
                   href={`mailto:${company.email}`}
                   className="inline-flex min-w-0 items-center gap-2 break-all transition hover:text-white"
                 >

@@ -112,6 +112,12 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
             </a>
           </li>
           <li>
+            Σταθερό:{" "}
+            <a href={formatPhoneHref(company.landline)} className={link}>
+              {company.landline}
+            </a>
+          </li>
+          <li>
             Email: <Email />
           </li>
         </ul>

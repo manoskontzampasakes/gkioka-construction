@@ -119,6 +119,12 @@ export function MobileNavigation({
               {company.phone}
             </a>
           </Button>
+          <a
+            href={formatPhoneHref(company.landline)}
+            className="flex min-h-11 items-center justify-center gap-1.5 text-sm text-white/80 transition hover:text-white"
+          >
+            Σταθερό: <span className="font-semibold text-white">{company.landline}</span>
+          </a>
           <Button asChild className="w-full">
             <Link href="/epikoinonia" onClick={onClose}>
               Ζητήστε Προσφορά
