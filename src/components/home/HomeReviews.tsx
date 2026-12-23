@@ -8,7 +8,7 @@ import { company } from "@/data/company";
  */
 export function HomeReviews() {
   return (
-    <section className="bg-white/[0.96] py-10 sm:py-14" aria-labelledby="home-reviews-title">
+    <section id="kritikes" className="scroll-mt-16 bg-white/[0.96] py-10 sm:py-14" aria-labelledby="home-reviews-title">
       <div className="container-site">
         <div
           data-g="panel"
