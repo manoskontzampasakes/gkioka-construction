@@ -9,7 +9,6 @@ export const metadata = createMetadata({
   title: service.seoTitle,
   description: service.seoDescription,
   path: service.href,
-  image: service.image,
 });
 
 export default function FloorsCladdingPage() {

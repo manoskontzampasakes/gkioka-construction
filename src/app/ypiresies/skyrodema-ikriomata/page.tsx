@@ -12,7 +12,6 @@ export const metadata = createMetadata({
   description:
     "Εργασίες σκυροδέματος για συμπληρωματικές κατασκευές και επισκευές, και σκαλωσιές (ικριώματα) για εργασίες όψεων στην Αθήνα. Ζητήστε προσφορά.",
   path: "/ypiresies/skyrodema-ikriomata",
-  image: scaffolding.image,
 });
 
 export default function ConcreteScaffoldingPage() {

@@ -35,7 +35,6 @@ export async function generateMetadata({ params }: Props) {
     title: project.seoTitle,
     description: project.seoDescription,
     path: `/erga/${project.slug}`,
-    image: project.coverImage,
   });
 }
 
