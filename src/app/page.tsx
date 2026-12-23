@@ -13,6 +13,7 @@ import { HomeRoom } from "@/components/home/HomeRoom";
 import { roomWorks } from "@/data/room";
 import { photo } from "@/data/photos";
 import { HomeFAQ } from "@/components/home/HomeFAQ";
+import { HomeReviews } from "@/components/home/HomeReviews";
 
 export const metadata = {
   ...createMetadata({
@@ -89,6 +90,7 @@ export default function HomePage() {
       <HomeBuildToDone />
       <ApproachSteps />
       <HomeFAQ />
+      <HomeReviews />
       <CTASection overBackdrop />
     </>
   );

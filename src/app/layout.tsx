@@ -73,6 +73,8 @@ export default function RootLayout({
       addressRegion: company.postal.region,
       addressCountry: "GR",
     },
+    geo: { "@type": "GeoCoordinates", ...company.google.geo },
+    hasMap: company.google.map,
     areaServed,
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",

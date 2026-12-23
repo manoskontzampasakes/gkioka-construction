@@ -23,6 +23,13 @@ export const company = {
   mapLink: "https://www.openstreetmap.org/#map=14/37.9838/23.7275",
   /** The one official address. Canonicals, sitemap, structured data and emails all read it from here. */
   siteUrl: "https://www.gjokaconstruction.gr",
+  /** Google Maps listing "Gjoka Construction", Πέτρου Ράλλη 452, from the link the owner sent. */
+  google: {
+    map: "https://www.google.com/maps?cid=11754857089227101121",
+    reviews: "https://www.google.com/maps/place//data=!4m4!3m3!1s0x14a1bb3304024005:0xa321a43e24dd13c1!9m1!1b1",
+    writeReview: "https://www.google.com/maps/place//data=!4m3!3m2!1s0x14a1bb3304024005:0xa321a43e24dd13c1!12e1",
+    geo: { latitude: 37.9649322, longitude: 23.6347595 },
+  },
   social: {},
   aboutShort:
     "Η Gjoka Construction ασχολείται κυρίως με ανακαινίσεις κατοικιών και επαγγελματικών χώρων, καλύπτοντας ένα ευρύ φάσμα συναφών κατασκευαστικών εργασιών, από εσωτερικές διαμορφώσεις έως εργασίες όψης και εγκαταστάσεις.",
