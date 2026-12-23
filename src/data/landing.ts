@@ -316,7 +316,7 @@ export const landings: Landing[] = [
       areaFaq,
     ],
     serviceSlugs: ["gypsosanides", "dapeda-ependiseis", "chromatismoi", "ydravlikes-egkatastaseis"],
-    projectSlugs: ["grafeia-neo-ktirio", "ektheseakos-xoros-grafeia", "katastima-grammikos-fotismos", "eisodos-marmaro"],
+    projectSlugs: ["grafeia-neo-ktirio", "ektheseakos-xoros-grafeia", "katastima-grammikos-fotismos", "aithousa-se-ergasies"],
     formService: "gypsosanides",
     serviceType: "Ανακαίνιση επαγγελματικού χώρου",
   },

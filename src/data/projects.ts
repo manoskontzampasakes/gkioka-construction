@@ -1,7 +1,7 @@
 import type { ServiceSlug } from "./services";
 import { photo } from "./photos";
 
-export type ProjectSegment = "katoikies" | "epaggelmatikoi" | "eidikes";
+export type ProjectSegment = "katoikies" | "epaggelmatikoi" | "eidikes" | "alla";
 
 export type Project = {
   slug: string;
@@ -59,30 +59,30 @@ function build(p: {
 export const projects: Project[] = [
   build({
     slug: "grafeia-neo-ktirio",
-    title: "Γραφεία σε νέο κτίριο",
+    title: "Χώροι γραφείων με γυάλινα χωρίσματα",
     category: "gypsosanides",
     categoryLabel: "Ψευδοροφές & χωρίσματα",
     segment: "epaggelmatikoi",
     photos: ["stair-elevator-lobby", "glass-partition-corridor", "meeting-room"],
-    scope: ["Ψευδοροφές με γραμμικό φωτισμό", "Γυάλινα χωρίσματα σε μεταλλικό πλαίσιο", "Τελειώματα κοινόχρηστων χώρων"],
+    scope: ["Γραμμικός φωτισμός οροφής", "Γυάλινα χωρίσματα σε μαύρο πλαίσιο", "Αίθουσα συσκέψεων"],
   }),
   build({
     slug: "ektheseakos-xoros-grafeia",
-    title: "Επαγγελματικός χώρος με πατάρι και γραφεία",
+    title: "Επαγγελματικός χώρος και γραφεία",
     category: "dapeda-ependiseis",
     categoryLabel: "Δάπεδα & επενδύσεις",
     segment: "epaggelmatikoi",
     photos: ["showroom-mezzanine", "office-reception"],
-    scope: ["Πατάρι με γυάλινο κιγκλίδωμα", "Δάπεδα και επενδύσεις", "Χώρος γραφείων με σκούρα οροφή"],
+    scope: ["Γυάλινο κιγκλίδωμα", "Γυαλιστερό ανοιχτόχρωμο δάπεδο", "Χώρος γραφείων με σκούρα οροφή"],
   }),
   build({
     slug: "katastima-grammikos-fotismos",
-    title: "Χώροι με γραμμικό φωτισμό και μεταλλικά κουφώματα",
+    title: "Χώροι με γραμμικό φωτισμό και μαύρα κουφώματα",
     category: "gypsosanides",
     categoryLabel: "Ψευδοροφές & χωρίσματα",
     segment: "epaggelmatikoi",
     photos: ["commercial-linear-lighting", "steel-glass-partition"],
-    scope: ["Λευκή ψευδοροφή με γραμμικό φωτισμό", "Μεταλλικά κουφώματα με γυαλί", "Τοίχος με όψη βράχου"],
+    scope: ["Λευκή οροφή με ράγες φωτισμού", "Μαύρα κουφώματα με γυαλί", "Τοίχος με όψη βράχου"],
   }),
   build({
     slug: "xira-domisi-se-exelixi",
@@ -91,7 +91,7 @@ export const projects: Project[] = [
     categoryLabel: "Γυψοσανίδες",
     segment: "eidikes",
     photos: ["team-drywall-site", "drywall-framing-worker", "ceiling-ducts-framing", "drywall-partitions", "black-ceiling-linear-led"],
-    scope: ["Μεταλλικοί σκελετοί τοίχων και οροφών", "Συντονισμός με αεραγωγούς", "Ψευδοροφή με ενσωματωμένο φωτισμό"],
+    scope: ["Μεταλλικοί σκελετοί τοίχων και οροφών", "Τοίχοι και οροφές από γυψοσανίδα", "Μαύρη οροφή με λευκές γραμμές"],
   }),
   build({
     slug: "opsi-polykatoikias",
@@ -104,7 +104,7 @@ export const projects: Project[] = [
   }),
   build({
     slug: "nees-katoikies",
-    title: "Νέες κατοικίες",
+    title: "Κατοικίες με λευκές όψεις",
     category: "eidikes-ypiresies",
     categoryLabel: "Κατασκευές",
     segment: "katoikies",
@@ -113,12 +113,12 @@ export const projects: Project[] = [
   }),
   build({
     slug: "paradosiaki-katoikia",
-    title: "Κατοικία με πέτρινο τοίχο και τζάκι",
+    title: "Καθιστικό με τζάκι και τοίχο σε όψη πέτρας",
     category: "dapeda-ependiseis",
     categoryLabel: "Δάπεδα & επενδύσεις",
     segment: "katoikies",
     photos: ["traditional-living", "stone-wall-living"],
-    scope: ["Τοίχος με σκούρα πέτρα", "Τζάκι σε γκρι τόνο", "Γκρι δάπεδο σε ενιαίο τόνο"],
+    scope: ["Σκούρος τοίχος με όψη πέτρας", "Τζάκι σε γκρι τόνο", "Γκρι δάπεδο σε ενιαίο τόνο"],
   }),
   build({
     slug: "mpania-xtistes-kataskeves",
@@ -127,7 +127,7 @@ export const projects: Project[] = [
     categoryLabel: "Υδραυλικά & μπάνια",
     segment: "katoikies",
     photos: ["bathroom-built-tub", "shower-curved-wall", "bathroom-built-basin", "bathroom-led-mirror"],
-    scope: ["Χτιστή βάση μπανιέρας, ντουζιέρα και πάγκοι", "Γκρι τοίχοι και δάπεδα σε ενιαίο τόνο", "Ενσωματωμένος φωτισμός"],
+    scope: ["Χτιστή βάση μπανιέρας, ντουζιέρα και πάγκοι", "Τοίχοι και δάπεδα σε γκρι τόνους", "Φωτιζόμενος καθρέφτης"],
   }),
   build({
     slug: "marmaro-kai-orofes",
@@ -136,43 +136,44 @@ export const projects: Project[] = [
     categoryLabel: "Δάπεδα & επενδύσεις",
     segment: "katoikies",
     photos: ["marble-cladding", "ceiling-lacquer-cove", "ceiling-lacquer-detail"],
-    scope: ["Τοίχοι και δάπεδο με νερά μαρμάρου", "Ψευδοροφή με γυαλιστερό τελείωμα", "Κρυφός φωτισμός"],
+    scope: ["Τοίχοι και δάπεδο με νερά μαρμάρου", "Οροφή με γυαλιστερό τελείωμα", "Κρυφός φωτισμός"],
   }),
   build({
     slug: "salonia-epixrismata",
-    title: "Σαλόνια με επιχρίσματα και ψευδοροφές",
+    title: "Χώροι με διακοσμητικούς τοίχους και ψευδοροφές",
     category: "chromatismoi",
     categoryLabel: "Χρωματισμοί",
     segment: "katoikies",
     photos: ["living-room-ceiling-cove", "venetian-plaster-dining", "living-fireplace-marble", "lounge-gypsum-ceiling"],
-    scope: ["Διακοσμητικά επιχρίσματα", "Ψευδοροφές με κρυφό φωτισμό", "Τζάκι με επένδυση"],
+    scope: ["Διακοσμητικά τελειώματα τοίχων", "Ψευδοροφές με κρυφό φωτισμό", "Τζάκι με διακοσμητικό τελείωμα"],
   }),
   build({
     slug: "kouzina-kai-saloni",
-    title: "Κουζίνα και σαλόνι",
+    title: "Κουζίνες και χώρος με τζάκι",
     category: "gypsosanides",
     categoryLabel: "Γυψοσανίδες",
     segment: "katoikies",
     photos: ["kitchen-stone-wall", "kitchen-install-progress", "living-room-progress"],
-    scope: ["Ανάδειξη πέτρινου τοίχου", "Καμπύλες και κυκλικές ψευδοροφές", "Τοποθέτηση κουζίνας"],
+    scope: ["Πέτρινος τοίχος", "Καμπύλες και κυκλικές οροφές", "Τοποθέτηση κουζίνας"],
   }),
   build({
     slug: "eisodos-marmaro",
     title: "Χώρος με επένδυση σε όψη μαρμάρου",
     category: "dapeda-ependiseis",
     categoryLabel: "Δάπεδα & επενδύσεις",
-    segment: "epaggelmatikoi",
+    // The photo does not show what kind of space this is, so it is listed only under "all".
+    segment: "alla",
     photos: ["lobby-marble-lounge"],
     scope: ["Τοίχος με όψη μαρμάρου", "Τοίχος με καθρέφτες", "Κρυφός φωτισμός οροφής"],
   }),
   build({
     slug: "aithousa-se-ergasies",
-    title: "Επαγγελματική αίθουσα σε εργασίες",
+    title: "Μεγάλη αίθουσα σε εργασίες",
     category: "gypsosanides",
     categoryLabel: "Ψευδοροφές & χωρίσματα",
     segment: "epaggelmatikoi",
     photos: ["commercial-hall-progress"],
-    scope: ["Σκελετός ψευδοροφής", "Προστασία υποστυλωμάτων"],
+    scope: ["Σκελετός ψευδοροφής", "Προστασία στις κολόνες"],
   }),
   build({
     slug: "taratsa-xtistos-kanapes",
@@ -181,7 +182,7 @@ export const projects: Project[] = [
     categoryLabel: "Ειδικές κατασκευές",
     segment: "katoikies",
     photos: ["terrace-built-in-bench"],
-    scope: ["Χτιστός γωνιακός καναπές", "Σκούρο γκρι τελείωμα"],
+    scope: ["Χτιστός γωνιακός καναπές", "Σκούρο τελείωμα"],
   }),
 ];
 
